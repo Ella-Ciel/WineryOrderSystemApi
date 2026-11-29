@@ -24,6 +24,7 @@ namespace WineryOrderSystemAPI.Controllers
         }
 
         // GET: api/users/public (Check all registered person without ID/confidential info)
+        [Authorize(Roles = "Admin")]
         [HttpGet("public")]
         public async Task<ActionResult<IEnumerable<PublicCustomerDto>>> GetPublicUserList()
         {
@@ -47,6 +48,7 @@ namespace WineryOrderSystemAPI.Controllers
         }
 
         // PUT: api/users/5/details (Edit personal details separately)
+        [Authorize(Roles = "Customer,Admin")]
         [HttpPut("{costumerId}/details")]
         public async Task<IActionResult> UpdatePersonalDetails(int costumerId, [FromBody] UpdateCustomerDetailsDto dto)
         {
@@ -62,6 +64,7 @@ namespace WineryOrderSystemAPI.Controllers
         }
 
         // PUT: api/users/orders/5 (Edit order)
+        [Authorize(Roles = "Admin")]
         [HttpPut("orders/{orderId}")]
         public async Task<IActionResult> EditOrder(int orderId, [FromBody] UpdateOrderDto dto)
         {
@@ -109,6 +112,7 @@ namespace WineryOrderSystemAPI.Controllers
         }
 
         // POST: api/users/checkout (Checkout product using ID)
+        [Authorize(Roles = "Customer,Admin")]
         [HttpPost("checkout")]
         public async Task<IActionResult> Checkout([FromBody] CheckoutDto dto)
         {
@@ -157,6 +161,7 @@ namespace WineryOrderSystemAPI.Controllers
         }
 
         // DELETE: api/users/orders/5 (Delete or cancel order)
+        [Authorize(Roles = "Admin")]
         [HttpDelete("orders/{orderId}")]
         public async Task<IActionResult> CancelOrder(int orderId)
         {

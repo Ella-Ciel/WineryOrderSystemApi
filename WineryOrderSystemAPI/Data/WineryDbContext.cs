@@ -224,7 +224,7 @@ public partial class WineryDbContext : DbContext
             entity.Property(e => e.Phone)
                 .HasMaxLength(13)
                 .IsUnicode(false);
-            entity.Property(e => e.RoleId).HasDefaultValue(2);
+            entity.Property(e => e.RoleId).HasDefaultValue(3);
 
             entity.HasOne(d => d.Role).WithMany(p => p.Users)
                 .HasForeignKey(d => d.RoleId)

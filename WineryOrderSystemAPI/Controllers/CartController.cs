@@ -8,7 +8,7 @@ using WineryOrderSystemAPI.Models;
 
 namespace WineryOrderSystemAPI.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Customer,Admin")]
     [ApiController]
     [Route("api/v1/[controller]")]
     public class CartController : ControllerBase

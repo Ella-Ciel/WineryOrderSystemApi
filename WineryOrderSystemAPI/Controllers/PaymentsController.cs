@@ -27,6 +27,7 @@ namespace WineryOrderSystemAPI.Controllers
         }
 
         // POST: api/v1/Payments/create-invoice/{orderId}
+        [Authorize(Roles = "Customer,Admin")]
         [HttpPost("create-invoice/{orderId:int}")]
         public async Task<ActionResult> CreateInvoice(int orderId)
         {
@@ -87,6 +88,7 @@ namespace WineryOrderSystemAPI.Controllers
         }
 
         // POST: api/v1/Payments/webhook
+        [AllowAnonymous]
         [HttpPost("webhook")]
         public async Task<IActionResult> XenditWebhook()
         {
@@ -132,6 +134,7 @@ namespace WineryOrderSystemAPI.Controllers
         }
 
         // GET: api/v1/Payments/{id}
+        [Authorize(Roles = "Staff,Admin")]
         [HttpGet("{id:int}")]
         public async Task<ActionResult<PaymentReadDto>> GetPayment(int id)
         {
