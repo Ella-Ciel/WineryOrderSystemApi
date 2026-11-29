@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 using WineryOrderSystemAPI.Data;
 using WineryOrderSystemAPI.DTOs;
 using WineryOrderSystemAPI.Models;
@@ -24,21 +25,46 @@ namespace WineryOrderSystemAPI.Controllers
             _mapper = mapper;
         }
 
-        // Send message to Chatbot
+        private int GetCurrentUserId() =>
+            int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+
+        // POST: api/Chatbot/message
+        [Authorize]
         [HttpPost("message")]
         public async Task<IActionResult> SendMessage([FromBody] ChatPromptDto request)
         {
             if (string.IsNullOrWhiteSpace(request.Prompt))
                 return BadRequest("Prompt cannot be empty.");
 
+            var currentUserId = GetCurrentUserId();
+            request.UserId = currentUserId;
+
+            if (request.SessionId.HasValue && request.SessionId.Value > 0)
+            {
+                var ownsSession = await _context.ChatSessions
+                    .AnyAsync(s => s.SessionId == request.SessionId.Value && s.UserId == currentUserId);
+
+                if (!ownsSession)
+                    request.SessionId = null;
+            }
+
             var response = await _chatbotService.ProcessUserMessageAsync(request);
             return Ok(response);
         }
 
-        // Get full chat log history for a specific session
-        [HttpGet("session/{sessionId}/history")]
+        // GET: api/Chatbot/session/{sessionId}/history
+        [Authorize]
+        [HttpGet("session/{sessionId:int}/history")]
         public async Task<IActionResult> GetSessionHistory(int sessionId)
         {
+            var currentUserId = GetCurrentUserId();
+            var session = await _context.ChatSessions.FindAsync(sessionId);
+            if (session == null)
+                return NotFound("Chat session not found.");
+
+            if (session.UserId != currentUserId && !User.IsInRole("Admin"))
+                return Forbid();
+
             var history = await _context.ChatMessages
                 .Where(m => m.SessionId == sessionId)
                 .OrderBy(m => m.SentAt)
@@ -54,7 +80,7 @@ namespace WineryOrderSystemAPI.Controllers
             return Ok(history);
         }
 
-        // Admin Endpoint: Train / Add new FAQ to Database
+        // POST: api/Chatbot/faqs/add
         [Authorize(Roles = "Admin")]
         [HttpPost("faqs/add")]
         public async Task<IActionResult> AddFaq([FromBody] FaqCreateDto dto)
@@ -67,7 +93,7 @@ namespace WineryOrderSystemAPI.Controllers
             return Ok(new { Message = "FAQ added successfully.", FaqId = faq.FaqId });
         }
 
-        // Get all FAQs
+        // GET: api/Chatbot/faqs
         [HttpGet("faqs")]
         public async Task<IActionResult> GetFaqs()
         {

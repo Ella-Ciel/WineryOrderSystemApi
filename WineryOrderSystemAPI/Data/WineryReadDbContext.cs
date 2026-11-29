@@ -24,7 +24,12 @@ public partial class WineryReadDbContext : DbContext
     public virtual DbSet<FactSale> FactSales { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        => optionsBuilder.UseSqlServer("Server=LAPTOP-E3QFUDTV\\SQLEXPRESS;Database=WineryDb_Replica;Trusted_Connection=True;TrustServerCertificate=True;");
+    {
+        if (!optionsBuilder.IsConfigured)
+        {
+            optionsBuilder.UseSqlServer("Server=LAPTOP-E3QFUDTV\\SQLEXPRESS;Database=WineryDb_Replica;Trusted_Connection=True;TrustServerCertificate=True;");
+        }
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

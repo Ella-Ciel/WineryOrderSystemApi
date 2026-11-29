@@ -3,6 +3,7 @@ using AutoMapper.QueryableExtensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 using WineryOrderSystemAPI.Data;
 using WineryOrderSystemAPI.DTOs;
 using WineryOrderSystemAPI.Models;
@@ -23,7 +24,59 @@ namespace WineryOrderSystemAPI.Controllers
             _mapper = mapper;
         }
 
-        // GET: api/users/public (Check all registered person without ID/confidential info)
+        private int GetCurrentUserId() =>
+            int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+
+        private bool IsStaffOrAdmin() =>
+            User.IsInRole("Admin") || User.IsInRole("Staff");
+
+        // GET: api/users/me (Logged-in user's full profile for hydration)
+        [HttpGet("me")]
+        public async Task<IActionResult> GetMyProfile()
+        {
+            var userId = GetCurrentUserId();
+            var user = await _context.Users
+                .Include(u => u.Role)
+                .FirstOrDefaultAsync(u => u.UserId == userId);
+
+            if (user == null) return NotFound("User record not found.");
+
+            return Ok(new
+            {
+                user.UserId,
+                user.FullName,
+                user.Email,
+                user.Phone,
+                user.Address,
+                Role = user.Role?.RoleName ?? "Customer"
+            });
+        }
+
+        // GET: api/users/{id}
+        [HttpGet("{id:int}")]
+        public async Task<IActionResult> GetUserById(int id)
+        {
+            if (id != GetCurrentUserId() && !User.IsInRole("Admin"))
+                return Forbid();
+
+            var user = await _context.Users
+                .Include(u => u.Role)
+                .FirstOrDefaultAsync(u => u.UserId == id);
+
+            if (user == null) return NotFound("Customer record not found.");
+
+            return Ok(new
+            {
+                user.UserId,
+                user.FullName,
+                user.Email,
+                user.Phone,
+                user.Address,
+                Role = user.Role?.RoleName ?? "Customer"
+            });
+        }
+
+        // GET: api/users/public
         [Authorize(Roles = "Admin")]
         [HttpGet("public")]
         public async Task<ActionResult<IEnumerable<PublicCustomerDto>>> GetPublicUserList()
@@ -35,10 +88,13 @@ namespace WineryOrderSystemAPI.Controllers
             return Ok(publicList);
         }
 
-        // GET: api/users/orders/customer/1 (User view: essential order details by Customer ID)
-        [HttpGet("orders/customer/{costumerId}")]
+        // GET: api/users/orders/customer/1
+        [HttpGet("orders/customer/{costumerId:int}")]
         public async Task<ActionResult<IEnumerable<UserOrderDto>>> GetUserOrders(int costumerId)
         {
+            if (costumerId != GetCurrentUserId() && !IsStaffOrAdmin())
+                return Forbid();
+
             var orders = await _context.Orders
                 .Where(o => o.UserId == costumerId)
                 .ProjectTo<UserOrderDto>(_mapper.ConfigurationProvider)
@@ -47,11 +103,14 @@ namespace WineryOrderSystemAPI.Controllers
             return Ok(orders);
         }
 
-        // PUT: api/users/5/details (Edit personal details separately)
-        [Authorize(Roles = "Customer,Admin")]
-        [HttpPut("{costumerId}/details")]
+        // PUT: api/users/5/details
+        [Authorize(Roles = "Customer,Staff,Admin")]
+        [HttpPut("{costumerId:int}/details")]
         public async Task<IActionResult> UpdatePersonalDetails(int costumerId, [FromBody] UpdateCustomerDetailsDto dto)
         {
+            if (costumerId != GetCurrentUserId() && !User.IsInRole("Admin"))
+                return Forbid();
+
             var costumer = await _context.Users.FindAsync(costumerId);
             if (costumer == null) return NotFound("Customer record not found.");
 
@@ -63,9 +122,9 @@ namespace WineryOrderSystemAPI.Controllers
             return Ok("Personal details updated successfully.");
         }
 
-        // PUT: api/users/orders/5 (Edit order)
+        // PUT: api/users/orders/5
         [Authorize(Roles = "Admin")]
-        [HttpPut("orders/{orderId}")]
+        [HttpPut("orders/{orderId:int}")]
         public async Task<IActionResult> EditOrder(int orderId, [FromBody] UpdateOrderDto dto)
         {
             var order = await _context.Orders
@@ -111,12 +170,13 @@ namespace WineryOrderSystemAPI.Controllers
             return Ok("Order updated successfully.");
         }
 
-        // POST: api/users/checkout (Checkout product using ID)
-        [Authorize(Roles = "Customer,Admin")]
+        // POST: api/users/checkout
+        [Authorize(Roles = "Customer,Staff,Admin")]
         [HttpPost("checkout")]
         public async Task<IActionResult> Checkout([FromBody] CheckoutDto dto)
         {
-            var costumer = await _context.Users.FindAsync(dto.UserId);
+            var userId = GetCurrentUserId();
+            var costumer = await _context.Users.FindAsync(userId);
             if (costumer == null) return NotFound("Customer ID not found.");
 
             if (dto.Items == null || !dto.Items.Any())
@@ -147,8 +207,8 @@ namespace WineryOrderSystemAPI.Controllers
 
             var order = new Order
             {
-                UserId = dto.UserId,
-                OrderDate = DateTime.Now,
+                UserId = userId,
+                OrderDate = DateTime.UtcNow,
                 TotalAmount = totalAmount,
                 Status = "Pending",
                 OrderItems = orderItems
@@ -160,9 +220,9 @@ namespace WineryOrderSystemAPI.Controllers
             return Ok(new { Message = "Order created successfully.", OrderId = order.OrderId, TotalAmount = totalAmount });
         }
 
-        // DELETE: api/users/orders/5 (Delete or cancel order)
+        // DELETE: api/users/orders/5
         [Authorize(Roles = "Admin")]
-        [HttpDelete("orders/{orderId}")]
+        [HttpDelete("orders/{orderId:int}")]
         public async Task<IActionResult> CancelOrder(int orderId)
         {
             var order = await _context.Orders

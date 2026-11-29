@@ -1,484 +1,961 @@
 import {
-  state,
   apiRequest,
-  saveWineImage,
-  escapeHtml,
-  formatPHP,
+  getUser,
+  formatCurrency,
   formatDate,
-  showToast,
+  escapeHtml,
   renderWineVisual,
-} from "./api.js";
-import { openOrderDetailModal } from "./orders.js";
+  normalizeOrder,
+  setCustomWineImage,
+  showConfirmModal,
+  showToast
+} from './api.js';
+import { loadWines, getCachedWines } from './catalog.js';
+import { openOrderDetailModal } from './orders.js';
 
 let adminOrdersCache = [];
-let analyticsCache = null;
+let adminUsersCache = [];
+let adminFaqsCache = [];
 let editingWineId = null;
-let activeChartMode = "stock";
-let chartInstance = null;
+let chartMode = 'stock';
+let analyticsChart = null;
 
-export function initAdmin({ onNavigate }) {
-  document.getElementById("adminSidebarToggle").addEventListener("click", () => {
-    document.getElementById("adminSidebar").classList.toggle("open");
-  });
+function isStrictAdmin() {
+  return String(getUser()?.role || '').toLowerCase() === 'admin';
+}
 
-  document.getElementById("kpiPendingCard").addEventListener("click", (e) => {
-    if (e.target.closest("button")) return;
-    document.getElementById("ordStatusFilter").value = "Pending";
-    onNavigate("admin-orders");
-  });
+function toDbImageUrl(rawUrl) {
+  const val = String(rawUrl || '').trim();
+  if (!val || val.startsWith('data:') || val.length > 500) return null;
+  return val;
+}
 
-  // Switch between Stock Breakdown & OLAP Sales Trend inside crimson Inventory Summary
-  document.querySelectorAll("[data-chart-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeChartMode = btn.dataset.chartMode;
-      document.querySelectorAll("[data-chart-mode]").forEach((b) => b.classList.toggle("active", b === btn));
-      renderThemedAnalyticsChart();
+async function fetchAdminOrders() {
+  const endpoint = isStrictAdmin() ? '/api/admin/orders' : '/api/Staff/orders';
+  try {
+    const res = await apiRequest(endpoint);
+    const list = Array.isArray(res) ? res : (res?.items || res?.data || []);
+    adminOrdersCache = list
+      .map(normalizeOrder)
+      .filter(Boolean)
+      .sort((a, b) => b.orderId - a.orderId);
+  } catch (err) {
+    showToast(err.message || 'Failed to load orders ledger.', 'error');
+  }
+  return adminOrdersCache;
+}
+
+function updateSidebarCounts(wines, orders) {
+  const lowStockCount = wines.filter(w => w.stockQuantity < 10).length;
+  const sideWines = document.getElementById('sideTotalWines');
+  const sideOrders = document.getElementById('sideTotalOrders');
+  const sideLow = document.getElementById('sideLowStock');
+
+  if (sideWines) sideWines.textContent = String(wines.length);
+  if (sideOrders) sideOrders.textContent = String(orders.length);
+  if (sideLow) sideLow.textContent = String(lowStockCount);
+}
+
+function formatCompactPhp(val) {
+  const num = Number(val) || 0;
+  if (num >= 1_000_000) return `₱${(num / 1_000_000).toFixed(2)}M`;
+  if (num >= 100_000) return `₱${(num / 1_000).toFixed(1)}k`;
+  return `₱${Math.round(num).toLocaleString('en-PH')}`;
+}
+
+function ensureChartLayout(canvas) {
+  const wrap = canvas.closest('.crimson-chart-wrap');
+  if (!wrap) return null;
+
+  let kpiStrip = wrap.querySelector('.analytics-kpi-strip');
+  if (!kpiStrip) {
+    kpiStrip = document.createElement('div');
+    kpiStrip.className = 'analytics-kpi-strip';
+    wrap.prepend(kpiStrip);
+  }
+
+  if (!canvas.parentElement.classList.contains('analytics-canvas-box')) {
+    const box = document.createElement('div');
+    box.className = 'analytics-canvas-box';
+    wrap.appendChild(box);
+    box.appendChild(canvas);
+  }
+
+  return kpiStrip;
+}
+
+async function renderChart(wines, orders) {
+  const canvas = document.getElementById('wineryAnalyticsChart');
+  const subtitle = document.getElementById('chartActiveSubtitle');
+  if (!canvas || typeof Chart === 'undefined') return;
+
+  const kpiStrip = ensureChartLayout(canvas);
+
+  if (analyticsChart) {
+    analyticsChart.destroy();
+    analyticsChart = null;
+  }
+
+  const ctx = canvas.getContext('2d');
+
+  if (chartMode === 'stock') {
+    if (subtitle) subtitle.textContent = 'Cellar Bottle Distribution by Varietal';
+
+    const byCat = {};
+    wines.forEach(w => {
+      const key = w.category || 'Uncategorized';
+      byCat[key] = (byCat[key] || 0) + (Number(w.stockQuantity) || 0);
     });
-  });
 
-  document.getElementById("invSearchInput").addEventListener("input", renderInventoryTable);
-  document.getElementById("invCategoryFilter").addEventListener("change", renderInventoryTable);
-  document.getElementById("openAddWineModalBtn").addEventListener("click", () => openWineFormModal(null));
-  document.getElementById("adminWineForm").addEventListener("submit", handleSaveWine);
+    const entries = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+    const labels = entries.length ? entries.map(e => e[0]) : ['No Stock'];
+    const values = entries.length ? entries.map(e => e[1]) : [0];
+    const totalBottles = values.reduce((s, v) => s + v, 0);
+    const lowSkuCount = wines.filter(w => w.stockQuantity < 10).length;
+    const topCategory = entries[0]?.[0] || '—';
 
-  document.getElementById("ordSearchInput").addEventListener("input", renderAdminOrdersTable);
-  document.getElementById("ordStatusFilter").addEventListener("change", renderAdminOrdersTable);
-  document.getElementById("adminRefreshOrdersBtn").addEventListener("click", () => loadAdminData("admin-orders"));
-}
+    if (kpiStrip) {
+      kpiStrip.innerHTML = `
+        <div class="analytics-kpi-item">
+          <span>Total Bottles</span>
+          <strong>${totalBottles.toLocaleString('en-PH')} btl</strong>
+        </div>
+        <div class="analytics-kpi-item">
+          <span>Top Category</span>
+          <strong>${escapeHtml(topCategory)}</strong>
+        </div>
+        <div class="analytics-kpi-item">
+          <span>Low-Stock SKUs</span>
+          <strong style="color:${lowSkuCount ? '#fca5a5' : '#e6cfb0'};">${lowSkuCount} alerts</strong>
+        </div>
+      `;
+    }
 
-function formatStatusLabel(status) {
-  const s = String(status || "Pending");
-  return s.toLowerCase() === "pendingpayment" ? "Pending Payment" : s;
-}
+    const barFills = values.map(v => {
+      const grad = ctx.createLinearGradient(0, 0, 420, 0);
+      if (v < 10) {
+        grad.addColorStop(0, '#9e3545');
+        grad.addColorStop(1, '#e58a8a');
+      } else {
+        grad.addColorStop(0, '#8e6d4e');
+        grad.addColorStop(1, '#ebd6b7');
+      }
+      return grad;
+    });
 
-function animateCounter(el, target) {
-  if (!el) return;
-  const end = Number(target) || 0;
-  const start = Number(el.textContent) || 0;
-  if (start === end) { el.textContent = end; return; }
-  const steps = 16;
-  let cur = 0;
-  const timer = setInterval(() => {
-    cur++;
-    el.textContent = Math.round(start + ((end - start) * cur) / steps);
-    if (cur >= steps) { el.textContent = end; clearInterval(timer); }
-  }, 18);
-}
+    const cellarBarDecor = {
+      id: 'cellarBarDecor',
+      beforeDatasetsDraw(chart) {
+        const { ctx: c, chartArea } = chart;
+        const meta = chart.getDatasetMeta(0);
+        if (!meta?.data?.length || !chartArea) return;
+        c.save();
+        c.fillStyle = 'rgba(255, 252, 242, 0.06)';
+        meta.data.forEach(bar => {
+          const h = bar.height || 14;
+          const r = Math.min(6, h / 2);
+          c.beginPath();
+          c.roundRect(chartArea.left, bar.y - h / 2, chartArea.right - chartArea.left, h, r);
+          c.fill();
+        });
+        c.restore();
+      },
+      afterDatasetsDraw(chart) {
+        const { ctx: c, chartArea } = chart;
+        const meta = chart.getDatasetMeta(0);
+        if (!meta?.data?.length || !chartArea) return;
+        c.save();
+        c.font = '600 11px "DM Sans", sans-serif';
+        c.textAlign = 'left';
+        c.textBaseline = 'middle';
+        meta.data.forEach((bar, i) => {
+          const val = values[i] || 0;
+          const pct = totalBottles > 0 ? Math.round((val / totalBottles) * 100) : 0;
+          c.fillStyle = val < 10 ? '#fca5a5' : '#ebd6b7';
+          c.fillText(`${val} btl · ${pct}%`, chartArea.right + 10, bar.y);
+        });
+        c.restore();
+      }
+    };
 
-export async function loadAdminData(subRoute) {
-  document.getElementById("adminSidebar").classList.remove("open");
-
-  const tabs = {
-    "admin-dashboard": "admin-tab-dashboard",
-    "admin-inventory": "admin-tab-inventory",
-    "admin-orders": "admin-tab-orders",
-  };
-  Object.values(tabs).forEach((id) => document.getElementById(id).classList.add("hidden"));
-  document.getElementById(tabs[subRoute] || "admin-tab-dashboard").classList.remove("hidden");
-
-  document.querySelectorAll(".admin-nav-btn").forEach((b) =>
-    b.classList.toggle("active", b.dataset.route === subRoute)
-  );
-
-  // Match Figma sidebar tiles: Inventory shows Low-Stock Alerts; Dashboard/Orders shows Total Orders
-  const isInventory = subRoute === "admin-inventory";
-  document.getElementById("sideTileTotalOrders").classList.toggle("hidden", isInventory);
-  document.getElementById("sideTileLowStock").classList.toggle("hidden", !isInventory);
-
-  const [winesRes, ordersRes, analyticsRes] = await Promise.allSettled([
-    apiRequest("GET", "/api/v1/Wines"),
-    apiRequest("GET", "/api/Admin/orders"),
-    apiRequest("GET", "/api/Analytics/sales-report"),
-  ]);
-
-  if (winesRes.status === "fulfilled" && Array.isArray(winesRes.value)) {
-    state.wines = winesRes.value;
-  }
-  if (ordersRes.status === "fulfilled" && Array.isArray(ordersRes.value)) {
-    adminOrdersCache = ordersRes.value.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate));
-  }
-  analyticsCache = analyticsRes.status === "fulfilled" ? analyticsRes.value : null;
-
-  updateAdminKPIs();
-  populateInventoryCategories();
-
-  if (subRoute === "admin-dashboard") {
-    renderPendingOrdersMini();
-    renderRecentOrdersMini();
-    renderLowStockPanel();
-    renderThemedAnalyticsChart();
-  } else if (subRoute === "admin-inventory") {
-    renderInventoryTable();
-  } else if (subRoute === "admin-orders") {
-    renderAdminOrdersTable();
-  }
-}
-
-function updateAdminKPIs() {
-  const lowCount = state.wines.filter((w) => w.stockQuantity < 10).length;
-  const pendingList = adminOrdersCache.filter((o) =>
-    ["pending", "pendingpayment"].includes(String(o.status || "").toLowerCase())
-  );
-  const completedList = adminOrdersCache.filter((o) =>
-    ["completed", "delivered", "paid"].includes(String(o.status || "").toLowerCase())
-  );
-  const completedRevenue = completedList.reduce((sum, o) => sum + Number(o.totalAmount || 0), 0);
-
-  animateCounter(document.getElementById("sideTotalWines"), state.wines.length);
-  animateCounter(document.getElementById("sideTotalOrders"), adminOrdersCache.length);
-  animateCounter(document.getElementById("sideLowStock"), lowCount);
-  animateCounter(document.getElementById("kpiPendingOrders"), pendingList.length);
-  animateCounter(document.getElementById("kpiCompletedOrders"), completedList.length);
-
-  document.getElementById("kpiCompletedRevenue").textContent = formatPHP(completedRevenue);
-  document.getElementById("kpiLowStockBadge").textContent = `${lowCount} alerts`;
-}
-
-function renderPendingOrdersMini() {
-  const box = document.getElementById("pendingOrdersMiniList");
-  const pending = adminOrdersCache.filter((o) =>
-    ["pending", "pendingpayment"].includes(String(o.status || "").toLowerCase())
-  );
-
-  if (!pending.length) {
-    box.innerHTML = `<div class="mini-feed-row"><small>No pending orders right now.</small></div>`;
+    analyticsChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Bottles',
+          data: values,
+          backgroundColor: barFills,
+          borderRadius: 6,
+          borderSkipped: false,
+          barThickness: 15,
+          maxBarThickness: 18
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 550, easing: 'easeOutQuart' },
+        layout: { padding: { top: 2, bottom: 2, left: 2, right: 86 } },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#1f1918',
+            titleColor: '#ebd6b7',
+            bodyColor: '#fffcf2',
+            borderColor: 'rgba(169, 146, 125, 0.55)',
+            borderWidth: 1,
+            padding: 10,
+            titleFont: { family: 'Cormorant Garamond', size: 14, weight: '700' },
+            bodyFont: { family: 'DM Sans', size: 12 },
+            callbacks: {
+              label: item => {
+                const v = Number(item.raw) || 0;
+                const pct = totalBottles > 0 ? ((v / totalBottles) * 100).toFixed(1) : '0.0';
+                return ` ${v} bottles in cellar (${pct}%)`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            suggestedMax: Math.max(...values, 10) * 1.12,
+            display: false,
+            grid: { display: false }
+          },
+          y: {
+            grid: { display: false },
+            border: { display: false },
+            ticks: {
+              color: '#f2f4f3',
+              padding: 8,
+              font: { family: 'Cormorant Garamond', size: 14, weight: '600' }
+            }
+          }
+        }
+      },
+      plugins: [cellarBarDecor]
+    });
     return;
   }
-
-  box.innerHTML = "";
-  pending.slice(0, 8).forEach((o) => {
-    const row = document.createElement("div");
-    row.className = "mini-feed-row";
-    row.innerHTML = `
-      <div>
-        <strong>#${o.orderId} &bull; ${escapeHtml(o.customerName || "Customer")}</strong>
-        <small>${formatDate(o.orderDate)} &bull; ${formatStatusLabel(o.status)}</small>
-      </div>
-      <strong>${formatPHP(o.totalAmount)}</strong>
-    `;
-    box.appendChild(row);
-  });
-}
-
-function renderRecentOrdersMini() {
-  const box = document.getElementById("adminRecentOrdersFeed");
-  const top10 = adminOrdersCache.slice(0, 10);
-  if (!top10.length) {
-    box.innerHTML = `<div class="mini-feed-row"><small>No orders yet.</small></div>`;
-    return;
-  }
-
-  box.innerHTML = "";
-  top10.forEach((o) => {
-    const cls = `status-${String(o.status || "pending").toLowerCase()}`;
-    const row = document.createElement("div");
-    row.className = "mini-feed-row";
-    row.style.cursor = "pointer";
-    row.innerHTML = `
-      <div>
-        <strong>#${o.orderId} ${escapeHtml(o.customerName || "Customer")}</strong>
-        <small>${formatDate(o.orderDate)} &bull; ${formatPHP(o.totalAmount)}</small>
-      </div>
-      <span class="status-badge ${cls}">${escapeHtml(formatStatusLabel(o.status))}</span>
-    `;
-    row.addEventListener("click", () => openOrderDetailModal(o, true));
-    box.appendChild(row);
-  });
-}
-
-function renderLowStockPanel() {
-  const box = document.getElementById("lowStockList");
-  const lowItems = state.wines.filter((w) => w.stockQuantity < 10);
-  if (!lowItems.length) {
-    box.innerHTML = `<div class="mini-feed-row"><small>All wines have 10+ bottles in stock.</small></div>`;
-    return;
-  }
-
-  box.innerHTML = "";
-  lowItems.forEach((w) => {
-    const row = document.createElement("div");
-    row.className = "mini-feed-row";
-    row.innerHTML = `
-      <div>
-        <strong>${escapeHtml(w.wineName)}</strong>
-        <small style="color:#fca5a5;">${w.stockQuantity === 0 ? "Out of stock" : `Only ${w.stockQuantity} left`}</small>
-      </div>
-      <button class="btn-sand btn-xs restock-btn" type="button">Restock</button>
-    `;
-    row.querySelector(".restock-btn").addEventListener("click", () => openWineFormModal(w));
-    box.appendChild(row);
-  });
-}
-
-/* WINERY-THEMED ANALYTICS CHART (Embedded inside Crimson Inventory Summary) */
-function renderThemedAnalyticsChart() {
-  if (typeof window.Chart === "undefined") return;
-  const canvas = document.getElementById("wineryAnalyticsChart");
-  const ctx = canvas.getContext("2d");
-  const subtitle = document.getElementById("chartActiveSubtitle");
 
   let labels = [];
   let values = [];
-  let datasetLabel = "";
+  let sourceLabel = 'OLAP Warehouse';
 
-  if (activeChartMode === "stock") {
-    subtitle.textContent = "Cellar Stock Breakdown by Category";
-    datasetLabel = "Bottles in Cellar";
-    const catMap = {};
-    state.wines.forEach((w) => {
-      const k = w.category || "Other";
-      catMap[k] = (catMap[k] || 0) + (w.stockQuantity || 0);
-    });
-    labels = Object.keys(catMap);
-    values = Object.values(catMap);
-  } else {
-    subtitle.textContent = "OLAP Warehouse Revenue Trend (₱)";
-    datasetLabel = "Revenue (₱)";
-    const rows = Array.isArray(analyticsCache)
-      ? analyticsCache
-      : analyticsCache?.salesByWine || analyticsCache?.monthlySales || analyticsCache?.data || [];
-
-    if (Array.isArray(rows) && rows.length) {
-      labels = rows.map((r) => r.wineName || r.period || r.month || r.category || "Item");
-      values = rows.map((r) => Number(r.totalRevenue ?? r.revenue ?? r.totalSales ?? 0));
-    } else {
-      const byDate = {};
-      adminOrdersCache.forEach((o) => {
-        const d = formatDate(o.orderDate);
-        byDate[d] = (byDate[d] || 0) + Number(o.totalAmount || 0);
-      });
-      labels = Object.keys(byDate).reverse();
-      values = Object.values(byDate).reverse();
+  try {
+    const olap = await apiRequest('/api/Analytics/sales-by-category');
+    if (Array.isArray(olap) && olap.length) {
+      if (subtitle) subtitle.textContent = 'OLAP Warehouse Revenue by Category';
+      const sorted = [...olap].sort((a, b) => Number(b.totalRevenue || 0) - Number(a.totalRevenue || 0));
+      labels = sorted.map(r => r.category || 'Uncategorized');
+      values = sorted.map(r => Number(r.totalRevenue || 0));
     }
+  } catch {
+    /* Fall back to live order ledger below */
   }
 
-  const grad = ctx.createLinearGradient(0, 0, 0, 240);
-  grad.addColorStop(0, "#E3CEB4");
-  grad.addColorStop(1, "#8F745B");
+  if (!labels.length) {
+    sourceLabel = 'Live Ledger';
+    if (subtitle) subtitle.textContent = 'Live Order Revenue by Status';
+    const byStatus = {};
+    orders.forEach(o => {
+      if (o.status !== 'Cancelled' && o.status !== 'PaymentExpired') {
+        byStatus[o.status] = (byStatus[o.status] || 0) + (Number(o.totalAmount) || 0);
+      }
+    });
+    const entries = Object.entries(byStatus)
+      .filter(([, v]) => v > 0)
+      .sort((a, b) => b[1] - a[1]);
+    labels = entries.length ? entries.map(e => e[0]) : ['No Revenue'];
+    values = entries.length ? entries.map(e => e[1]) : [0];
+  }
 
-  if (chartInstance) chartInstance.destroy();
-  chartInstance = new window.Chart(ctx, {
-    type: "bar",
+  const totalRev = values.reduce((s, v) => s + v, 0);
+  const topSegment = labels[0] || '—';
+
+  if (kpiStrip) {
+    kpiStrip.innerHTML = `
+      <div class="analytics-kpi-item">
+        <span>Tracked Revenue</span>
+        <strong>${formatCurrency(totalRev)}</strong>
+      </div>
+      <div class="analytics-kpi-item">
+        <span>Leading Segment</span>
+        <strong>${escapeHtml(topSegment)}</strong>
+      </div>
+      <div class="analytics-kpi-item">
+        <span>Ledger Source</span>
+        <strong>${sourceLabel}</strong>
+      </div>
+    `;
+  }
+
+  const cellarDoughnutCenter = {
+    id: 'cellarDoughnutCenter',
+    afterDraw(chart) {
+      const meta = chart.getDatasetMeta(0);
+      if (!meta?.data?.length) return;
+      const { x, y } = meta.data[0];
+      const { ctx: c } = chart;
+      c.save();
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillStyle = '#ebd6b7';
+      c.font = '700 18px "Cormorant Garamond", Georgia, serif';
+      c.fillText(formatCompactPhp(totalRev), x, y - 6);
+      c.fillStyle = 'rgba(242, 244, 243, 0.65)';
+      c.font = '600 9px "DM Sans", sans-serif';
+      c.fillText('TOTAL REVENUE', x, y + 12);
+      c.restore();
+    }
+  };
+
+  analyticsChart = new Chart(ctx, {
+    type: 'doughnut',
     data: {
-      labels: labels.length ? labels : ["No Data"],
+      labels,
       datasets: [{
-        label: datasetLabel,
-        data: values.length ? values : [0],
-        backgroundColor: grad,
-        hoverBackgroundColor: "#FFFCF2",
-        borderColor: "#F2F4F3",
-        borderWidth: 1,
-        borderRadius: 4,
-        maxBarThickness: 48,
-      }],
+        data: totalRev > 0 ? values : [1],
+        backgroundColor: totalRev > 0
+          ? ['#ebd6b7', '#c2986d', '#9e5356', '#7b2f3d', '#6e5c4a']
+          : ['rgba(169, 146, 125, 0.2)'],
+        borderColor: '#2a070f',
+        borderWidth: 2,
+        borderRadius: 5,
+        spacing: 2,
+        hoverOffset: 5
+      }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      animation: { duration: 650, easing: "easeOutQuart" },
+      cutout: '72%',
+      animation: { duration: 600, easing: 'easeOutQuart' },
       plugins: {
-        legend: { display: false },
+        legend: {
+          display: true,
+          position: 'right',
+          labels: {
+            color: '#f2f4f3',
+            boxWidth: 10,
+            boxHeight: 10,
+            usePointStyle: true,
+            pointStyle: 'circle',
+            padding: 12,
+            font: { family: 'DM Sans', size: 11 },
+            generateLabels(chart) {
+              const ds = chart.data.datasets[0];
+              return chart.data.labels.map((lbl, i) => {
+                const v = values[i] || 0;
+                const pct = totalRev > 0 ? Math.round((v / totalRev) * 100) : 0;
+                return {
+                  text: `${lbl} (${pct}%)`,
+                  fillStyle: ds.backgroundColor[i % ds.backgroundColor.length],
+                  fontColor: '#f2f4f3',
+                  strokeStyle: 'transparent',
+                  index: i
+                };
+              });
+            }
+          }
+        },
         tooltip: {
-          backgroundColor: "#252422",
-          titleColor: "#A9927D",
-          bodyColor: "#FFFCF2",
-          borderColor: "#A9927D",
+          backgroundColor: '#1f1918',
+          titleColor: '#ebd6b7',
+          bodyColor: '#fffcf2',
+          borderColor: 'rgba(169, 146, 125, 0.55)',
           borderWidth: 1,
-          titleFont: { family: "Cormorant Garamond", size: 14, weight: "bold" },
-          bodyFont: { family: "DM Sans", size: 12 },
           padding: 10,
-        },
-      },
-      scales: {
-        x: {
-          grid: { display: false },
-          ticks: { color: "#F2F4F3", font: { family: "Cormorant Garamond", size: 13 } },
-          border: { color: "rgba(169,146,125,0.35)" },
-        },
-        y: {
-          beginAtZero: true,
-          grid: { color: "rgba(242,244,243,0.12)", tickLength: 0 },
-          ticks: { color: "#D6C5B3", font: { family: "DM Sans", size: 11 } },
-          border: { display: false },
-        },
-      },
+          titleFont: { family: 'Cormorant Garamond', size: 14, weight: '700' },
+          bodyFont: { family: 'DM Sans', size: 12 },
+          callbacks: {
+            label: item => {
+              const v = values[item.dataIndex] || 0;
+              const pct = totalRev > 0 ? ((v / totalRev) * 100).toFixed(1) : '0.0';
+              return ` ${formatCurrency(v)} (${pct}%)`;
+            }
+          }
+        }
+      }
     },
+    plugins: [cellarDoughnutCenter]
   });
 }
 
-/* INVENTORY MANAGEMENT */
-function populateInventoryCategories() {
-  const select = document.getElementById("invCategoryFilter");
-  const cur = select.value;
-  const cats = ["All", ...new Set(state.wines.map((w) => w.category).filter(Boolean))];
-  select.innerHTML = cats.map((c) => `<option value="${escapeHtml(c)}">${c === "All" ? "All Categories" : escapeHtml(c)}</option>`).join("");
-  if (cats.includes(cur)) select.value = cur;
+export async function renderAdminDashboard() {
+  const [wines, orders] = await Promise.all([loadWines(true), fetchAdminOrders()]);
+  updateSidebarCounts(wines, orders);
+
+  const pending = orders.filter(o => ['Pending', 'PendingPayment', 'Paid', 'Processing'].includes(o.status));
+  const completed = orders.filter(o => o.status === 'Completed');
+  const completedRev = completed.reduce((s, o) => s + o.totalAmount, 0);
+  const lowStock = wines
+    .filter(w => w.stockQuantity < 10)
+    .sort((a, b) => a.stockQuantity - b.stockQuantity);
+
+  document.getElementById('kpiPendingOrders').textContent = String(pending.length);
+  document.getElementById('kpiCompletedOrders').textContent = String(completed.length);
+  document.getElementById('kpiCompletedRevenue').textContent = formatCurrency(completedRev);
+  document.getElementById('kpiLowStockBadge').textContent = String(lowStock.length);
+
+  const pendingFeed = document.getElementById('pendingOrdersMiniList');
+  if (pendingFeed) {
+    pendingFeed.innerHTML = pending.length
+      ? pending.slice(0, 8).map(o => `
+          <div class="mini-feed-row">
+            <div>
+              <strong>#${o.orderId} &bull; ${escapeHtml(o.customerName)}</strong>
+              <small>${escapeHtml(o.status)} &bull; ${formatCurrency(o.totalAmount)}</small>
+            </div>
+            <span class="pill-sand">${o.items.reduce((s, i) => s + i.quantity, 0)} btl</span>
+          </div>
+        `).join('')
+      : '<p class="muted-text" style="color:var(--accent-light);">All orders are fulfilled.</p>';
+  }
+
+  const recentFeed = document.getElementById('adminRecentOrdersFeed');
+  if (recentFeed) {
+    recentFeed.innerHTML = orders.length
+      ? orders.slice(0, 6).map(o => `
+          <div class="mini-feed-row">
+            <div>
+              <strong>#${o.orderId} ${escapeHtml(o.customerName)}</strong>
+              <small>${escapeHtml(o.status)}</small>
+            </div>
+            <strong>${formatCurrency(o.totalAmount)}</strong>
+          </div>
+        `).join('')
+      : '<p class="muted-text" style="color:var(--accent-light);">No orders recorded yet.</p>';
+  }
+
+  const lowList = document.getElementById('lowStockList');
+  if (lowList) {
+    lowList.innerHTML = lowStock.length
+      ? lowStock.map(w => `
+          <div class="mini-feed-row" data-quick-restock="${w.productId}" style="cursor:pointer;">
+            <div>
+              <strong>${escapeHtml(w.wineName)}</strong>
+              <small>${escapeHtml(w.category)}</small>
+            </div>
+            <span class="pill-sand">${w.stockQuantity} left</span>
+          </div>
+        `).join('')
+      : '<p class="muted-text" style="color:var(--accent-light);">All cellar shelves well stocked.</p>';
+  }
+
+  await renderChart(wines, orders);
 }
 
-function renderInventoryTable() {
-  const q = document.getElementById("invSearchInput").value.trim().toLowerCase();
-  const cat = document.getElementById("invCategoryFilter").value;
-  const tbody = document.getElementById("adminInventoryTbody");
+export async function renderAdminInventory() {
+  const wines = await loadWines(true);
+  updateSidebarCounts(wines, adminOrdersCache);
 
-  const list = state.wines.filter((w) => {
-    if (cat !== "All" && w.category !== cat) return false;
-    if (q && !w.wineName.toLowerCase().includes(q)) return false;
+  const strictAdmin = isStrictAdmin();
+  document.getElementById('openAddWineModalBtn')?.classList.toggle('hidden', !strictAdmin);
+
+  const search = (document.getElementById('invSearchInput')?.value || '').trim().toLowerCase();
+  const cat = document.getElementById('invCategoryFilter')?.value || 'All';
+
+  const filtered = wines.filter(w => {
+    if (search && !w.wineName.toLowerCase().includes(search) && !w.description.toLowerCase().includes(search)) {
+      return false;
+    }
+    if (cat !== 'All' && w.category !== cat) return false;
     return true;
   });
 
-  if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="6" style="opacity:0.75;">No wines match your filter.</td></tr>`;
-    return;
+  const tbody = document.getElementById('adminInventoryTbody');
+  if (!tbody) return;
+
+  tbody.innerHTML = filtered.length
+    ? filtered.map(w => {
+        const stockCls = w.stockQuantity <= 0 ? 'stock-out' : w.stockQuantity < 10 ? 'stock-low' : 'stock-ok';
+        return `
+          <tr>
+            <td><div class="inv-thumb">${renderWineVisual(w, 'thumb')}</div></td>
+            <td>
+              <strong>${escapeHtml(w.wineName)}</strong>
+              <div style="font-size:0.75rem;color:var(--accent-light);max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                ${escapeHtml(w.description || 'No tasting notes')}
+              </div>
+            </td>
+            <td>${escapeHtml(w.category)}</td>
+            <td><strong>${formatCurrency(w.price)}</strong></td>
+            <td><span class="stock-badge ${stockCls}">${w.stockQuantity}</span></td>
+            <td>
+              <div class="action-btn-group">
+                <button class="btn-sand btn-xs" data-restock-wine="${w.productId}" type="button">+10 Stock</button>
+                ${strictAdmin ? `<button class="btn-outline-light btn-xs" data-edit-wine="${w.productId}" type="button">Edit</button>` : ''}
+                ${strictAdmin ? `<button class="btn-danger btn-xs" data-delete-wine="${w.productId}" type="button">Delete</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('')
+    : '<tr><td colspan="6" style="text-align:center;padding:24px;">No wines found matching your filter.</td></tr>';
+}
+
+export async function renderAdminOrders() {
+  const orders = await fetchAdminOrders();
+  updateSidebarCounts(getCachedWines(), orders);
+
+  const search = (document.getElementById('ordSearchInput')?.value || '').trim().toLowerCase();
+  const statusFilter = document.getElementById('ordStatusFilter')?.value || 'All';
+
+  const filtered = orders.filter(o => {
+    if (statusFilter !== 'All' && o.status !== statusFilter) return false;
+    if (
+      search &&
+      !String(o.orderId).includes(search) &&
+      !o.customerName.toLowerCase().includes(search) &&
+      !o.customerEmail.toLowerCase().includes(search)
+    ) {
+      return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById('adminOrdersTbody');
+  if (!tbody) return;
+
+  const statuses = ['Pending', 'PendingPayment', 'Paid', 'Processing', 'Completed', 'PaymentExpired', 'Cancelled'];
+  const statusLabels = {
+    PendingPayment: 'Pending Payment',
+    PaymentExpired: 'Payment Expired'
+  };
+
+  tbody.innerHTML = filtered.length
+    ? filtered.map(o => {
+        const productsSummary = o.items.length
+          ? o.items.map(i => `${i.quantity}× ${escapeHtml(i.wineName)}`).join(', ')
+          : '—';
+        return `
+          <tr>
+            <td><strong>#${o.orderId}</strong></td>
+            <td>
+              <strong>${escapeHtml(o.customerName)}</strong>
+              <div style="font-size:0.74rem;color:var(--accent-light);">${escapeHtml(o.customerEmail)}</div>
+            </td>
+            <td>${escapeHtml(formatDate(o.orderDate))}</td>
+            <td style="max-width:240px;font-size:0.78rem;">${productsSummary}</td>
+            <td><strong>${formatCurrency(o.totalAmount)}</strong></td>
+            <td>
+              <select class="inline-status-select" data-order-status="${o.orderId}">
+                ${statuses.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${statusLabels[s] || s}</option>`).join('')}
+              </select>
+            </td>
+            <td>
+              <button class="btn-sand btn-xs" data-admin-view-order="${o.orderId}" type="button">Details</button>
+            </td>
+          </tr>
+        `;
+      }).join('')
+    : '<tr><td colspan="7" style="text-align:center;padding:24px;">No orders match your current filter.</td></tr>';
+}
+
+export async function renderAdminUsers(forceFetch = true) {
+  const tbody = document.getElementById('adminUsersTbody');
+  if (!tbody) return;
+
+  if (forceFetch || !adminUsersCache.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:24px;">Loading accounts...</td></tr>';
+    try {
+      const res = await apiRequest('/api/admin/customers');
+      adminUsersCache = Array.isArray(res) ? res : [];
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:24px;color:#fca5a5;">${escapeHtml(err.message || 'Unable to load users.')}</td></tr>`;
+      return;
+    }
   }
 
-  tbody.innerHTML = "";
-  list.forEach((w) => {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td><div class="inv-thumb">${renderWineVisual(w, 44)}</div></td>
-      <td>
-        <strong>${escapeHtml(w.wineName)}</strong>
-        <div style="font-size:0.76rem;color:#D8C7B8;max-width:280px;">${escapeHtml(w.description || "—")}</div>
-      </td>
-      <td>${escapeHtml(w.category || "—")}</td>
-      <td><strong>${formatPHP(w.price)}</strong></td>
-      <td><span class="stock-badge ${w.stockQuantity === 0 ? "stock-out" : w.stockQuantity < 10 ? "stock-low" : "stock-ok"}">${w.stockQuantity}</span></td>
-      <td class="action-btn-group">
-        <button class="btn-sand btn-xs edit-w-btn" type="button">Edit / Restock</button>
-        <button class="btn-danger btn-xs del-w-btn" type="button">Delete</button>
-      </td>
-    `;
+  const search = (document.getElementById('usrSearchInput')?.value || '').trim().toLowerCase();
+  const roleFilter = document.getElementById('usrRoleFilter')?.value || 'All';
+  const currentUserId = Number(getUser()?.userId || 0);
 
-    tr.querySelector(".edit-w-btn").addEventListener("click", () => openWineFormModal(w));
-    tr.querySelector(".del-w-btn").addEventListener("click", async () => {
-      if (!confirm(`Delete "${w.wineName}" permanently?`)) return;
-      try {
-        await apiRequest("DELETE", `/api/Admin/wines/${w.productId}`);
-        showToast("Wine deleted");
-        loadAdminData("admin-inventory");
-      } catch (err) {
-        showToast(err.message, true);
-      }
-    });
-    tbody.appendChild(tr);
+  const filtered = adminUsersCache.filter(u => {
+    const role = u.roleName || 'Customer';
+    if (roleFilter !== 'All' && role !== roleFilter) return false;
+    if (search && !(u.fullName || '').toLowerCase().includes(search) && !(u.email || '').toLowerCase().includes(search)) {
+      return false;
+    }
+    return true;
   });
+
+  tbody.innerHTML = filtered.length
+    ? filtered.map(u => {
+        const isRowAdmin = String(u.roleName || '').toLowerCase() === 'admin';
+        const isSelf = Number(u.userId) === currentUserId;
+        const roleControl = isRowAdmin
+          ? '<span class="pill-sand">Admin</span>'
+          : `
+            <select class="inline-status-select" data-user-role="${u.userId}">
+              <option value="2" ${u.roleName === 'Staff' ? 'selected' : ''}>Staff</option>
+              <option value="3" ${u.roleName !== 'Staff' ? 'selected' : ''}>Customer</option>
+            </select>
+          `;
+
+        return `
+          <tr>
+            <td>
+              <strong>${escapeHtml(u.fullName || 'Unnamed')}</strong>
+              <div style="font-size:0.74rem;color:var(--accent-light);">${escapeHtml(u.email || '')}</div>
+            </td>
+            <td>
+              <div>${escapeHtml(u.phone || 'No phone')}</div>
+              <div style="font-size:0.74rem;color:var(--accent-light);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                ${escapeHtml(u.address || 'No delivery address')}
+              </div>
+            </td>
+            <td>${escapeHtml(formatDate(u.createdAt))}</td>
+            <td>${roleControl}</td>
+            <td>
+              ${isRowAdmin || isSelf
+                ? '<span style="font-size:0.74rem;color:var(--accent-light);">Protected</span>'
+                : `<button class="btn-danger btn-xs" data-delete-user="${u.userId}" type="button">Delete</button>`}
+            </td>
+          </tr>
+        `;
+      }).join('')
+    : '<tr><td colspan="5" style="text-align:center;padding:24px;">No matching accounts found.</td></tr>';
 }
 
-function openWineFormModal(wine) {
-  editingWineId = wine ? wine.productId : null;
-  document.getElementById("adminWineModalTitle").textContent = wine ? `Edit / Restock: ${wine.wineName}` : "Add New Wine";
-  document.getElementById("awName").value = wine?.wineName || "";
-  document.getElementById("awCategory").value = wine?.category || "";
-  document.getElementById("awPrice").value = wine?.price ?? "";
-  document.getElementById("awStock").value = wine?.stockQuantity ?? "";
-  document.getElementById("awDesc").value = wine?.description || "";
-  document.getElementById("awImageUrl").value = wine ? (state.wineImages[wine.productId] || "") : "";
-  document.getElementById("adminWineModal").classList.remove("hidden");
-}
-
-async function handleSaveWine(e) {
-  e.preventDefault();
-  const dto = {
-    wineName: document.getElementById("awName").value.trim(),
-    category: document.getElementById("awCategory").value.trim(),
-    price: parseFloat(document.getElementById("awPrice").value) || 0,
-    stockQuantity: parseInt(document.getElementById("awStock").value, 10) || 0,
-    description: document.getElementById("awDesc").value.trim() || null,
-  };
-  const imgUrl = document.getElementById("awImageUrl").value.trim();
+export async function renderAdminFaqs() {
+  const tbody = document.getElementById('adminFaqsTbody');
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:24px;">Loading Sommelier FAQs...</td></tr>';
 
   try {
-    let saved;
-    if (editingWineId) {
-      saved = await apiRequest("PUT", `/api/Admin/wines/${editingWineId}`, dto);
-      saveWineImage(editingWineId, imgUrl);
-      showToast("Wine updated successfully.");
-    } else {
-      saved = await apiRequest("POST", "/api/Admin/wines", dto);
-      if (saved?.productId && imgUrl) saveWineImage(saved.productId, imgUrl);
-      showToast("New wine added to cellar.");
-    }
-    document.getElementById("adminWineModal").classList.add("hidden");
-    const activeTab = document.querySelector(".admin-nav-btn.active")?.dataset.route || "admin-inventory";
-    loadAdminData(activeTab);
+    const res = await apiRequest('/api/Admin/faqs');
+    adminFaqsCache = Array.isArray(res) ? res : [];
   } catch (err) {
-    showToast(err.message || "Could not save wine", true);
-  }
-}
-
-/* ORDER MANAGEMENT */
-function renderAdminOrdersTable() {
-  const q = document.getElementById("ordSearchInput").value.trim().toLowerCase();
-  const st = document.getElementById("ordStatusFilter").value;
-  const tbody = document.getElementById("adminOrdersTbody");
-
-  const list = adminOrdersCache.filter((o) => {
-    if (st !== "All" && String(o.status).toLowerCase() !== st.toLowerCase()) return false;
-    if (q && !`${o.orderId} ${o.customerName} ${o.customerEmail}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
-
-  if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="7" style="opacity:0.75;">No orders match your filter.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:24px;color:#fca5a5;">${escapeHtml(err.message || 'Unable to load FAQs.')}</td></tr>`;
     return;
   }
 
-  tbody.innerHTML = "";
-  list.forEach((o) => {
-    const items = o.items || o.orderItems || [];
-    const summary = items.length
-      ? items.slice(0, 2).map((i) => `${i.quantity}x ${i.wineName || `Wine #${i.productId}`}`).join(", ") +
-        (items.length > 2 ? ` +${items.length - 2} more` : "")
-      : "—";
+  tbody.innerHTML = adminFaqsCache.length
+    ? adminFaqsCache.map(f => `
+        <tr>
+          <td><strong>#${f.faqId}</strong></td>
+          <td style="max-width:260px;"><strong>${escapeHtml(f.question)}</strong></td>
+          <td style="max-width:360px;font-size:0.8rem;color:rgba(242,244,243,0.9);">${escapeHtml(f.answer)}</td>
+          <td>
+            <button class="btn-danger btn-xs" data-delete-faq="${f.faqId}" type="button">Delete</button>
+          </td>
+        </tr>
+      `).join('')
+    : '<tr><td colspan="4" style="text-align:center;padding:24px;">No FAQs added yet.</td></tr>';
+}
 
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td><strong>#${o.orderId}</strong></td>
-      <td>
-        <strong>${escapeHtml(o.customerName || "Customer")}</strong>
-        <div style="font-size:0.74rem;color:#D8C7B8;">${escapeHtml(o.customerEmail || "")}</div>
-      </td>
-      <td>${formatDate(o.orderDate)}</td>
-      <td style="font-size:0.8rem;">${escapeHtml(summary)}</td>
-      <td><strong>${formatPHP(o.totalAmount)}</strong></td>
-      <td>
-        <select class="inline-status-select">
-          ${["Pending", "PendingPayment", "Processing", "Completed", "Cancelled"]
-            .map((s) => `<option value="${s}" ${String(o.status).toLowerCase() === s.toLowerCase() ? "selected" : ""}>${formatStatusLabel(s)}</option>`)
-            .join("")}
-        </select>
-      </td>
-      <td class="action-btn-group">
-        <button class="btn-sand btn-xs view-d-btn" type="button">Details</button>
-        <button class="btn-danger btn-xs cancel-d-btn" type="button">Cancel</button>
-      </td>
-    `;
+function openWineFormModal(wine = null) {
+  editingWineId = wine ? wine.productId : null;
+  document.getElementById('adminWineModalTitle').textContent = wine ? `Edit: ${wine.wineName}` : 'Add New Wine';
+  document.getElementById('awName').value = wine?.wineName || '';
+  document.getElementById('awCategory').value = wine?.category || '';
+  document.getElementById('awPrice').value = wine ? wine.price : '';
+  document.getElementById('awStock').value = wine ? wine.stockQuantity : '';
+  document.getElementById('awImageUrl').value = wine?.imageUrl || '';
+  document.getElementById('awDesc').value = wine?.description || '';
 
-    tr.querySelector(".inline-status-select").addEventListener("change", async (e) => {
-      const next = e.target.value;
-      try {
-        await apiRequest("PUT", `/api/v1/Orders/${o.orderId}/status`, next);
-        o.status = next;
-        updateAdminKPIs();
-        showToast(`Order #${o.orderId} updated to ${formatStatusLabel(next)}`);
-      } catch (err) {
-        showToast(err.message, true);
-        renderAdminOrdersTable();
-      }
+  const fileInput = document.getElementById('awImageFile');
+  if (fileInput) fileInput.value = '';
+
+  const preview = document.getElementById('awImagePreview');
+  if (preview) {
+    preview.innerHTML = wine?.imageUrl
+      ? `<img src="${escapeHtml(wine.imageUrl)}" alt="Preview" /><span>Current photo</span>`
+      : 'No custom photo';
+  }
+
+  document.getElementById('adminWineModal')?.classList.remove('hidden');
+}
+
+function compressImageToDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read image file.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Invalid image file.'));
+      img.onload = () => {
+        const maxW = 420;
+        const maxH = 560;
+        let { width, height } = img;
+        const scale = Math.min(1, maxW / width, maxH / height);
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/webp', 0.82));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+export function initAdmin() {
+  document.getElementById('lowStockList')?.addEventListener('click', e => {
+    const row = e.target.closest('[data-quick-restock]');
+    if (!row) return;
+    e.stopPropagation();
+    const wine = getCachedWines().find(w => w.productId === Number(row.dataset.quickRestock));
+    window.location.hash = '#admin-inventory';
+    if (wine && isStrictAdmin()) openWineFormModal(wine);
+  });
+
+  document.getElementById('kpiPendingCard')?.addEventListener('click', () => {
+    window.location.hash = '#admin-orders';
+  });
+
+  document.querySelectorAll('.chart-tab-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      document.querySelectorAll('.chart-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      chartMode = btn.dataset.chartMode || 'stock';
+      await renderChart(getCachedWines(), adminOrdersCache);
     });
+  });
 
-    tr.querySelector(".view-d-btn").addEventListener("click", () => openOrderDetailModal(o, true));
-    tr.querySelector(".cancel-d-btn").addEventListener("click", async () => {
-      if (!confirm(`Cancel Order #${o.orderId}?`)) return;
-      try {
-        await apiRequest("PUT", `/api/v1/Orders/${o.orderId}/status`, "Cancelled");
-        showToast(`Order #${o.orderId} cancelled.`);
-        loadAdminData("admin-orders");
-      } catch (err) {
-        showToast(err.message, true);
+  document.getElementById('invSearchInput')?.addEventListener('input', () => renderAdminInventory());
+  document.getElementById('invCategoryFilter')?.addEventListener('change', () => renderAdminInventory());
+  document.getElementById('openAddWineModalBtn')?.addEventListener('click', () => openWineFormModal(null));
+
+  document.getElementById('awImageFile')?.addEventListener('change', async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageToDataUrl(file);
+      document.getElementById('awImageUrl').value = dataUrl;
+      const preview = document.getElementById('awImagePreview');
+      if (preview) preview.innerHTML = `<img src="${dataUrl}" alt="Bottle preview" /><span>Ready to save</span>`;
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  });
+
+  document.getElementById('adminWineForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const rawImage = document.getElementById('awImageUrl').value.trim();
+    const dbImageUrl = toDbImageUrl(rawImage);
+    const payload = {
+      wineName: document.getElementById('awName').value.trim(),
+      category: document.getElementById('awCategory').value.trim(),
+      price: parseFloat(document.getElementById('awPrice').value),
+      stockQuantity: parseInt(document.getElementById('awStock').value, 10),
+      description: document.getElementById('awDesc').value.trim() || null,
+      imageUrl: dbImageUrl
+    };
+
+    try {
+      let savedId = editingWineId;
+      if (editingWineId) {
+        await apiRequest(`/api/v1/Wines/${editingWineId}`, { method: 'PUT', body: payload });
+        showToast('Wine vintage updated.', 'success', 'Inventory Updated');
+      } else {
+        const created = await apiRequest('/api/v1/Wines', { method: 'POST', body: payload });
+        savedId = Number(created?.productId ?? created?.id ?? 0);
+        showToast('New wine added to cellar.', 'success', 'Wine Added');
       }
-    });
+      if (savedId) {
+        setCustomWineImage(savedId, rawImage);
+      }
+      document.getElementById('adminWineModal')?.classList.add('hidden');
+      await renderAdminInventory();
+    } catch (err) {
+      showToast(err.message || 'Failed to save wine.', 'error');
+    }
+  });
 
-    tbody.appendChild(tr);
+  document.getElementById('adminInventoryTbody')?.addEventListener('click', async e => {
+    const restockBtn = e.target.closest('[data-restock-wine]');
+    const editBtn = e.target.closest('[data-edit-wine]');
+    const delBtn = e.target.closest('[data-delete-wine]');
+    const wines = getCachedWines();
+
+    if (restockBtn) {
+      const id = Number(restockBtn.dataset.restockWine);
+      const wine = wines.find(w => w.productId === id);
+      if (!wine) return;
+      try {
+        if (isStrictAdmin()) {
+          await apiRequest(`/api/v1/Wines/${id}`, {
+            method: 'PUT',
+            body: {
+              wineName: wine.wineName,
+              description: wine.description || null,
+              price: wine.price,
+              stockQuantity: wine.stockQuantity + 10,
+              category: wine.category,
+              imageUrl: toDbImageUrl(wine.imageUrl)
+            }
+          });
+        } else {
+          await apiRequest(`/api/Staff/inventory/${id}`, {
+            method: 'PUT',
+            body: JSON.stringify(wine.stockQuantity + 10)
+          });
+        }
+        showToast(`Added +10 bottles to ${wine.wineName}.`, 'success', 'Restocked');
+        await renderAdminInventory();
+      } catch (err) {
+        showToast(err.message || 'Restock failed.', 'error');
+      }
+    } else if (editBtn) {
+      const wine = wines.find(w => w.productId === Number(editBtn.dataset.editWine));
+      if (wine) openWineFormModal(wine);
+    } else if (delBtn) {
+      const id = Number(delBtn.dataset.deleteWine);
+      const wine = wines.find(w => w.productId === id);
+      if (!wine) return;
+
+      const ok = await showConfirmModal({
+        title: 'Remove Vintage?',
+        message: `Remove "${wine.wineName}" from the cellar catalog?`,
+        confirmText: 'Delete Wine',
+        cancelText: 'Keep Wine',
+        danger: true
+      });
+      if (!ok) return;
+
+      try {
+        await apiRequest(`/api/v1/Wines/${id}`, { method: 'DELETE' });
+        setCustomWineImage(id, '');
+        showToast('Wine removed.', 'info', 'Inventory Updated');
+        await renderAdminInventory();
+      } catch (err) {
+        showToast(err.message || 'Unable to delete wine.', 'error');
+      }
+    }
+  });
+
+  document.getElementById('ordSearchInput')?.addEventListener('input', () => renderAdminOrders());
+  document.getElementById('ordStatusFilter')?.addEventListener('change', () => renderAdminOrders());
+  document.getElementById('adminRefreshOrdersBtn')?.addEventListener('click', () => renderAdminOrders());
+
+  document.getElementById('adminOrdersTbody')?.addEventListener('change', async e => {
+    const sel = e.target.closest('[data-order-status]');
+    if (!sel) return;
+    const orderId = Number(sel.dataset.orderStatus);
+    const status = sel.value;
+    try {
+      await apiRequest(`/api/v1/Orders/${orderId}/status`, {
+        method: 'PUT',
+        body: JSON.stringify(status)
+      });
+      showToast(`Order #${orderId} updated to ${status}.`, 'success', 'Status Updated');
+      await renderAdminOrders();
+    } catch (err) {
+      showToast(err.message || 'Failed to update status.', 'error');
+      await renderAdminOrders();
+    }
+  });
+
+  document.getElementById('adminOrdersTbody')?.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-admin-view-order]');
+    if (!btn) return;
+    const orderId = Number(btn.dataset.adminViewOrder);
+    const cached = adminOrdersCache.find(o => o.orderId === orderId) || null;
+    await openOrderDetailModal(orderId, true, cached);
+  });
+
+  // USERS & ROLES EVENTS
+  document.getElementById('usrSearchInput')?.addEventListener('input', () => renderAdminUsers(false));
+  document.getElementById('usrRoleFilter')?.addEventListener('change', () => renderAdminUsers(false));
+  document.getElementById('adminRefreshUsersBtn')?.addEventListener('click', () => renderAdminUsers(true));
+
+  document.getElementById('adminUsersTbody')?.addEventListener('change', async e => {
+    const sel = e.target.closest('[data-user-role]');
+    if (!sel) return;
+    const userId = Number(sel.dataset.userRole);
+    const roleId = Number(sel.value);
+    try {
+      await apiRequest(`/api/Admin/users/${userId}/role`, {
+        method: 'PUT',
+        body: JSON.stringify(roleId)
+      });
+      showToast(`Updated account role to ${roleId === 2 ? 'Staff' : 'Customer'}.`, 'success', 'Role Updated');
+      await renderAdminUsers(true);
+    } catch (err) {
+      showToast(err.message || 'Unable to change role.', 'error');
+      await renderAdminUsers(true);
+    }
+  });
+
+  document.getElementById('adminUsersTbody')?.addEventListener('click', async e => {
+    const delBtn = e.target.closest('[data-delete-user]');
+    if (!delBtn) return;
+    const id = Number(delBtn.dataset.deleteUser);
+    const user = adminUsersCache.find(u => Number(u.userId) === id);
+    if (!user) return;
+
+    const ok = await showConfirmModal({
+      title: 'Delete Account?',
+      message: `Delete "${user.fullName}" (${user.email}) permanently?`,
+      confirmText: 'Delete Account',
+      cancelText: 'Cancel',
+      danger: true
+    });
+    if (!ok) return;
+
+    try {
+      await apiRequest(`/api/admin/customers/${id}`, { method: 'DELETE' });
+      showToast('Account deleted.', 'info', 'Users Updated');
+      await renderAdminUsers(true);
+    } catch (err) {
+      showToast(err.message || 'Unable to delete account.', 'error');
+    }
+  });
+
+  // SOMMELIER FAQS EVENTS
+  document.getElementById('adminFaqForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const qInput = document.getElementById('faqQuestionInput');
+    const aInput = document.getElementById('faqAnswerInput');
+    const question = qInput.value.trim();
+    const answer = aInput.value.trim();
+    if (!question || !answer) return;
+
+    try {
+      await apiRequest('/api/Admin/faqs', {
+        method: 'POST',
+        body: { question, answer }
+      });
+      qInput.value = '';
+      aInput.value = '';
+      showToast('FAQ saved to Sommelier knowledge base.', 'success', 'FAQ Added');
+      await renderAdminFaqs();
+    } catch (err) {
+      showToast(err.message || 'Failed to add FAQ.', 'error');
+    }
+  });
+
+  document.getElementById('adminFaqsTbody')?.addEventListener('click', async e => {
+    const delBtn = e.target.closest('[data-delete-faq]');
+    if (!delBtn) return;
+    const faqId = Number(delBtn.dataset.deleteFaq);
+
+    const ok = await showConfirmModal({
+      title: `Delete FAQ #${faqId}?`,
+      message: 'This question will be removed from the Sommelier knowledge base.',
+      confirmText: 'Delete FAQ',
+      cancelText: 'Keep FAQ',
+      danger: true
+    });
+    if (!ok) return;
+
+    try {
+      await apiRequest(`/api/Admin/faqs/${faqId}`, { method: 'DELETE' });
+      showToast('FAQ removed.', 'info', 'FAQs Updated');
+      await renderAdminFaqs();
+    } catch (err) {
+      showToast(err.message || 'Failed to delete FAQ.', 'error');
+    }
   });
 }

@@ -1,190 +1,238 @@
-import { state, apiRequest, escapeHtml, formatPHP, bottleSvg, renderWineVisual } from "./api.js";
-import { addToBasket } from "./basket.js";
+import { apiRequest, formatCurrency, escapeHtml, renderWineVisual, normalizeWine, observeScrollReveals, showToast } from './api.js';
+import { addToBasket } from './basket.js';
 
-export function initCatalog({ onNavigate }) {
-  document.getElementById("heroBottleArt").innerHTML = bottleSvg("Red Wine", 300);
+let winesCache = [];
 
-  const rerender = () => renderCatalogGrid();
-  ["catSearchInput", "catMinPrice", "catMaxPrice"].forEach((id) =>
-    document.getElementById(id).addEventListener("input", rerender)
-  );
-  ["catCategorySelect", "catAvailSelect", "catSortSelect"].forEach((id) =>
-    document.getElementById(id).addEventListener("change", rerender)
-  );
-
-  document.getElementById("catResetBtn").addEventListener("click", () => {
-    document.getElementById("catSearchInput").value = "";
-    document.getElementById("catCategorySelect").value = "All";
-    document.getElementById("catMinPrice").value = "";
-    document.getElementById("catMaxPrice").value = "";
-    document.getElementById("catAvailSelect").value = "all";
-    document.getElementById("catSortSelect").value = "default";
-    renderCatalogGrid();
-  });
-
-  document.getElementById("navQuickSearch").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-      document.getElementById("catSearchInput").value = e.target.value;
-      onNavigate("wines");
-    }
-  });
+export function getCachedWines() {
+  return winesCache;
 }
 
-export async function loadWinesData() {
+export async function loadWines(force = false) {
+  if (winesCache.length && !force) return winesCache;
   try {
-    const wines = await apiRequest("GET", "/api/v1/Wines");
-    state.wines = Array.isArray(wines) ? wines : [];
-  } catch {
-    state.wines = [];
+    const res = await apiRequest('/api/v1/Wines');
+    const list = Array.isArray(res) ? res : (res?.items || res?.data || []);
+    winesCache = list.map(normalizeWine).filter(Boolean);
+    populateCategoryOptions();
+    return winesCache;
+  } catch (err) {
+    showToast(err.message || 'Unable to load cellar catalog.', 'error');
+    return winesCache;
   }
-  populateCategoryDropdowns();
-  renderHomeSections();
-  renderCatalogGrid();
 }
 
-function populateCategoryDropdowns() {
-  const categories = ["All", ...new Set(state.wines.map((w) => w.category).filter(Boolean))];
-  const select = document.getElementById("catCategorySelect");
-  const current = select.value;
-  select.innerHTML = categories
-    .map((c) => `<option value="${escapeHtml(c)}">${c === "All" ? "All Categories" : escapeHtml(c)}</option>`)
-    .join("");
-  if (categories.includes(current)) select.value = current;
+function populateCategoryOptions() {
+  const categories = [...new Set(winesCache.map(w => w.category).filter(Boolean))].sort();
+  ['catCategorySelect', 'invCategoryFilter'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const prev = sel.value || 'All';
+    sel.innerHTML = '<option value="All">All Categories</option>' +
+      categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    if (categories.includes(prev)) sel.value = prev;
+  });
 }
 
-export function renderHomeSections() {
-  const highlights = document.getElementById("heroHighlights");
-  highlights.innerHTML = state.wines
-    .slice(0, 3)
-    .map((w) => `<span class="highlight-chip"><strong>${escapeHtml(w.wineName)}</strong> &bull; ${formatPHP(w.price)}</span>`)
-    .join("");
+function getStockBadge(stock) {
+  if (stock <= 0) return { cls: 'out', text: 'Sold Out' };
+  if (stock < 10) return { cls: 'low', text: `Only ${stock} Left` };
+  return { cls: 'ok', text: `${stock} In Cellar` };
+}
 
-  const grid = document.getElementById("bestSellersGrid");
-  const topFour = [...state.wines].sort((a, b) => b.price - a.price).slice(0, 4);
+function buildWineCardHtml(wine, index) {
+  const badge = getStockBadge(wine.stockQuantity);
+  const outOfStock = wine.stockQuantity <= 0;
+  return `
+    <article class="scrapbook-card reveal-on-scroll" style="--stagger:${Math.min(index * 70, 350)}ms;">
+      <div class="washi-tape" aria-hidden="true"></div>
+      <div class="scrap-photo" data-open-wine="${wine.productId}" style="cursor:pointer;">
+        <div class="scrap-photo-inner">
+          ${renderWineVisual(wine, 'card')}
+          <span class="ink-stamp ${badge.cls}">${badge.text}</span>
+        </div>
+      </div>
+      <div class="scrap-meta-row">
+        <span class="scrap-cat-tag">${escapeHtml(wine.category)}</span>
+      </div>
+      <h4 class="scrap-title" data-open-wine="${wine.productId}" style="cursor:pointer;">${escapeHtml(wine.wineName)}</h4>
+      <p class="scrap-note">${escapeHtml(wine.description || 'Estate-bottled reserve vintage.')}</p>
+      <div class="scrap-footer">
+        <span class="price-ticket">${formatCurrency(wine.price)}</span>
+        <div class="scrap-btn-row">
+          <button class="btn-scrap-notes" data-open-wine="${wine.productId}" type="button">Notes</button>
+          <button class="btn-scrap-basket" data-add-wine="${wine.productId}" type="button" ${outOfStock ? 'disabled' : ''}>
+            ${outOfStock ? 'Sold Out' : '+ Basket'}
+          </button>
+        </div>
+      </div>
+    </article>
+  `;
+}
 
-  if (!topFour.length) {
-    grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">No wines available in the cellar yet.</div>`;
-    return;
+export async function renderHomeView() {
+  const wines = await loadWines(true);
+  const highlights = document.getElementById('heroHighlights');
+  const heroArt = document.getElementById('heroBottleArt');
+  const grid = document.getElementById('bestSellersGrid');
+
+  const categoriesCount = new Set(wines.map(w => w.category)).size;
+  const inStockCount = wines.filter(w => w.stockQuantity > 0).length;
+
+  if (highlights) {
+    highlights.innerHTML = `
+      <span class="highlight-chip"><strong>${wines.length}</strong> Cellar Labels</span>
+      <span class="highlight-chip"><strong>${categoriesCount}</strong> Varietal Styles</span>
+      <span class="highlight-chip"><strong>${inStockCount}</strong> Ready to Ship</span>
+    `;
   }
 
-  grid.innerHTML = "";
-  topFour.forEach((wine, idx) => grid.appendChild(createScrapbookCard(wine, "Order Now", idx)));
+  const featured = wines.find(w => w.stockQuantity > 0) || wines[0] || { wineName: 'Reserve Cabernet', category: 'Red Wine' };
+  if (heroArt) {
+    heroArt.innerHTML = renderWineVisual(featured, 'hero');
+  }
+
+  if (grid) {
+    const bestSellers = [...wines]
+      .sort((a, b) => (b.stockQuantity > 0) - (a.stockQuantity > 0) || b.price - a.price)
+      .slice(0, 4);
+
+    grid.innerHTML = bestSellers.length
+      ? bestSellers.map((w, i) => buildWineCardHtml(w, i)).join('')
+      : '<div class="empty-box full-span">No vintages are currently listed in the cellar.</div>';
+
+    observeScrollReveals(grid);
+  }
 }
 
-export function renderCatalogGrid() {
-  const q = document.getElementById("catSearchInput").value.trim().toLowerCase();
-  const cat = document.getElementById("catCategorySelect").value;
-  const minP = parseFloat(document.getElementById("catMinPrice").value);
-  const maxP = parseFloat(document.getElementById("catMaxPrice").value);
-  const avail = document.getElementById("catAvailSelect").value;
-  const sort = document.getElementById("catSortSelect").value;
+export async function renderCatalogView(forceRefresh = true) {
+  await loadWines(forceRefresh);
+  const search = (document.getElementById('catSearchInput')?.value || '').trim().toLowerCase();
+  const category = document.getElementById('catCategorySelect')?.value || 'All';
+  const minPrice = parseFloat(document.getElementById('catMinPrice')?.value);
+  const maxPrice = parseFloat(document.getElementById('catMaxPrice')?.value);
+  const avail = document.getElementById('catAvailSelect')?.value || 'all';
+  const sort = document.getElementById('catSortSelect')?.value || 'default';
 
-  let list = state.wines.filter((w) => {
-    if (cat !== "All" && w.category !== cat) return false;
-    if (q && !`${w.wineName} ${w.description} ${w.category}`.toLowerCase().includes(q)) return false;
-    if (!Number.isNaN(minP) && w.price < minP) return false;
-    if (!Number.isNaN(maxP) && w.price > maxP) return false;
-    if (avail === "in" && w.stockQuantity <= 0) return false;
-    if (avail === "low" && (w.stockQuantity <= 0 || w.stockQuantity >= 10)) return false;
-    if (avail === "out" && w.stockQuantity > 0) return false;
+  let filtered = winesCache.filter(w => {
+    if (search && !w.wineName.toLowerCase().includes(search) && !w.description.toLowerCase().includes(search) && !w.category.toLowerCase().includes(search)) {
+      return false;
+    }
+    if (category !== 'All' && w.category !== category) return false;
+    if (!Number.isNaN(minPrice) && w.price < minPrice) return false;
+    if (!Number.isNaN(maxPrice) && w.price > maxPrice) return false;
+    if (avail === 'in' && w.stockQuantity <= 0) return false;
+    if (avail === 'low' && (w.stockQuantity <= 0 || w.stockQuantity >= 10)) return false;
+    if (avail === 'out' && w.stockQuantity > 0) return false;
     return true;
   });
 
-  if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
-  else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
-  else if (sort === "name-asc") list.sort((a, b) => a.wineName.localeCompare(b.wineName));
+  if (sort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+  else if (sort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+  else if (sort === 'name-asc') filtered.sort((a, b) => a.wineName.localeCompare(b.wineName));
 
-  document.getElementById("catalogResultCount").textContent = `Showing ${list.length} of ${state.wines.length} bottles`;
-
-  const grid = document.getElementById("catalogGrid");
-  if (!list.length) {
-    grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">No wines match your current filters.</div>`;
-    return;
+  const countEl = document.getElementById('catalogResultCount');
+  if (countEl) {
+    countEl.textContent = `Showing ${filtered.length} of ${winesCache.length} cellar vintages`;
   }
 
-  grid.innerHTML = "";
-  list.forEach((wine, idx) => grid.appendChild(createScrapbookCard(wine, "Inspect", idx)));
+  const grid = document.getElementById('catalogGrid');
+  if (grid) {
+    grid.innerHTML = filtered.length
+      ? filtered.map((w, i) => buildWineCardHtml(w, i)).join('')
+      : '<div class="empty-box full-span">No wines match your active filters. Try resetting your search.</div>';
+
+    observeScrollReveals(grid);
+  }
 }
 
-function stockStampHtml(qty) {
-  if (qty <= 0) return `<span class="ink-stamp out">Sold Out</span>`;
-  if (qty < 10) return `<span class="ink-stamp low">Only ${qty} Left</span>`;
-  return `<span class="ink-stamp ok">${qty} In Cellar</span>`;
-}
+export function openWineModal(productId) {
+  const wine = winesCache.find(w => w.productId === Number(productId));
+  const modal = document.getElementById('wineDetailModal');
+  const body = document.getElementById('wineDetailBody');
+  if (!wine || !modal || !body) return;
 
-function createScrapbookCard(wine, buttonLabel, idx) {
-  const card = document.createElement("article");
-  card.className = "scrapbook-card";
-  card.style.animationDelay = `${Math.min(idx * 65, 360)}ms`;
-  const entryNo = String(wine.productId ?? idx + 1).padStart(3, "0");
-
-  card.innerHTML = `
-    <span class="washi-tape" aria-hidden="true"></span>
-    <div class="scrap-photo">
-      <div class="scrap-photo-inner">
-        ${renderWineVisual(wine, 146)}
-        ${stockStampHtml(wine.stockQuantity)}
-      </div>
-    </div>
-    <div class="scrap-meta-row">
-      <span class="scrap-cat-tag">${escapeHtml(wine.category || "Cellar")}</span>
-      <span>No. ${entryNo}</span>
-    </div>
-    <h3 class="scrap-title">${escapeHtml(wine.wineName)}</h3>
-    <p class="scrap-note">"${escapeHtml(wine.description || "Aged vintage from Oak Vine Cellar.")}"</p>
-    <div class="scrap-footer">
-      <span class="price-ticket">${formatPHP(wine.price)}</span>
-      <button class="btn-outline-dark btn-xs view-wine-btn" type="button">${buttonLabel}</button>
-    </div>
-  `;
-
-  card.querySelector(".view-wine-btn").addEventListener("click", () => openWineDetailModal(wine));
-  card.querySelector(".scrap-photo").addEventListener("click", () => openWineDetailModal(wine));
-  return card;
-}
-
-export function openWineDetailModal(wine) {
-  const modal = document.getElementById("wineDetailModal");
-  const body = document.getElementById("wineDetailBody");
-  const out = wine.stockQuantity <= 0;
-  let qty = 1;
+  const badge = getStockBadge(wine.stockQuantity);
+  const outOfStock = wine.stockQuantity <= 0;
 
   body.innerHTML = `
     <div class="wine-modal-grid">
-      <div class="wine-modal-art">${renderWineVisual(wine, 195)}</div>
+      <div class="wine-modal-art">${renderWineVisual(wine, 'modal')}</div>
       <div class="stack-12">
-        <div>
-          <span class="cat-pill">${escapeHtml(wine.category || "Estate")}</span>
-          <h2 class="serif-heading mt-8" style="font-size:1.75rem;">${escapeHtml(wine.wineName)}</h2>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="cat-pill">${escapeHtml(wine.category)}</span>
+          <span class="stock-badge stock-${badge.cls}">${badge.text}</span>
         </div>
-        <p class="wine-card-price" style="font-size:1.35rem;">${formatPHP(wine.price)}</p>
-        <p class="muted-text" style="font-style:italic;">${escapeHtml(wine.description || "Carefully aged vintage from Oak Vine Cellar.")}</p>
-        <p class="muted-text"><strong>Stock Available:</strong> ${out ? "Out of Stock" : `${wine.stockQuantity} bottles`}</p>
+        <h2 class="serif-heading" style="font-size:1.85rem;line-height:1.15;">${escapeHtml(wine.wineName)}</h2>
+        <div class="wine-card-price" style="font-size:1.35rem;">${formatCurrency(wine.price)} <small class="muted-text">/ 750ml bottle</small></div>
+        <p style="font-size:0.92rem;color:var(--text-dark);line-height:1.6;">
+          ${escapeHtml(wine.description || 'Crafted in small estate batches with balanced oak tannins and a lingering finish.')}
+        </p>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;">
           <div class="qty-stepper">
-            <button id="mdDec" type="button">−</button>
-            <span id="mdQty">1</span>
-            <button id="mdInc" type="button">+</button>
+            <button id="modalQtyMinus" type="button" ${outOfStock ? 'disabled' : ''}>−</button>
+            <span id="modalQtyVal">1</span>
+            <button id="modalQtyPlus" type="button" ${outOfStock ? 'disabled' : ''}>+</button>
           </div>
-          <button id="mdAddBasket" class="btn-crimson" type="button" ${out ? "disabled" : ""}>
-            ${out ? "Out of Stock" : "Add to Basket"}
+          <button id="modalAddBasketBtn" class="btn-crimson" type="button" ${outOfStock ? 'disabled' : ''}>
+            ${outOfStock ? 'Out of Stock' : 'Add to Basket'}
           </button>
         </div>
       </div>
     </div>
   `;
 
-  const qtySpan = body.querySelector("#mdQty");
-  body.querySelector("#mdDec").addEventListener("click", () => {
-    if (qty > 1) qtySpan.textContent = --qty;
+  modal.classList.remove('hidden');
+
+  let qty = 1;
+  const maxQty = Math.max(1, wine.stockQuantity);
+  const valEl = document.getElementById('modalQtyVal');
+  document.getElementById('modalQtyMinus')?.addEventListener('click', () => {
+    if (qty > 1) {
+      qty--;
+      valEl.textContent = String(qty);
+    }
   });
-  body.querySelector("#mdInc").addEventListener("click", () => {
-    if (qty < wine.stockQuantity) qtySpan.textContent = ++qty;
+  document.getElementById('modalQtyPlus')?.addEventListener('click', () => {
+    if (qty < maxQty) {
+      qty++;
+      valEl.textContent = String(qty);
+    }
   });
-  body.querySelector("#mdAddBasket").addEventListener("click", async () => {
+  document.getElementById('modalAddBasketBtn')?.addEventListener('click', async () => {
     await addToBasket(wine, qty);
-    modal.classList.add("hidden");
+    modal.classList.add('hidden');
+  });
+}
+
+export function initCatalog() {
+  ['catSearchInput', 'catCategorySelect', 'catMinPrice', 'catMaxPrice', 'catAvailSelect', 'catSortSelect'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener(el.tagName === 'INPUT' ? 'input' : 'change', () => renderCatalogView(false));
   });
 
-  modal.classList.remove("hidden");
+  document.getElementById('catResetBtn')?.addEventListener('click', () => {
+    document.getElementById('catSearchInput').value = '';
+    document.getElementById('catCategorySelect').value = 'All';
+    document.getElementById('catMinPrice').value = '';
+    document.getElementById('catMaxPrice').value = '';
+    document.getElementById('catAvailSelect').value = 'all';
+    document.getElementById('catSortSelect').value = 'default';
+    renderCatalogView(false);
+  });
+
+  document.addEventListener('click', async e => {
+    const openBtn = e.target.closest('[data-open-wine]');
+    if (openBtn) {
+      openWineModal(openBtn.dataset.openWine);
+      return;
+    }
+
+    const addBtn = e.target.closest('[data-add-wine]');
+    if (addBtn && !addBtn.disabled) {
+      const id = Number(addBtn.dataset.addWine);
+      const wine = winesCache.find(w => w.productId === id);
+      if (wine) await addToBasket(wine, 1);
+    }
+  });
 }

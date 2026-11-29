@@ -2,13 +2,14 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 using WineryOrderSystemAPI.Data;
 using WineryOrderSystemAPI.DTOs;
 using WineryOrderSystemAPI.Models;
 
 namespace WineryOrderSystemAPI.Controllers
 {
-    [Authorize(Roles = "Customer,Admin")]
+    [Authorize(Roles = "Customer,Staff,Admin")]
     [ApiController]
     [Route("api/v1/[controller]")]
     public class CartController : ControllerBase
@@ -22,10 +23,19 @@ namespace WineryOrderSystemAPI.Controllers
             _mapper = mapper;
         }
 
+        private int GetCurrentUserId() =>
+            int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+
+        private bool CanAccessUser(int targetUserId) =>
+            targetUserId == GetCurrentUserId() || User.IsInRole("Admin");
+
         // GET: api/v1/Cart/{userId}
         [HttpGet("{userId:int}")]
         public async Task<ActionResult<CartReadDto>> GetCart(int userId)
         {
+            if (!CanAccessUser(userId))
+                return Forbid();
+
             var cart = await _context.Carts
                 .Include(c => c.CartItems)
                     .ThenInclude(ci => ci.Wine)
@@ -50,6 +60,9 @@ namespace WineryOrderSystemAPI.Controllers
         [HttpPost("{userId:int}/items")]
         public async Task<ActionResult<CartReadDto>> AddItem(int userId, [FromBody] AddCartItemDto dto)
         {
+            if (!CanAccessUser(userId))
+                return Forbid();
+
             var wine = await _context.Wines.FindAsync(dto.ProductId);
             if (wine == null)
                 return BadRequest($"Wine with ProductId {dto.ProductId} does not exist.");
@@ -98,7 +111,6 @@ namespace WineryOrderSystemAPI.Controllers
             cart.UpdatedAt = DateTime.UtcNow;
             await _context.SaveChangesAsync();
 
-            // Reload with Product for mapping
             await _context.Entry(cart)
                 .Collection(c => c.CartItems)
                 .Query()
@@ -119,6 +131,9 @@ namespace WineryOrderSystemAPI.Controllers
             if (item == null)
                 return NotFound("Cart item not found.");
 
+            if (!CanAccessUser(item.Cart.UserId))
+                return Forbid();
+
             var wine = await _context.Wines.FindAsync(item.ProductId);
             if (wine == null)
                 return BadRequest("Wine not found.");
@@ -127,6 +142,7 @@ namespace WineryOrderSystemAPI.Controllers
                 return BadRequest($"Insufficient stock. Available: {wine.StockQuantity}");
 
             item.Quantity = dto.Quantity;
+            item.UnitPrice = wine.Price;
             item.Cart.UpdatedAt = DateTime.UtcNow;
 
             await _context.SaveChangesAsync();
@@ -150,6 +166,9 @@ namespace WineryOrderSystemAPI.Controllers
             if (item == null)
                 return NotFound("Cart item not found.");
 
+            if (!CanAccessUser(item.Cart.UserId))
+                return Forbid();
+
             _context.CartItems.Remove(item);
             item.Cart.UpdatedAt = DateTime.UtcNow;
             await _context.SaveChangesAsync();
@@ -161,6 +180,9 @@ namespace WineryOrderSystemAPI.Controllers
         [HttpDelete("{userId:int}/clear")]
         public async Task<IActionResult> ClearCart(int userId)
         {
+            if (!CanAccessUser(userId))
+                return Forbid();
+
             var cart = await _context.Carts
                 .Include(c => c.CartItems)
                 .FirstOrDefaultAsync(c => c.UserId == userId);

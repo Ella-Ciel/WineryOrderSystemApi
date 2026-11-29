@@ -1,125 +1,384 @@
-import { state, apiRequest, updateStoredUser, escapeHtml, formatPHP, formatDate, showToast } from "./api.js";
+import { apiRequest, getUser, setUser, formatCurrency, formatDate, escapeHtml, normalizeOrder, isTrustedXenditUrl, showConfirmModal, showToast } from './api.js';
+import { loadWines } from './catalog.js';
+import { syncOrderStatusNotifications, pushNotification } from './notifications.js';
 
-export function initOrdersAndProfile() {
-  document.getElementById("refreshUserOrdersBtn").addEventListener("click", loadUserOrders);
+let userOrdersCache = [];
+let activeOrderFilter = 'All';
 
-  document.getElementById("profileForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const payload = {
-      fullName: document.getElementById("profFullName").value.trim(),
-      phone: document.getElementById("profPhone").value.trim() || null,
-      address: document.getElementById("profAddress").value.trim() || null,
-    };
+function statusBadgeHtml(status) {
+  const raw = String(status || 'Pending');
+  const key = raw.toLowerCase().replace(/\s+/g, '');
+  const labels = {
+    PendingPayment: 'Pending Payment',
+    PaymentExpired: 'Payment Expired'
+  };
+  return `<span class="status-badge status-${escapeHtml(key)}">${escapeHtml(labels[raw] || raw)}</span>`;
+}
 
-    try {
-      await apiRequest("PUT", `/api/Users/${state.user.userId}/details`, payload);
-      updateStoredUser(payload);
-      showToast("Profile updated successfully.");
-    } catch (err) {
-      showToast(err.message || "Could not update profile", true);
-    }
+function updateOrdersKpis(orders) {
+  const pendingCount = orders.filter(o => o.status === 'Pending' || o.status === 'PendingPayment').length;
+  const paidCount = orders.filter(o => ['Paid', 'Processing', 'Completed'].includes(o.status)).length;
+  const spend = orders
+    .filter(o => ['Paid', 'Processing', 'Completed'].includes(o.status))
+    .reduce((sum, o) => sum + o.totalAmount, 0);
+
+  const elTotal = document.getElementById('ordKpiTotal');
+  const elPending = document.getElementById('ordKpiPending');
+  const elPaid = document.getElementById('ordKpiPaid');
+  const elSpend = document.getElementById('ordKpiSpend');
+
+  if (elTotal) elTotal.textContent = String(orders.length);
+  if (elPending) elPending.textContent = String(pendingCount);
+  if (elPaid) elPaid.textContent = String(paidCount);
+  if (elSpend) elSpend.textContent = formatCurrency(spend);
+}
+
+function renderOrdersRows() {
+  const tbody = document.getElementById('userOrdersTbody');
+  if (!tbody) return;
+
+  const filtered = userOrdersCache.filter(o => {
+    if (activeOrderFilter === 'All') return true;
+    if (activeOrderFilter === 'Pending') return o.status === 'Pending' || o.status === 'PendingPayment';
+    if (activeOrderFilter === 'Cancelled') return o.status === 'Cancelled' || o.status === 'PaymentExpired';
+    return o.status === activeOrderFilter;
   });
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:30px;">${
+      userOrdersCache.length ? 'No orders match this status filter.' : 'You have not placed any orders yet.'
+    }</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(o => {
+    const canPay = o.status === 'Pending' || o.status === 'PendingPayment';
+    const canCancel = o.status === 'Pending' || o.status === 'PendingPayment';
+    return `
+      <tr>
+        <td><strong>#${o.orderId}</strong></td>
+        <td>${escapeHtml(formatDate(o.orderDate))}</td>
+        <td><strong>${formatCurrency(o.totalAmount)}</strong></td>
+        <td>${statusBadgeHtml(o.status)}</td>
+        <td>
+          <div class="action-btn-group">
+            <button class="btn-scrap-notes" data-view-order="${o.orderId}" type="button">Receipt</button>
+            ${canPay ? `<button class="btn-scrap-basket" data-pay-order="${o.orderId}" type="button">Pay Now</button>` : ''}
+            ${canCancel ? `<button class="btn-danger btn-xs" data-cancel-order="${o.orderId}" type="button">Cancel</button>` : ''}
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
 }
 
-export function renderProfilePage() {
-  document.getElementById("profEmail").value = state.user?.email || "";
-  document.getElementById("profRole").value = state.user?.role || "Customer";
-  document.getElementById("profFullName").value = state.user?.fullName || "";
-  document.getElementById("profPhone").value = state.user?.phone || "";
-  document.getElementById("profAddress").value = state.user?.address || "";
-}
+export async function renderOrdersView() {
+  const tbody = document.getElementById('userOrdersTbody');
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:24px;">Loading your cellar orders...</td></tr>';
 
-export async function loadUserOrders() {
-  const tbody = document.getElementById("userOrdersTbody");
-  if (!state.user?.userId) return;
-
-  tbody.innerHTML = `<tr><td colspan="5" class="muted-text">Loading orders...</td></tr>`;
   try {
-    const orders = await apiRequest("GET", `/api/v1/Orders/user/${state.user.userId}`);
-    const sorted = (Array.isArray(orders) ? orders : []).sort(
-      (a, b) => new Date(b.orderDate) - new Date(a.orderDate)
-    );
+    const res = await apiRequest('/api/v1/Orders/my-orders');
+    const list = Array.isArray(res) ? res : (res?.items || res?.data || []);
+    userOrdersCache = list.map(normalizeOrder).filter(Boolean).sort((a, b) => b.orderId - a.orderId);
 
-    if (!sorted.length) {
-      tbody.innerHTML = `<tr><td colspan="5" class="muted-text">You have not placed any orders yet.</td></tr>`;
-      return;
+    const awaitingSync = userOrdersCache.filter(o => o.status === 'PendingPayment');
+    if (awaitingSync.length) {
+      await Promise.all(
+        awaitingSync.map(o =>
+          apiRequest(`/api/v1/Payments/sync/${o.orderId}`, { method: 'POST' })
+            .then(sync => {
+              if (sync?.orderStatus) o.status = sync.orderStatus;
+            })
+            .catch(() => {})
+        )
+      );
+      await loadWines(true);
     }
 
-    tbody.innerHTML = "";
-    sorted.forEach((order) => {
-      const isPending = String(order.status || "").toLowerCase() === "pending";
-      const statusCls = `status-${String(order.status || "pending").toLowerCase()}`;
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>#${order.orderId}</strong></td>
-        <td>${formatDate(order.orderDate)}</td>
-        <td><strong>${formatPHP(order.totalAmount)}</strong></td>
-        <td><span class="status-badge ${statusCls}">${escapeHtml(order.status)}</span></td>
-        <td class="action-btn-group">
-          <button class="btn-outline-dark btn-xs view-ord-btn" type="button">View Items</button>
-          ${isPending ? `<button class="btn-danger btn-xs cancel-ord-btn" type="button">Cancel Order</button>` : ""}
-        </td>
-      `;
-
-      tr.querySelector(".view-ord-btn").addEventListener("click", () => openOrderDetailModal(order));
-      const cancelBtn = tr.querySelector(".cancel-ord-btn");
-      if (cancelBtn) {
-        cancelBtn.addEventListener("click", async () => {
-          if (!confirm(`Cancel Order #${order.orderId}? Stock will be restored.`)) return;
-          try {
-            await apiRequest("PUT", `/api/v1/Orders/${order.orderId}/status`, "Cancelled");
-            showToast(`Order #${order.orderId} cancelled.`);
-            loadUserOrders();
-          } catch (err) {
-            showToast(err.message || "Could not cancel order", true);
-          }
-        });
-      }
-      tbody.appendChild(tr);
-    });
+    syncOrderStatusNotifications(userOrdersCache);
+    updateOrdersKpis(userOrdersCache);
+    renderOrdersRows();
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="5" class="muted-text">Error: ${escapeHtml(err.message)}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:24px;color:#991b1b;">${escapeHtml(err.message || 'Failed to load orders.')}</td></tr>`;
   }
 }
 
-export function openOrderDetailModal(order, includeCustomerInfo = false) {
-  const modal = document.getElementById("orderDetailModal");
-  const body = document.getElementById("orderDetailBody");
-  const items = order.items || order.orderItems || [];
+export async function openOrderDetailModal(orderId, isAdminView = false, adminOrderOverride = null) {
+  const modal = document.getElementById('orderDetailModal');
+  const body = document.getElementById('orderDetailBody');
+  if (!modal || !body) return;
 
-  const customerBlock = includeCustomerInfo
-    ? `<div class="channel-info-box mb-16">
-         <strong>Customer:</strong> ${escapeHtml(order.customerName || "—")} (${escapeHtml(order.customerEmail || "—")})<br/>
-         <strong>Delivery Address:</strong> ${escapeHtml(order.customerAddress || order.address || "On file")}
-       </div>`
-    : "";
+  modal.classList.remove('hidden');
+  body.innerHTML = '<p style="text-align:center;padding:24px;">Fetching order ledger...</p>';
 
-  const rows = items
-    .map((i) => {
-      const sub = i.lineTotal ?? i.unitPrice * i.quantity;
-      return `<tr>
-        <td>${escapeHtml(i.wineName || `Wine #${i.productId}`)}</td>
-        <td>${i.quantity}</td>
-        <td>${formatPHP(i.unitPrice)}</td>
-        <td><strong>${formatPHP(sub)}</strong></td>
-      </tr>`;
-    })
-    .join("");
+  try {
+    const raw = await apiRequest(`/api/v1/Orders/${orderId}`);
+    const order = normalizeOrder(raw);
+    const user = getUser();
 
-  body.innerHTML = `
-    <h2 class="serif-heading mb-12">Order #${order.orderId}</h2>
-    <p class="muted-text mb-12">Placed on ${formatDate(order.orderDate)} • Status: <strong>${escapeHtml(order.status)}</strong></p>
-    ${customerBlock}
-    <div class="table-responsive">
-      <table class="data-table">
-        <thead><tr><th>Wine</th><th>Qty</th><th>Unit Price</th><th>Subtotal</th></tr></thead>
-        <tbody>${rows || `<tr><td colspan="4" class="muted-text">No line items available.</td></tr>`}</tbody>
-      </table>
-    </div>
-    <div style="display:flex;justify-content:flex-end;margin-top:16px;font-size:1.1rem;">
-      <strong>Grand Total: <span style="color:var(--crimson);">${formatPHP(order.totalAmount)}</span></strong>
-    </div>
-  `;
+    const customerName = adminOrderOverride?.customerName || order.customerName || user?.fullName || 'Customer';
+    const phone = adminOrderOverride?.phone || order.phone || (!isAdminView ? user?.phone : '') || 'N/A';
+    const address = adminOrderOverride?.shippingAddress || order.shippingAddress || (!isAdminView ? user?.address : '') || '—';
 
-  modal.classList.remove("hidden");
+    const stepMap = {
+      Pending: 0,
+      PendingPayment: 0,
+      Paid: 1,
+      Processing: 2,
+      Completed: 3
+    };
+    const currentIdx = stepMap[order.status] ?? 0;
+
+    const stepperHtml = (order.status === 'Cancelled' || order.status === 'PaymentExpired')
+      ? `<div style="padding:10px;background:#fee2e2;color:#991b1b;border-radius:8px;font-weight:700;text-align:center;margin:12px 0;">${
+          order.status === 'PaymentExpired' ? 'Xendit Payment Expired — Reserved bottles restored to cellar' : 'Order Cancelled — Reserved bottles restored to cellar'
+        }</div>`
+      : `
+        <div class="order-stepper">
+          ${['Placed', 'Paid', 'Packing', 'Delivered'].map((label, idx) => `
+            <div class="order-step ${currentIdx >= idx ? 'done' : ''}">
+              <div class="order-step-dot"></div>
+              <span>${label}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+    body.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-right:24px;">
+        <h2 class="serif-heading" style="font-size:1.65rem;">Order #${order.orderId}</h2>
+        ${statusBadgeHtml(order.status)}
+      </div>
+      <p class="muted-text">${escapeHtml(formatDate(order.orderDate))} &bull; Channel: ${escapeHtml(order.paymentMethod)}</p>
+      ${stepperHtml}
+      <div class="card-light mb-12" style="padding:14px;">
+        <p style="font-size:0.86rem;"><strong>Recipient:</strong> ${escapeHtml(customerName)} (${escapeHtml(phone)})</p>
+        <p style="font-size:0.86rem;margin-top:4px;"><strong>Delivery Address:</strong> ${escapeHtml(address)}</p>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Bottle</th>
+              <th>Qty</th>
+              <th>Unit Price</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${order.items.map(it => `
+              <tr>
+                <td>${escapeHtml(it.wineName)}</td>
+                <td>${it.quantity}</td>
+                <td>${formatCurrency(it.unitPrice)}</td>
+                <td><strong>${formatCurrency(it.subtotal)}</strong></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--border-soft);">
+        <span class="muted-text">${isAdminView ? 'Warehouse Ledger View' : 'Thank you for choosing Oak Vine Cellar'}</span>
+        <strong style="font-size:1.2rem;color:var(--crimson);">Total: ${formatCurrency(order.totalAmount)}</strong>
+      </div>
+    `;
+  } catch (err) {
+    body.innerHTML = `<p style="color:#991b1b;">${escapeHtml(err.message || 'Unable to load order receipt.')}</p>`;
+  }
+}
+
+function hydratePassportCard(user, orders = []) {
+  const fullName = user?.fullName || 'Cellar Member';
+  const initials = fullName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(w => w[0].toUpperCase())
+    .join('') || 'OV';
+
+  const paidSpend = orders
+    .filter(o => ['Paid', 'Processing', 'Completed'].includes(o.status))
+    .reduce((s, o) => s + o.totalAmount, 0);
+
+  const crest = document.getElementById('passportInitials');
+  const nameEl = document.getElementById('passportName');
+  const roleEl = document.getElementById('passportRoleBadge');
+  const emailEl = document.getElementById('passportEmail');
+  const countEl = document.getElementById('passportOrdersCount');
+  const spendEl = document.getElementById('passportTotalSpent');
+
+  if (crest) crest.textContent = initials;
+  if (nameEl) nameEl.textContent = fullName;
+  if (roleEl) roleEl.textContent = user?.role || 'Customer';
+  if (emailEl) emailEl.textContent = user?.email || '—';
+  if (countEl) countEl.textContent = String(orders.length);
+  if (spendEl) spendEl.textContent = formatCurrency(paidSpend);
+}
+
+export async function renderProfileView() {
+  let user = getUser();
+  if (!user) return;
+
+  document.getElementById('profEmail').value = user.email || '';
+  document.getElementById('profRole').value = user.role || 'Customer';
+  document.getElementById('profFullName').value = user.fullName || '';
+  document.getElementById('profPhone').value = user.phone || '';
+  document.getElementById('profAddress').value = user.address || '';
+  hydratePassportCard(user, userOrdersCache);
+
+  try {
+    const [fresh, ordersRes] = await Promise.all([
+      apiRequest('/api/users/me').catch(() => null),
+      apiRequest('/api/v1/Orders/my-orders').catch(() => null)
+    ]);
+
+    if (fresh) {
+      user = {
+        ...user,
+        fullName: fresh.fullName || user.fullName,
+        phone: fresh.phone || '',
+        address: fresh.address || '',
+        role: fresh.role || user.role
+      };
+      setUser(user);
+      document.getElementById('profFullName').value = user.fullName;
+      document.getElementById('profPhone').value = user.phone;
+      document.getElementById('profAddress').value = user.address;
+    }
+
+    if (ordersRes) {
+      const list = Array.isArray(ordersRes) ? ordersRes : (ordersRes?.items || ordersRes?.data || []);
+      userOrdersCache = list.map(normalizeOrder).filter(Boolean);
+    }
+
+    hydratePassportCard(user, userOrdersCache);
+  } catch {
+    /* Keep cached values */
+  }
+}
+
+export function initOrders() {
+  document.getElementById('refreshUserOrdersBtn')?.addEventListener('click', () => renderOrdersView());
+
+  document.getElementById('orderStatusPills')?.addEventListener('click', e => {
+    const pill = e.target.closest('[data-ord-filter]');
+    if (!pill) return;
+    activeOrderFilter = pill.dataset.ordFilter || 'All';
+    document.querySelectorAll('#orderStatusPills .filter-pill-btn').forEach(b => {
+      b.classList.toggle('active', b === pill);
+    });
+    renderOrdersRows();
+  });
+
+  document.getElementById('userOrdersTbody')?.addEventListener('click', async e => {
+    const viewBtn = e.target.closest('[data-view-order]');
+    const payBtn = e.target.closest('[data-pay-order]');
+    const cancelBtn = e.target.closest('[data-cancel-order]');
+
+    if (viewBtn) {
+      await openOrderDetailModal(Number(viewBtn.dataset.viewOrder), false);
+    } else if (payBtn) {
+      const id = Number(payBtn.dataset.payOrder);
+      payBtn.disabled = true;
+      try {
+        const res = await apiRequest(`/api/v1/Payments/create-invoice/${id}`, { method: 'POST' });
+        const url = res?.invoiceUrl;
+        if (isTrustedXenditUrl(url)) window.location.href = url;
+        else showToast('Invalid or untrusted payment URL returned by server.', 'error');
+      } catch (err) {
+        showToast(err.message || 'Unable to create Xendit invoice.', 'error');
+        await renderOrdersView();
+      } finally {
+        payBtn.disabled = false;
+      }
+    } else if (cancelBtn) {
+      const id = Number(cancelBtn.dataset.cancelOrder);
+      const ok = await showConfirmModal({
+        title: `Cancel Order #${id}?`,
+        message: 'Your pending Xendit payment link will be expired and reserved bottles returned to cellar stock.',
+        confirmText: 'Cancel Order',
+        cancelText: 'Keep Order',
+        danger: true
+      });
+      if (!ok) return;
+
+      cancelBtn.disabled = true;
+      try {
+        await apiRequest(`/api/v1/Orders/${id}/cancel`, { method: 'POST' });
+        await loadWines(true);
+        await renderOrdersView();
+        pushNotification({
+          title: `Order #${id} Cancelled`,
+          message: 'Payment link expired and reserved bottles returned to stock.',
+          type: 'info',
+          route: 'orders'
+        });
+      } catch (err) {
+        showToast(err.message || 'Could not cancel order.', 'error');
+        await renderOrdersView();
+      } finally {
+        cancelBtn.disabled = false;
+      }
+    }
+  });
+
+  document.getElementById('profileForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const user = getUser();
+    if (!user?.userId) return;
+
+    const updated = {
+      fullName: document.getElementById('profFullName').value.trim(),
+      phone: document.getElementById('profPhone').value.trim() || null,
+      address: document.getElementById('profAddress').value.trim() || null
+    };
+
+    try {
+      await apiRequest(`/api/users/${user.userId}/details`, {
+        method: 'PUT',
+        body: updated
+      });
+      const nextUser = {
+        ...user,
+        fullName: updated.fullName,
+        phone: updated.phone || '',
+        address: updated.address || ''
+      };
+      setUser(nextUser);
+      hydratePassportCard(nextUser, userOrdersCache);
+      showToast('Profile details saved.', 'success', 'Profile Updated');
+    } catch (err) {
+      showToast(err.message || 'Failed to update profile.', 'error');
+    }
+  });
+
+  document.getElementById('changePasswordForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('chgPasswordSubmitBtn');
+    const currentPassword = document.getElementById('chgCurrentPassword').value;
+    const newPassword = document.getElementById('chgNewPassword').value;
+    const confirmPassword = document.getElementById('chgConfirmPassword').value;
+
+    if (newPassword !== confirmPassword) {
+      showToast('New passwords do not match.', 'error');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Updating...';
+    try {
+      await apiRequest('/api/v1/Auth/change-password', {
+        method: 'POST',
+        body: { currentPassword, newPassword }
+      });
+      e.target.reset();
+      showToast('Your password has been updated.', 'success', 'Security Updated');
+    } catch (err) {
+      showToast(err.message || 'Unable to change password.', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Update Password';
+    }
+  });
 }

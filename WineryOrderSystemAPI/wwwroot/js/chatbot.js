@@ -1,194 +1,222 @@
-import { state, apiRequest, escapeHtml } from "./api.js";
+import { apiRequest, getUser, formatCurrency, escapeHtml } from './api.js';
+import { getCachedWines } from './catalog.js';
 
-let sessions = JSON.parse(localStorage.getItem("ovc_chat_sessions") || "[]");
-let activeSessionIndex = 0;
-let pendingReplyPrompt = null;
+const CHAT_STORAGE_KEY = 'ovc_sommelier_chat';
+const QUICK_PROMPTS = [
+  'What is the price range of your wines?',
+  'Which wines are currently in stock?',
+  'Do you offer delivery to my address?',
+  'How should I store wine after opening?'
+];
 
-export function initChatbot() {
-  const fab = document.getElementById("chatFab");
-  const widget = document.getElementById("chatWidget");
-  const sessionSelect = document.getElementById("chatSessionSelect");
-  const promptsBar = document.getElementById("chatQuickPrompts");
+let chatState = null;
 
-  // Allow mouse-wheel horizontal scrolling on quick prompt chips even without a visible scrollbar
-  promptsBar.addEventListener(
-    "wheel",
-    (e) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        promptsBar.scrollLeft += e.deltaY;
-      }
-    },
-    { passive: false }
-  );
-
-  const openChat = () => {
-    widget.classList.remove("hidden");
-    if (!sessions.length) createLocalSession();
-    renderSessionSelector();
-    renderMessages();
-    loadQuickPrompts();
-  };
-
-  fab.addEventListener("click", () => {
-    if (widget.classList.contains("hidden")) openChat();
-    else widget.classList.add("hidden");
-  });
-
-  document.getElementById("heroOpenChatBtn").addEventListener("click", openChat);
-  document.getElementById("chatCloseBtn").addEventListener("click", () => widget.classList.add("hidden"));
-
-  document.getElementById("chatNewBtn").addEventListener("click", () => {
-    if (pendingReplyPrompt) return;
-    createLocalSession();
-    renderSessionSelector();
-    renderMessages();
-  });
-
-  sessionSelect.addEventListener("change", () => {
-    activeSessionIndex = Number(sessionSelect.value);
-    renderMessages();
-  });
-
-  document.getElementById("chatForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (pendingReplyPrompt) return;
-    const input = document.getElementById("chatInput");
-    const text = input.value.trim();
-    if (!text) return;
-    input.value = "";
-    await sendPrompt(text);
-  });
-}
-
-function createLocalSession() {
-  sessions.unshift({
-    serverSessionId: null,
-    label: `Chat ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`,
+function createDefaultState() {
+  return {
+    backendSessionId: null,
     messages: [
       {
-        role: "bot",
-        text: "Welcome to Oak Vine Cellar. Ask me about our wines, pricing, stock, or delivery!",
-      },
-    ],
-  });
-  activeSessionIndex = 0;
-  saveSessions();
+        role: 'bot',
+        text: 'Welcome to Oak Vine Cellar. Ask me for wine prices, live bottle stock, storage tips, or delivery details.'
+      }
+    ]
+  };
 }
 
-function saveSessions() {
-  localStorage.setItem("ovc_chat_sessions", JSON.stringify(sessions.slice(0, 10)));
+function loadChatState() {
+  try {
+    const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && Array.isArray(parsed.messages) && parsed.messages.length) {
+      chatState = parsed;
+      return;
+    }
+  } catch {
+    /* Fall back to default state */
+  }
+  chatState = createDefaultState();
+  saveChatState();
 }
 
-function renderSessionSelector() {
-  const select = document.getElementById("chatSessionSelect");
-  select.innerHTML = sessions
-    .map(
-      (s, idx) =>
-        `<option value="${idx}" ${idx === activeSessionIndex ? "selected" : ""}>${escapeHtml(s.label)}</option>`
-    )
-    .join("");
-}
-
-function truncateQuote(text, maxLen = 46) {
-  const clean = String(text || "").trim();
-  return clean.length > maxLen ? `${clean.slice(0, maxLen)}…` : clean;
+function saveChatState() {
+  localStorage.setItem(
+    CHAT_STORAGE_KEY,
+    JSON.stringify({
+      backendSessionId: chatState.backendSessionId,
+      messages: chatState.messages.slice(-50)
+    })
+  );
 }
 
 function renderMessages() {
-  const feed = document.getElementById("chatMessages");
-  const current = sessions[activeSessionIndex];
-  feed.innerHTML = "";
+  const feed = document.getElementById('chatMessages');
+  if (!feed || !chatState) return;
 
-  (current?.messages || []).forEach((m) => {
-    const div = document.createElement("div");
-    div.className = `chat-bubble ${m.role}`;
-
-    const refHtml =
-      m.role === "bot" && m.replyTo
-        ? `<div class="chat-reply-ref"><strong>Replying to</strong><span>"${escapeHtml(truncateQuote(m.replyTo))}"</span></div>`
-        : "";
-
-    div.innerHTML = `${refHtml}<div>${escapeHtml(m.text)}</div>`;
-    feed.appendChild(div);
-  });
-
-  // Live "Replying to..." loading indicator while awaiting bot response
-  if (pendingReplyPrompt) {
-    const loadingDiv = document.createElement("div");
-    loadingDiv.className = "chat-bubble bot loading";
-    loadingDiv.innerHTML = `
-      <div class="chat-reply-ref">
-        <strong>Replying to</strong>
-        <span>"${escapeHtml(truncateQuote(pendingReplyPrompt))}"</span>
-      </div>
-      <div class="chat-typing-row">
-        <span>Sommelier is replying</span>
-        <span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-      </div>
-    `;
-    feed.appendChild(loadingDiv);
-  }
+  feed.innerHTML = chatState.messages.map(m => {
+    if (m.role === 'user') {
+      return `<div class="chat-bubble user">${escapeHtml(m.text)}</div>`;
+    }
+    const ref = m.replyTo
+      ? `<div class="chat-reply-ref"><strong>Re:</strong><span>${escapeHtml(m.replyTo)}</span></div>`
+      : '';
+    return `<div class="chat-bubble bot">${ref}${escapeHtml(m.text)}</div>`;
+  }).join('');
 
   feed.scrollTop = feed.scrollHeight;
 }
 
-async function loadQuickPrompts() {
-  const bar = document.getElementById("chatQuickPrompts");
-  try {
-    const faqs = await apiRequest("GET", "/api/Chatbot/faqs");
-    if (!Array.isArray(faqs) || !faqs.length) return;
-    bar.innerHTML = "";
-    faqs.slice(0, 6).forEach((f) => {
-      const q = f.question ?? f.Question;
-      if (!q) return;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "prompt-chip";
-      btn.textContent = q;
-      btn.addEventListener("click", () => {
-        if (!pendingReplyPrompt) sendPrompt(q);
-      });
-      bar.appendChild(btn);
-    });
-  } catch { /* ignore */ }
+function buildLocalFallbackReply(question) {
+  const wines = getCachedWines();
+  const q = question.toLowerCase();
+  const inStock = wines.filter(w => w.stockQuantity > 0);
+
+  if (q.includes('delivery') || q.includes('shipping')) {
+    return 'We deliver across Metro Manila and surrounding provinces. Standard delivery takes 2 to 4 business days.';
+  }
+  if (inStock.length) {
+    const picks = inStock.slice(0, 3).map(w => `• ${w.wineName} (${w.category}) — ${formatCurrency(w.price)} [${w.stockQuantity} in stock]`).join('\n');
+    return `Here are available selections currently in our cellar:\n${picks}`;
+  }
+  return 'Please sign in or browse the Wines Catalog tab for live bottle availability.';
 }
 
-async function sendPrompt(prompt) {
-  const current = sessions[activeSessionIndex];
-  current.messages.push({ role: "user", text: prompt });
-  pendingReplyPrompt = prompt;
+async function sendMessage(text) {
+  const prompt = String(text || '').trim();
+  if (!prompt) return;
+
+  chatState.messages.push({ role: 'user', text: prompt });
+  saveChatState();
   renderMessages();
 
-  const btn = document.getElementById("chatSendBtn");
-  const input = document.getElementById("chatInput");
-  btn.disabled = true;
-  input.disabled = true;
+  const feed = document.getElementById('chatMessages');
+  const loader = document.createElement('div');
+  loader.className = 'chat-bubble bot loading';
+  loader.innerHTML = `
+    <div class="chat-reply-ref"><strong>Re:</strong><span>${escapeHtml(prompt)}</span></div>
+    <div class="chat-typing-row">
+      <div class="typing-dots"><span></span><span></span><span></span></div>
+      <span>Consulting cellar ledger...</span>
+    </div>
+  `;
+  feed?.appendChild(loader);
+  if (feed) feed.scrollTop = feed.scrollHeight;
 
+  const input = document.getElementById('chatInput');
+  const sendBtn = document.getElementById('chatSendBtn');
+  if (input) input.disabled = true;
+  if (sendBtn) sendBtn.disabled = true;
+
+  const user = getUser();
+  let replyText = '';
   try {
-    const res = await apiRequest("POST", "/api/Chatbot/message", {
-      userId: state.user?.userId || 0,
-      sessionId: current.serverSessionId,
-      prompt,
+    const res = await apiRequest('/api/Chatbot/message', {
+      method: 'POST',
+      body: {
+        userId: Number(user?.userId || 0),
+        sessionId: chatState.backendSessionId ? Number(chatState.backendSessionId) : null,
+        prompt
+      }
     });
-    if (res?.sessionId) current.serverSessionId = res.sessionId;
-    const reply =
-      typeof res === "string"
-        ? res
-        : res?.response ?? res?.reply ?? res?.answer ?? res?.message ?? "No response received.";
-    current.messages.push({ role: "bot", text: reply, replyTo: prompt });
-  } catch (err) {
-    current.messages.push({
-      role: "bot",
-      text: `Sommelier unavailable: ${err.message}`,
-      replyTo: prompt,
-    });
+    if (res?.sessionId) {
+      chatState.backendSessionId = Number(res.sessionId);
+    }
+    replyText = res?.response || res?.reply || (typeof res === 'string' ? res : '');
+  } catch {
+    replyText = buildLocalFallbackReply(prompt);
   } finally {
-    pendingReplyPrompt = null;
-    btn.disabled = false;
-    input.disabled = false;
-    input.focus();
-    saveSessions();
-    renderMessages();
+    loader.remove();
+    if (input) input.disabled = false;
+    if (sendBtn) sendBtn.disabled = false;
+    input?.focus();
   }
+
+  chatState.messages.push({
+    role: 'bot',
+    replyTo: prompt,
+    text: replyText || buildLocalFallbackReply(prompt)
+  });
+  saveChatState();
+  renderMessages();
+}
+
+export function openChatbot() {
+  document.getElementById('chatbotRoot')?.classList.remove('hidden');
+  document.getElementById('chatWidget')?.classList.remove('hidden');
+  document.getElementById('chatInput')?.focus();
+}
+
+export function initChatbot() {
+  loadChatState();
+  renderMessages();
+
+  const promptsEl = document.getElementById('chatQuickPrompts');
+  if (promptsEl) {
+    promptsEl.innerHTML = QUICK_PROMPTS
+      .map(p => `<button class="prompt-chip" type="button" data-prompt="${escapeHtml(p)}">${escapeHtml(p)}</button>`)
+      .join('');
+
+    // Convert vertical mouse wheel to horizontal scroll
+    promptsEl.addEventListener(
+      'wheel',
+      e => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          promptsEl.scrollLeft += e.deltaY;
+        }
+      },
+      { passive: false }
+    );
+
+    // Enable click-and-drag horizontal scrolling
+    let isDragging = false;
+    let moved = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+
+    promptsEl.addEventListener('mousedown', e => {
+      isDragging = true;
+      moved = false;
+      startX = e.clientX;
+      startScrollLeft = promptsEl.scrollLeft;
+      promptsEl.classList.add('dragging');
+    });
+
+    window.addEventListener('mousemove', e => {
+      if (!isDragging) return;
+      const walk = e.clientX - startX;
+      if (Math.abs(walk) > 4) moved = true;
+      promptsEl.scrollLeft = startScrollLeft - walk;
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      promptsEl.classList.remove('dragging');
+    });
+
+    promptsEl.addEventListener('click', e => {
+      if (moved) {
+        moved = false;
+        return;
+      }
+      const btn = e.target.closest('[data-prompt]');
+      if (btn) sendMessage(btn.dataset.prompt);
+    });
+  }
+
+  document.getElementById('chatFab')?.addEventListener('click', () => {
+    document.getElementById('chatWidget')?.classList.toggle('hidden');
+  });
+
+  document.getElementById('chatCloseBtn')?.addEventListener('click', () => {
+    document.getElementById('chatWidget')?.classList.add('hidden');
+  });
+
+  document.getElementById('chatForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    const input = document.getElementById('chatInput');
+    const val = input.value;
+    input.value = '';
+    sendMessage(val);
+  });
 }

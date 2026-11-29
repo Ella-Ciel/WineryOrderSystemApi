@@ -26,8 +26,18 @@ namespace WineryOrderSystemAPI.Services
                 new AuthenticationHeaderValue("Basic", authToken);
         }
 
+        private static string AppendOrderId(string? baseUrl, int orderId)
+        {
+            if (string.IsNullOrWhiteSpace(baseUrl)) return string.Empty;
+            var parts = baseUrl.Split('#', 2);
+            var sep = parts[0].Contains('?') ? "&" : "?";
+            var withQuery = $"{parts[0]}{sep}orderId={orderId}";
+            return parts.Length > 1 ? $"{withQuery}#{parts[1]}" : withQuery;
+        }
+
         public async Task<XenditInvoiceResponse?> CreateInvoiceAsync(
             string externalId,
+            int orderId,
             decimal amount,
             string description,
             string? customerEmail = null)
@@ -38,9 +48,9 @@ namespace WineryOrderSystemAPI.Services
                 amount = amount,
                 description = description,
                 currency = "PHP",
-                invoice_duration = 86400, // 24 hours
-                success_redirect_url = _config["Xendit:SuccessRedirectUrl"],
-                failure_redirect_url = _config["Xendit:FailureRedirectUrl"],
+                invoice_duration = 86400,
+                success_redirect_url = AppendOrderId(_config["Xendit:SuccessRedirectUrl"], orderId),
+                failure_redirect_url = AppendOrderId(_config["Xendit:FailureRedirectUrl"], orderId),
                 payer_email = customerEmail
             };
 
@@ -53,12 +63,33 @@ namespace WineryOrderSystemAPI.Services
             var responseBody = await response.Content.ReadAsStringAsync();
 
             if (!response.IsSuccessStatusCode)
-            {
                 throw new Exception($"Xendit error: {response.StatusCode} - {responseBody}");
-            }
 
             return JsonSerializer.Deserialize<XenditInvoiceResponse>(responseBody,
                 new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        }
+
+        public async Task<XenditInvoiceResponse?> GetInvoiceAsync(string invoiceId)
+        {
+            if (string.IsNullOrWhiteSpace(invoiceId)) return null;
+
+            var response = await _httpClient.GetAsync($"v2/invoices/{Uri.EscapeDataString(invoiceId)}");
+            if (!response.IsSuccessStatusCode) return null;
+
+            var body = await response.Content.ReadAsStringAsync();
+            return JsonSerializer.Deserialize<XenditInvoiceResponse>(body,
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        }
+
+        public async Task<bool> ExpireInvoiceAsync(string invoiceId)
+        {
+            if (string.IsNullOrWhiteSpace(invoiceId)) return false;
+
+            var response = await _httpClient.PostAsync(
+                $"invoices/{Uri.EscapeDataString(invoiceId)}/expire!",
+                new StringContent("{}", Encoding.UTF8, "application/json"));
+
+            return response.IsSuccessStatusCode;
         }
     }
 
@@ -78,5 +109,11 @@ namespace WineryOrderSystemAPI.Services
 
         [JsonPropertyName("amount")]
         public decimal Amount { get; set; }
+
+        [JsonPropertyName("payment_method")]
+        public string? PaymentMethod { get; set; }
+
+        [JsonPropertyName("payment_channel")]
+        public string? PaymentChannel { get; set; }
     }
 }

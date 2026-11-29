@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oak Vine Cellar — Winery Order System</title>
+  <title>Oak Vine Cellar — Fine Wines &amp; Estate Vintages</title>
+  <link rel="icon" type="image/png" href="images/logo_default.png" />
+  <link rel="apple-touch-icon" href="images/logo_default.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
@@ -12,30 +14,44 @@
   <link rel="stylesheet" href="css/admin.css" />
 </head>
 <body>
-  <!-- CUSTOMER UPPER-RIGHT WOODEN SIGNBOARD NAVBAR WITH HANGING VINES -->
-  <!-- CUSTOMER UPPER-RIGHT SEPARATE HANGING WOODEN PLAQUES NAVBAR -->
+  <!-- NON-BLOCKING TOP LOADER -->
+  <div id="cellarLoader" class="cellar-top-loader idle" role="status" aria-live="polite" aria-label="Loading Oak Vine Cellar">
+    <span class="cellar-top-bar"></span>
+  </div>
+
+  <!-- TRANSPARENT HANGING WOODEN PLAQUES NAVBAR -->
   <header id="storeNavbar" class="store-navbar hidden">
     <div class="nav-shell">
-      <!-- Left: Transparent Brand Logo -->
       <button class="brand-logo-btn" data-route="home" type="button" aria-label="Oak Vine Cellar Home">
-        <img src="images/logo.png" alt="Oak Vine Cellar" class="brand-logo-img" />
+        <span class="brand-lockup">
+          <span class="brand-emblem-wrap">
+            <img
+              src="images/logo_default.png"
+              alt="Oak Vine Cellar"
+              class="brand-logo-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+            />
+            <span class="brand-crest" style="display:none;" aria-hidden="true">OV</span>
+          </span>
+          <span class="brand-title-wrap">
+            <span class="brand-title">OAK VINE CELLAR</span>
+            <small class="brand-sub">Est. Heritage Vintages</small>
+          </span>
+        </span>
       </button>
 
-      <!-- Middle: Uncramped Search Bar -->
       <div class="nav-center-search">
         <div class="nav-quick-search">
           <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <line x1="20" y1="20" x2="16.2" y2="16.2" />
           </svg>
-          <input id="navQuickSearch" type="search" placeholder="Find vintage..." aria-label="Search wines" />
+          <input id="navQuickSearch" type="search" placeholder="Find vintage, varietal, or note..." aria-label="Search wines" />
         </div>
       </div>
 
-      <!-- Right: Separate Hanging Wooden Plaques + Outside Basket & Profile Dropdown -->
       <div class="nav-right-cluster">
         <div class="wooden-board-wrap">
-          <!-- Desktop: Individual Hanging Wooden Plaques -->
           <nav class="wooden-plaques-nav" aria-label="Main Navigation">
             <button class="wooden-plaque nav-item" data-route="home" type="button">
               <span class="plaque-cord left" aria-hidden="true"></span>
@@ -44,6 +60,27 @@
               <span class="plaque-rivet tr" aria-hidden="true"></span>
               <span class="plaque-rivet bl" aria-hidden="true"></span>
               <span class="plaque-rivet br" aria-hidden="true"></span>
+
+              <svg class="plaque-grapes left-corner" viewBox="0 0 48 56" fill="none" aria-hidden="true">
+                <path d="M24 2 C21 10, 14 14, 15 24" stroke="#4b3522" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M22 7 C29 5, 32 10, 27 13 C24 14, 26 17, 30 16" stroke="#5b7d3e" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M18 12 C9 8, 4 15, 11 21 C14 23, 18 18, 18 12 Z" fill="#527638" stroke="#365123" stroke-width="0.8"/>
+                <path d="M19 14 C26 10, 32 15, 26 21 C23 23, 19 19, 19 14 Z" fill="#6b9448" stroke="#3e5c28" stroke-width="0.8"/>
+                <circle cx="12" cy="24" r="4.2" fill="#5e1d43" stroke="#2d0b1f" stroke-width="0.7"/>
+                <circle cx="19" cy="24" r="4.2" fill="#732452" stroke="#2d0b1f" stroke-width="0.7"/>
+                <circle cx="9" cy="31" r="4.1" fill="#6b214c" stroke="#2d0b1f" stroke-width="0.7"/>
+                <circle cx="16" cy="31" r="4.4" fill="#852b5f" stroke="#2d0b1f" stroke-width="0.7"/>
+                <circle cx="22" cy="30" r="3.9" fill="#581a3e" stroke="#2d0b1f" stroke-width="0.7"/>
+                <circle cx="12" cy="38" r="4.1" fill="#7a2657" stroke="#2d0b1f" stroke-width="0.7"/>
+                <circle cx="19" cy="38" r="4.0" fill="#611d45" stroke="#2d0b1f" stroke-width="0.7"/>
+                <circle cx="15.5" cy="45" r="3.8" fill="#852b5f" stroke="#2d0b1f" stroke-width="0.7"/>
+                <circle cx="10.8" cy="22.6" r="1.1" fill="#f3c6df" opacity="0.85"/>
+                <circle cx="17.8" cy="22.6" r="1.1" fill="#f3c6df" opacity="0.85"/>
+                <circle cx="14.7" cy="29.5" r="1.2" fill="#f8d7e9" opacity="0.9"/>
+                <circle cx="10.8" cy="36.6" r="1.1" fill="#f3c6df" opacity="0.85"/>
+                <circle cx="14.3" cy="43.6" r="1.1" fill="#f8d7e9" opacity="0.9"/>
+              </svg>
+
               <span class="plaque-label">Home</span>
             </button>
 
@@ -55,14 +92,27 @@
               <span class="plaque-rivet bl" aria-hidden="true"></span>
               <span class="plaque-rivet br" aria-hidden="true"></span>
               <span class="plaque-label">Wines</span>
-              <!-- Trailing grapevine sprig hanging from Wines plaque -->
-              <svg class="plaque-vine-sprig" viewBox="0 0 44 38" fill="none" aria-hidden="true">
-                <path d="M22 0 C25 11, 14 19, 20 34" stroke="#486335" stroke-width="2" stroke-linecap="round"/>
-                <path d="M21 11 C12 9, 9 16, 17 19 Z" fill="#638449"/>
-                <path d="M19 21 C28 19, 30 26, 22 28 Z" fill="#4f6b3a"/>
-                <circle cx="15" cy="27" r="2.4" fill="#6e1d2d"/>
-                <circle cx="20" cy="30" r="2.4" fill="#49111C"/>
-                <circle cx="17" cy="33" r="2.1" fill="#7c2335"/>
+
+              <svg class="plaque-grapes bottom-trail" viewBox="0 0 54 46" fill="none" aria-hidden="true">
+                <path d="M27 0 C28 8, 24 13, 25 21" stroke="#4f6e36" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M27 5 C35 4, 39 9, 34 12 C31 14, 34 17, 38 15" stroke="#638744" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M25 9 C13 6, 8 15, 16 22 C20 25, 25 18, 25 9 Z" fill="#587d3d" stroke="#365123" stroke-width="0.9"/>
+                <path d="M27 10 C39 7, 45 16, 36 23 C32 25, 27 18, 27 10 Z" fill="#739c4e" stroke="#3f5d29" stroke-width="0.9"/>
+                <circle cx="20" cy="20" r="4.3" fill="#7c2456" stroke="#f3d7c3" stroke-width="0.55"/>
+                <circle cx="27" cy="19" r="4.5" fill="#962d68" stroke="#f3d7c3" stroke-width="0.55"/>
+                <circle cx="34" cy="21" r="4.1" fill="#6e1f4c" stroke="#f3d7c3" stroke-width="0.55"/>
+                <circle cx="18" cy="27" r="4.1" fill="#6b1e49" stroke="#f3d7c3" stroke-width="0.55"/>
+                <circle cx="25" cy="27" r="4.6" fill="#a33372" stroke="#f3d7c3" stroke-width="0.55"/>
+                <circle cx="32" cy="28" r="4.2" fill="#82265a" stroke="#f3d7c3" stroke-width="0.55"/>
+                <circle cx="21" cy="34" r="4.0" fill="#8f2b63" stroke="#f3d7c3" stroke-width="0.55"/>
+                <circle cx="28" cy="35" r="4.1" fill="#73204f" stroke="#f3d7c3" stroke-width="0.55"/>
+                <circle cx="24.5" cy="41" r="3.8" fill="#a33372" stroke="#f3d7c3" stroke-width="0.55"/>
+                <circle cx="18.8" cy="18.6" r="1.1" fill="#fce4f1"/>
+                <circle cx="25.7" cy="17.6" r="1.2" fill="#fce4f1"/>
+                <circle cx="23.6" cy="25.5" r="1.3" fill="#ffffff" opacity="0.92"/>
+                <circle cx="30.8" cy="26.6" r="1.1" fill="#fce4f1"/>
+                <circle cx="19.8" cy="32.6" r="1.1" fill="#fce4f1"/>
+                <circle cx="23.3" cy="39.6" r="1.1" fill="#ffffff" opacity="0.9"/>
               </svg>
             </button>
 
@@ -74,10 +124,30 @@
               <span class="plaque-rivet bl" aria-hidden="true"></span>
               <span class="plaque-rivet br" aria-hidden="true"></span>
               <span class="plaque-label">Orders</span>
+
+              <svg class="plaque-grapes bottom-right-trail" viewBox="0 0 54 46" fill="none" aria-hidden="true">
+                <path d="M27 0 C26 8, 30 13, 29 21" stroke="#4f6e36" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M27 5 C19 4, 15 9, 20 12 C23 14, 20 17, 16 15" stroke="#638744" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M29 9 C41 6, 46 15, 38 22 C34 25, 29 18, 29 9 Z" fill="#4f7235" stroke="#334c20" stroke-width="0.9"/>
+                <path d="M27 10 C15 7, 9 16, 18 23 C22 25, 27 18, 27 10 Z" fill="#6b9448" stroke="#3e5c28" stroke-width="0.9"/>
+                <circle cx="20" cy="21" r="4.1" fill="#75943b" stroke="#f3e7c3" stroke-width="0.5"/>
+                <circle cx="27" cy="19" r="4.5" fill="#9ec056" stroke="#f3e7c3" stroke-width="0.5"/>
+                <circle cx="34" cy="20" r="4.3" fill="#88a848" stroke="#f3e7c3" stroke-width="0.5"/>
+                <circle cx="22" cy="28" r="4.2" fill="#82a243" stroke="#f3e7c3" stroke-width="0.5"/>
+                <circle cx="29" cy="27" r="4.6" fill="#a8cb5e" stroke="#f3e7c3" stroke-width="0.5"/>
+                <circle cx="36" cy="27" r="4.1" fill="#7a993e" stroke="#f3e7c3" stroke-width="0.5"/>
+                <circle cx="26" cy="35" r="4.1" fill="#95b74f" stroke="#f3e7c3" stroke-width="0.5"/>
+                <circle cx="33" cy="34" r="4.0" fill="#7c9c40" stroke="#f3e7c3" stroke-width="0.5"/>
+                <circle cx="29.5" cy="41" r="3.8" fill="#a8cb5e" stroke="#f3e7c3" stroke-width="0.5"/>
+                <circle cx="25.8" cy="17.6" r="1.2" fill="#f7ffde"/>
+                <circle cx="32.8" cy="18.6" r="1.1" fill="#eef8cc"/>
+                <circle cx="27.8" cy="25.5" r="1.3" fill="#ffffff" opacity="0.92"/>
+                <circle cx="24.8" cy="33.6" r="1.1" fill="#eef8cc"/>
+                <circle cx="28.3" cy="39.6" r="1.1" fill="#ffffff" opacity="0.9"/>
+              </svg>
             </button>
           </nav>
 
-          <!-- Mobile: Compact Wooden Menu Plaque -->
           <div class="nav-actions">
             <button id="mobileMenuBtn" class="wooden-plaque mobile-menu-plaque" type="button" aria-label="Toggle Menu">
               <span class="plaque-cord left" aria-hidden="true"></span>
@@ -87,25 +157,40 @@
               <span class="hamburger-lines" aria-hidden="true">
                 <span></span><span></span><span></span>
               </span>
+              <svg class="plaque-grapes mobile-corner" viewBox="0 0 40 36" fill="none" aria-hidden="true">
+                <path d="M20 0 C22 7, 17 11, 19 17" stroke="#4f6e36" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M19 7 C11 5, 8 11, 14 15 Z" fill="#5e8341"/>
+                <path d="M20 8 C28 6, 31 12, 25 16 Z" fill="#739c4e"/>
+                <circle cx="15" cy="17" r="3.4" fill="#82265a" stroke="#f3d7c3" stroke-width="0.5"/>
+                <circle cx="22" cy="17" r="3.5" fill="#9c2f6c" stroke="#f3d7c3" stroke-width="0.5"/>
+                <circle cx="18.5" cy="23" r="3.5" fill="#7a2254" stroke="#f3d7c3" stroke-width="0.5"/>
+                <circle cx="18.5" cy="28.5" r="3.1" fill="#9c2f6c" stroke="#f3d7c3" stroke-width="0.5"/>
+              </svg>
             </button>
           </div>
 
-          <!-- Mobile Hanging Wooden Drawer -->
           <div id="mobileNavDrawer" class="mobile-nav-drawer hidden">
             <button class="mobile-nav-item" data-route="home" type="button">Home</button>
             <button class="mobile-nav-item" data-route="wines" type="button">Wines Catalog</button>
-            <button class="mobile-nav-item" data-route="orders" type="button">My Orders</button>
+            <button class="mobile-nav-item auth-only-nav" data-route="orders" type="button">My Orders</button>
             <button class="mobile-nav-item" data-route="basket" type="button">Basket</button>
-            <button class="mobile-nav-item" data-route="profile" type="button">Edit Profile</button>
-            <button id="mobileAdminSwitch" class="mobile-nav-item hidden" data-route="admin-dashboard" type="button">Admin Dashboard</button>
-            <button id="mobileLogoutBtn" class="mobile-nav-item danger-text" type="button">Logout</button>
+            <button class="mobile-nav-item auth-only-nav" data-route="profile" type="button">Edit Profile</button>
+            <button id="mobileAdminSwitch" class="mobile-nav-item hidden" data-route="admin-dashboard" type="button">Dashboard</button>
+            <button class="mobile-nav-item guest-only-nav hidden" data-route="login" type="button">Login</button>
+            <button class="mobile-nav-item guest-only-nav hidden" data-route="signup" type="button">Sign Up</button>
+            <button id="mobileLogoutBtn" class="mobile-nav-item danger-text auth-only-nav" type="button">Logout</button>
           </div>
         </div>
 
-        <!-- Outside Icon Actions: Basket & Profile Dropdown -->
-        <div class="nav-outside-actions">
-          <button class="nav-outside-icon" data-route="basket" type="button" aria-label="Basket" title="Basket">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="nav-outside-actions" aria-label="Account &amp; Basket">
+          <button class="wooden-plaque icon-plaque nav-outside-icon" data-route="basket" type="button" aria-label="Basket" title="Basket">
+            <span class="plaque-cord left" aria-hidden="true"></span>
+            <span class="plaque-cord right" aria-hidden="true"></span>
+            <span class="plaque-rivet tl" aria-hidden="true"></span>
+            <span class="plaque-rivet tr" aria-hidden="true"></span>
+            <span class="plaque-rivet bl" aria-hidden="true"></span>
+            <span class="plaque-rivet br" aria-hidden="true"></span>
+            <svg class="plaque-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
               <line x1="3" y1="6" x2="21" y2="6" />
               <path d="M16 10a4 4 0 0 1-8 0" />
@@ -113,9 +198,47 @@
             <span id="navBasketBadge" class="outside-icon-badge">0</span>
           </button>
 
+          <div id="notifMenuWrap" class="profile-menu-wrap hidden">
+            <button id="notifMenuBtn" class="wooden-plaque icon-plaque nav-outside-icon" type="button" aria-label="Notifications" aria-expanded="false" aria-haspopup="true" title="Notifications">
+              <span class="plaque-cord left" aria-hidden="true"></span>
+              <span class="plaque-cord right" aria-hidden="true"></span>
+              <span class="plaque-rivet tl" aria-hidden="true"></span>
+              <span class="plaque-rivet tr" aria-hidden="true"></span>
+              <span class="plaque-rivet bl" aria-hidden="true"></span>
+              <span class="plaque-rivet br" aria-hidden="true"></span>
+              <svg class="plaque-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span id="navNotifBadge" class="outside-icon-badge hidden">0</span>
+            </button>
+
+            <div id="notifDropdown" class="notif-dropdown hidden" role="menu">
+              <div class="notif-head">
+                <strong>Notifications</strong>
+                <div class="notif-head-actions">
+                  <button id="notifMarkAllBtn" type="button">Mark read</button>
+                  <button id="notifClearBtn" type="button">Clear</button>
+                </div>
+              </div>
+              <div id="notifList" class="notif-list"></div>
+            </div>
+          </div>
+
+          <div id="navGuestActions" class="nav-guest-actions hidden">
+            <button class="btn-outline-dark btn-sm guest-auth-btn" data-route="login" type="button">Login</button>
+            <button class="btn-crimson btn-sm guest-auth-btn" data-route="signup" type="button">Sign Up</button>
+          </div>
+
           <div id="profileMenuWrap" class="profile-menu-wrap">
-            <button id="profileMenuBtn" class="nav-outside-icon" data-active-route="profile" type="button" aria-label="Profile Menu" aria-expanded="false" aria-haspopup="true" title="Profile">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button id="profileMenuBtn" class="wooden-plaque icon-plaque nav-outside-icon" data-active-route="profile" type="button" aria-label="Profile Menu" aria-expanded="false" aria-haspopup="true" title="Profile">
+              <span class="plaque-cord left" aria-hidden="true"></span>
+              <span class="plaque-cord right" aria-hidden="true"></span>
+              <span class="plaque-rivet tl" aria-hidden="true"></span>
+              <span class="plaque-rivet tr" aria-hidden="true"></span>
+              <span class="plaque-rivet bl" aria-hidden="true"></span>
+              <span class="plaque-rivet br" aria-hidden="true"></span>
+              <svg class="plaque-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                 <circle cx="12" cy="7" r="4" />
               </svg>
@@ -129,6 +252,7 @@
                 </svg>
                 <span>Profile</span>
               </button>
+
               <button id="profileAdminSwitch" class="profile-dropdown-item hidden" data-route="admin-dashboard" type="button" role="menuitem">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -136,8 +260,9 @@
                   <rect x="14" y="14" width="7" height="7" rx="1" />
                   <rect x="3" y="14" width="7" height="7" rx="1" />
                 </svg>
-                <span>Admin</span>
+                <span>Dashboard</span>
               </button>
+
               <button id="profileDropdownLogoutBtn" class="profile-dropdown-item danger" type="button" role="menuitem">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -153,74 +278,158 @@
     </div>
   </header>
 
-  <!-- PAYMENT RETURN BANNER -->
-  <div id="paymentStatusBanner" class="payment-banner hidden"></div>
-
-  <!-- MAIN APPLICATION CONTAINER -->
   <main id="appRoot">
-    <!-- ==================== AUTH: LOGIN ==================== -->
-    <section id="view-login" class="auth-screen hidden">
+    <!-- ==================== AUTH ==================== -->
+    <section id="view-auth" class="auth-screen hidden">
       <div class="auth-watermark" aria-hidden="true">Winery</div>
-      <div class="auth-card animate-rise">
-        <p class="auth-brand-sub">OAK VINE CELLAR</p>
-        <h1 class="auth-title">LOGIN</h1>
-        <form id="loginForm" class="auth-form">
-          <label class="auth-field">
-            <span>EMAIL</span>
-            <input id="loginEmail" type="email" required autocomplete="email" placeholder="you@example.com" />
-          </label>
-          <label class="auth-field">
-            <span>PASSWORD</span>
-            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password" />
-          </label>
-          <button id="loginSubmitBtn" type="submit" class="btn-sand full-width">LOGIN</button>
-        </form>
-        <p class="auth-switch">
-          NOT YET SIGNED UP?
-          <button type="button" class="text-link-light" data-route="signup">CLICK HERE</button>
-        </p>
-      </div>
-    </section>
-
-    <!-- ==================== AUTH: SIGN UP ==================== -->
-    <section id="view-signup" class="auth-screen hidden">
-      <div class="auth-watermark" aria-hidden="true">Winery</div>
-      <div class="auth-card auth-card-wide animate-rise">
-        <p class="auth-brand-sub">OAK VINE CELLAR</p>
-        <h1 class="auth-title">SIGN UP</h1>
-        <form id="signupForm" class="auth-form">
-          <div class="auth-grid-2">
-            <label class="auth-field">
-              <span>FULL NAME</span>
-              <input id="regFullName" type="text" required maxlength="100" placeholder="Juan Dela Cruz" />
-            </label>
-            <label class="auth-field">
-              <span>EMAIL</span>
-              <input id="regEmail" type="email" required maxlength="50" placeholder="you@example.com" />
-            </label>
-            <label class="auth-field">
-              <span>PHONE</span>
-              <input id="regPhone" type="tel" maxlength="13" placeholder="09XXXXXXXXX" />
-            </label>
-            <label class="auth-field">
-              <span>ADDRESS</span>
-              <input id="regAddress" type="text" maxlength="255" placeholder="City, Province" />
-            </label>
-            <label class="auth-field">
-              <span>PASSWORD</span>
-              <input id="regPassword" type="password" required minlength="6" placeholder="Min. 6 characters" />
-            </label>
-            <label class="auth-field">
-              <span>CONFIRM PASSWORD</span>
-              <input id="regConfirmPassword" type="password" required minlength="6" placeholder="Re-enter password" />
-            </label>
+      <div class="auth-shell animate-rise">
+        <aside class="auth-brand-pane">
+          <div class="auth-brand-top">
+            <img src="images/logo_white.png" alt="Oak Vine Cellar" class="auth-logo-img" onerror="this.style.display='none';" />
+            <p class="auth-brand-sub">OAK VINE CELLAR</p>
+            <h1 class="auth-brand-heading">Heritage Vintages</h1>
+            <p class="auth-brand-copy">
+              Estate reserves, order tracking, and your AI Sommelier.
+            </p>
           </div>
-          <button id="signupSubmitBtn" type="submit" class="btn-sand full-width">SIGN UP</button>
-        </form>
-        <p class="auth-switch">
-          ALREADY HAVE AN ACCOUNT?
-          <button type="button" class="text-link-light" data-route="login">BACK TO LOG IN</button>
-        </p>
+          <ul class="auth-perks">
+            <li>Insured cellar-to-door delivery</li>
+            <li>Xendit e-wallet &amp; card checkout</li>
+            <li>Live stock &amp; pairing guidance</li>
+          </ul>
+          <button type="button" class="btn-outline-light btn-sm auth-browse-btn" data-route="home">
+            &larr; Browse Cellar as Guest
+          </button>
+        </aside>
+
+        <div class="auth-form-pane">
+          <div id="authTabs" class="auth-tabs" data-mode="login" role="tablist" aria-label="Account Access">
+            <span class="auth-tab-slider" aria-hidden="true"></span>
+            <button id="authTabLogin" class="auth-tab-btn active" data-auth-tab="login" type="button" role="tab" aria-selected="true">
+              Sign In
+            </button>
+            <button id="authTabRegister" class="auth-tab-btn" data-auth-tab="signup" type="button" role="tab" aria-selected="false">
+              Create Account
+            </button>
+          </div>
+
+          <div id="authPanelLogin" class="auth-panel">
+            <div class="auth-panel-head">
+              <h2>Welcome Back</h2>
+              <p>Sign in with your cellar account.</p>
+            </div>
+            <form id="loginForm" class="auth-form">
+              <label class="auth-field">
+                <span>EMAIL ADDRESS</span>
+                <input id="loginEmail" type="email" required autocomplete="email" placeholder="you@example.com" />
+              </label>
+              <label class="auth-field">
+                <span>PASSWORD</span>
+                <div class="password-input-wrap">
+                  <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+                  <button type="button" class="pw-toggle-btn" data-toggle-pw="loginPassword" aria-label="Show password"></button>
+                </div>
+              </label>
+              <div class="auth-forgot-row">
+                <button id="openForgotBtn" type="button" class="text-link-crimson">Forgot password?</button>
+              </div>
+              <button id="loginSubmitBtn" type="submit" class="btn-crimson full-width auth-submit-btn">SIGN IN</button>
+            </form>
+            <p class="auth-switch">
+              New to Oak Vine Cellar?
+              <button type="button" class="text-link-crimson" data-auth-tab="signup">Create an account</button>
+            </p>
+          </div>
+
+          <div id="authPanelRegister" class="auth-panel hidden">
+            <div class="auth-panel-head">
+              <h2>Create Cellar Account</h2>
+              <p>Register to order and save delivery details.</p>
+            </div>
+            <form id="signupForm" class="auth-form">
+              <div class="auth-grid-2">
+                <label class="auth-field">
+                  <span>FULL NAME</span>
+                  <input id="regFullName" type="text" required maxlength="100" placeholder="Juan Dela Cruz" />
+                </label>
+                <label class="auth-field">
+                  <span>EMAIL ADDRESS</span>
+                  <input id="regEmail" type="email" required maxlength="50" placeholder="you@example.com" />
+                </label>
+                <label class="auth-field">
+                  <span>MOBILE NUMBER</span>
+                  <input id="regPhone" type="tel" maxlength="13" placeholder="09XXXXXXXXX" />
+                </label>
+                <label class="auth-field">
+                  <span>DELIVERY ADDRESS</span>
+                  <input id="regAddress" type="text" maxlength="255" placeholder="City, Province" />
+                </label>
+                <label class="auth-field">
+                  <span>PASSWORD</span>
+                  <div class="password-input-wrap">
+                    <input id="regPassword" type="password" required minlength="6" placeholder="Min. 6 characters" />
+                    <button type="button" class="pw-toggle-btn" data-toggle-pw="regPassword" aria-label="Show password"></button>
+                  </div>
+                </label>
+                <label class="auth-field">
+                  <span>CONFIRM PASSWORD</span>
+                  <div class="password-input-wrap">
+                    <input id="regConfirmPassword" type="password" required minlength="6" placeholder="Re-enter password" />
+                    <button type="button" class="pw-toggle-btn" data-toggle-pw="regConfirmPassword" aria-label="Show password"></button>
+                  </div>
+                </label>
+              </div>
+              <button id="signupSubmitBtn" type="submit" class="btn-crimson full-width auth-submit-btn">CREATE ACCOUNT</button>
+            </form>
+            <p class="auth-switch">
+              Already have an account?
+              <button type="button" class="text-link-crimson" data-auth-tab="login">Sign in instead</button>
+            </p>
+          </div>
+
+          <div id="authPanelForgot" class="auth-panel hidden">
+            <div class="auth-panel-head">
+              <h2>Reset Password</h2>
+              <p>Request a 6-digit verification code to set a new password.</p>
+            </div>
+
+            <form id="forgotRequestForm" class="auth-form">
+              <label class="auth-field">
+                <span>REGISTERED EMAIL ADDRESS</span>
+                <input id="forgotEmail" type="email" required autocomplete="email" placeholder="you@example.com" />
+              </label>
+              <button id="forgotSendBtn" type="submit" class="btn-crimson full-width auth-submit-btn">SEND RESET CODE</button>
+            </form>
+
+            <form id="forgotResetForm" class="auth-form hidden">
+              <div id="forgotDevNotice" class="forgot-dev-badge hidden"></div>
+              <label class="auth-field">
+                <span>6-DIGIT RESET CODE</span>
+                <input id="forgotCode" type="text" required maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code" />
+              </label>
+              <label class="auth-field">
+                <span>NEW PASSWORD</span>
+                <div class="password-input-wrap">
+                  <input id="forgotNewPassword" type="password" required minlength="6" placeholder="Min. 6 characters" />
+                  <button type="button" class="pw-toggle-btn" data-toggle-pw="forgotNewPassword" aria-label="Show password"></button>
+                </div>
+              </label>
+              <label class="auth-field">
+                <span>CONFIRM NEW PASSWORD</span>
+                <div class="password-input-wrap">
+                  <input id="forgotConfirmPassword" type="password" required minlength="6" placeholder="Re-enter new password" />
+                  <button type="button" class="pw-toggle-btn" data-toggle-pw="forgotConfirmPassword" aria-label="Show password"></button>
+                </div>
+              </label>
+              <button id="forgotResetBtn" type="submit" class="btn-crimson full-width auth-submit-btn">RESET PASSWORD</button>
+            </form>
+
+            <p class="auth-switch">
+              Remembered your password?
+              <button id="backToLoginBtn" type="button" class="text-link-crimson">Back to Sign In</button>
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -230,11 +439,8 @@
         <div class="hero-watermark" aria-hidden="true">Classic</div>
         <div class="hero-inner">
           <div class="hero-text-col animate-rise">
-            <span class="hero-eyebrow">ESTATE RESERVE COLLECTION</span>
             <h1 class="hero-script-title">Classic <span>Wines</span></h1>
-            <p class="hero-subtitle">
-              Hand-selected vintages crafted for refined palates—from bold Napa Cabernets to crisp French Champagnes, archived in our cellar scrapbook.
-            </p>
+            <p class="hero-subtitle">Curated estate vintages with insured cellar delivery.</p>
             <div class="hero-highlights" id="heroHighlights"></div>
             <div class="hero-cta-row">
               <button class="btn-crimson" data-route="wines" type="button">ALL WINES</button>
@@ -247,17 +453,13 @@
         </div>
       </div>
 
-      <div class="cellar-banner">
+      <div class="cellar-banner reveal-on-scroll">
         <h2>OAK VINE CELLAR</h2>
-        <p>CELLAR TASTING JOURNAL &bull; BEST SELLING VINTAGES</p>
       </div>
 
       <div class="page-container">
-        <div class="section-header-row">
-          <div>
-            <h3 class="serif-heading" style="font-size:1.75rem;">Best Selling Wines</h3>
-            <p class="muted-text">Pinned cellar favorites curated from our estate tasting ledger.</p>
-          </div>
+        <div class="section-header-row reveal-on-scroll">
+          <h3 class="serif-heading" style="font-size:1.75rem;">Best Selling Wines</h3>
           <button class="btn-outline-dark btn-sm" data-route="wines" type="button">View Full Catalog &rarr;</button>
         </div>
         <div id="bestSellersGrid" class="scrapbook-grid"></div>
@@ -266,31 +468,30 @@
 
     <!-- ==================== USER: WINES CATALOG ==================== -->
     <section id="view-wines" class="store-view hidden">
-      <div class="page-banner-compact">
+      <div class="page-banner-compact" data-watermark="Vintages">
         <h1>Wines Catalog</h1>
-        <p>Browse our vintage cellar scrapbook with live stock availability.</p>
       </div>
 
       <div class="page-container">
-        <div class="filter-bar card-light">
+        <div class="filter-bar card-light reveal-on-scroll">
           <div class="filter-field grow">
             <label for="catSearchInput">Search</label>
-            <input id="catSearchInput" type="search" placeholder="Search by wine name or notes..." />
+            <input id="catSearchInput" type="search" placeholder="Search wine name or notes..." />
           </div>
           <div class="filter-field">
             <label for="catCategorySelect">Category</label>
             <select id="catCategorySelect"><option value="All">All Categories</option></select>
           </div>
           <div class="filter-field small-num">
-            <label for="catMinPrice">Min Price (₱)</label>
+            <label for="catMinPrice">Min (₱)</label>
             <input id="catMinPrice" type="number" min="0" placeholder="0" />
           </div>
           <div class="filter-field small-num">
-            <label for="catMaxPrice">Max Price (₱)</label>
+            <label for="catMaxPrice">Max (₱)</label>
             <input id="catMaxPrice" type="number" min="0" placeholder="Any" />
           </div>
           <div class="filter-field">
-            <label for="catAvailSelect">Availability</label>
+            <label for="catAvailSelect">Stock</label>
             <select id="catAvailSelect">
               <option value="all">All Stock</option>
               <option value="in">In Stock</option>
@@ -299,7 +500,7 @@
             </select>
           </div>
           <div class="filter-field">
-            <label for="catSortSelect">Sort By</label>
+            <label for="catSortSelect">Sort</label>
             <select id="catSortSelect">
               <option value="default">Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -317,14 +518,26 @@
 
     <!-- ==================== USER: BASKET PAGE ==================== -->
     <section id="view-basket" class="store-view hidden">
-      <div class="page-banner-compact">
+      <div class="page-banner-compact" data-watermark="Basket">
         <h1>Your Basket</h1>
-        <p>Review your selected bottles before proceeding to checkout.</p>
       </div>
 
       <div class="page-container">
-        <div class="two-col-layout">
-          <div id="basketItemsList" class="stack-16"></div>
+        <div class="two-col-layout reveal-on-scroll">
+          <div class="stack-16">
+            <div id="freeShippingBox" class="card-light shipping-progress-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong id="freeShippingText" style="font-size:0.86rem;color:var(--crimson);">Add ₱3,000.00 more to unlock complimentary gift wrapping</strong>
+                <span style="font-size:0.75rem;color:var(--accent-dark);font-weight:700;">₱3,000 TIER</span>
+              </div>
+              <div class="shipping-progress-track">
+                <div id="freeShippingFill" class="shipping-progress-fill" style="width:0%;"></div>
+              </div>
+            </div>
+
+            <div id="basketItemsList" class="stack-16"></div>
+          </div>
+
           <aside class="summary-card card-crimson">
             <h2 class="serif-heading light-text">Order Summary</h2>
             <div class="summary-line">
@@ -332,12 +545,16 @@
               <strong id="basketTotalItems">0</strong>
             </div>
             <div class="summary-line">
-              <span>Estimated Delivery</span>
-              <strong>Standard (2–4 days)</strong>
+              <span>Merchandise Subtotal</span>
+              <strong id="basketSubtotal">₱0.00</strong>
+            </div>
+            <div class="summary-line">
+              <span>Cellar Delivery</span>
+              <strong id="basketShippingFee">Complimentary</strong>
             </div>
             <hr class="divider-light" />
             <div class="summary-line grand-total">
-              <span>Grand Total</span>
+              <span>Invoice Total</span>
               <strong id="basketGrandTotal">₱0.00</strong>
             </div>
             <button id="proceedCheckoutBtn" class="btn-sand full-width mt-16" type="button" disabled>
@@ -353,73 +570,83 @@
 
     <!-- ==================== USER: CHECKOUT PAGE ==================== -->
     <section id="view-checkout" class="store-view hidden">
-      <div class="page-banner-compact">
+      <div class="page-banner-compact" data-watermark="Checkout">
         <h1>Checkout</h1>
-        <p>Confirm your delivery details and select a payment method via Xendit.</p>
       </div>
 
       <div class="page-container">
-        <form id="checkoutForm" class="two-col-layout">
+        <form id="checkoutForm" class="two-col-layout reveal-on-scroll">
           <div class="stack-20">
             <div class="card-light">
               <h2 class="serif-heading mb-12">1. Customer Contact &amp; Delivery</h2>
               <div class="form-grid-2">
                 <label class="form-field">
                   <span>Full Name</span>
-                  <input id="chkFullName" type="text" required />
+                  <input id="chkFullName" type="text" required maxlength="100" />
                 </label>
                 <label class="form-field">
                   <span>Email Address</span>
-                  <input id="chkEmail" type="email" required />
+                  <input id="chkEmail" type="email" readonly class="readonly-input" />
                 </label>
                 <label class="form-field">
                   <span>Mobile Number</span>
                   <input id="chkPhone" type="tel" required maxlength="13" placeholder="09XXXXXXXXX" />
                 </label>
+                <label class="form-field">
+                  <span>Delivery Region</span>
+                  <select id="chkDeliveryRegion">
+                    <option value="NCR">Metro Manila (2–3 business days)</option>
+                    <option value="LUZON">Provincial Luzon (3–4 business days)</option>
+                    <option value="VISMIN">Visayas &amp; Mindanao (4–6 business days)</option>
+                  </select>
+                </label>
                 <label class="form-field full-span">
                   <span>Delivery Address</span>
-                  <textarea id="chkAddress" rows="2" required placeholder="House/Unit, Street, Barangay, City, Province"></textarea>
+                  <textarea id="chkAddress" rows="2" required maxlength="255" placeholder="House/Unit, Street, Barangay, City, Province"></textarea>
+                </label>
+                <label class="form-field full-span">
+                  <span>Delivery / Gift Note (Optional)</span>
+                  <input id="chkOrderNotes" type="text" maxlength="160" placeholder="Gate code, landmark, or gift card message..." />
                 </label>
               </div>
             </div>
 
             <div class="card-light">
-              <h2 class="serif-heading mb-12">2. Payment Method</h2>
-              <p class="muted-text mb-12">All channels are securely processed through Xendit Hosted Invoice.</p>
+              <h2 class="serif-heading mb-12">2. Payment Channel</h2>
               <div id="paymentMethodsGrid" class="payment-methods-grid">
                 <label class="payment-option selected">
                   <input type="radio" name="paymentMethod" value="GCASH" checked />
                   <div>
                     <strong>GCash</strong>
-                    <small>E-Wallet &bull; Instant QR / MPIN verification</small>
+                    <small>E-Wallet &bull; Instant QR / MPIN</small>
                   </div>
                 </label>
                 <label class="payment-option">
                   <input type="radio" name="paymentMethod" value="MAYA" />
                   <div>
                     <strong>Maya</strong>
-                    <small>E-Wallet &bull; Mobile number &amp; OTP checkout</small>
+                    <small>E-Wallet &bull; Mobile &amp; OTP</small>
                   </div>
                 </label>
                 <label class="payment-option">
                   <input type="radio" name="paymentMethod" value="CARD" />
                   <div>
                     <strong>Visa / Mastercard</strong>
-                    <small>Credit or Debit Card &bull; 3DS Secure</small>
+                    <small>Credit or Debit &bull; 3DS Secure</small>
                   </div>
                 </label>
                 <label class="payment-option">
                   <input type="radio" name="paymentMethod" value="BPI" />
                   <div>
                     <strong>BPI Direct Debit</strong>
-                    <small>Online Banking &bull; BPI Account Login</small>
+                    <small>Online Banking</small>
                   </div>
                 </label>
                 <label class="payment-option">
                   <input type="radio" name="paymentMethod" value="UNIONBANK" />
                   <div>
                     <strong>UnionBank Online</strong>
-                    <small>Online Banking &bull; Instant Fund Transfer</small>
+                    <small>Online Banking</small>
                   </div>
                 </label>
               </div>
@@ -431,8 +658,17 @@
             <h2 class="serif-heading light-text">Order Summary</h2>
             <div id="checkoutSummaryItems" class="checkout-items-list"></div>
             <hr class="divider-light" />
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <strong id="checkoutSubtotal">₱0.00</strong>
+            </div>
+            <div class="summary-line">
+              <span>Insured Delivery</span>
+              <strong id="checkoutShippingFee">Complimentary</strong>
+            </div>
+            <hr class="divider-light" />
             <div class="summary-line grand-total">
-              <span>Grand Total</span>
+              <span>Xendit Invoice Total</span>
               <strong id="checkoutGrandTotal">₱0.00</strong>
             </div>
             <button id="placeOrderPayBtn" class="btn-sand full-width mt-16" type="submit">
@@ -448,15 +684,43 @@
 
     <!-- ==================== USER: ORDERS PAGE ==================== -->
     <section id="view-orders" class="store-view hidden">
-      <div class="page-banner-compact">
+      <div class="page-banner-compact" data-watermark="Orders">
         <h1>My Orders</h1>
-        <p>Track your purchases, inspect itemized receipts, or cancel pending orders.</p>
       </div>
 
       <div class="page-container">
-        <div class="card-light table-card">
+        <div id="ordersKpiStrip" class="orders-kpi-strip reveal-on-scroll">
+          <div class="order-kpi-card">
+            <small>Total Orders</small>
+            <strong id="ordKpiTotal">0</strong>
+          </div>
+          <div class="order-kpi-card">
+            <small>Awaiting Payment</small>
+            <strong id="ordKpiPending">0</strong>
+          </div>
+          <div class="order-kpi-card">
+            <small>Paid &amp; Fulfilled</small>
+            <strong id="ordKpiPaid">0</strong>
+          </div>
+          <div class="order-kpi-card accent">
+            <small>Cellar Spend</small>
+            <strong id="ordKpiSpend">₱0.00</strong>
+          </div>
+        </div>
+
+        <div class="card-light table-card reveal-on-scroll">
           <div class="table-header-bar">
-            <h2 class="serif-heading">Order History</h2>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <h2 class="serif-heading">Order Ledger</h2>
+              <div id="orderStatusPills" class="order-filter-pills">
+                <button class="filter-pill-btn active" data-ord-filter="All" type="button">All</button>
+                <button class="filter-pill-btn" data-ord-filter="Pending" type="button">Pending</button>
+                <button class="filter-pill-btn" data-ord-filter="Paid" type="button">Paid</button>
+                <button class="filter-pill-btn" data-ord-filter="Processing" type="button">Processing</button>
+                <button class="filter-pill-btn" data-ord-filter="Completed" type="button">Completed</button>
+                <button class="filter-pill-btn" data-ord-filter="Cancelled" type="button">Cancelled</button>
+              </div>
+            </div>
             <button id="refreshUserOrdersBtn" class="btn-outline-dark btn-sm" type="button">Refresh</button>
           </div>
           <div class="table-responsive table-scroll-cap">
@@ -479,45 +743,103 @@
 
     <!-- ==================== USER: EDIT PROFILE PAGE ==================== -->
     <section id="view-profile" class="store-view hidden">
-      <div class="page-banner-compact">
-        <h1>Edit Profile</h1>
-        <p>Manage your contact details and default delivery address.</p>
+      <div class="page-banner-compact" data-watermark="Passport">
+        <h1>Cellar Profile</h1>
       </div>
 
-      <div class="page-container narrow-container">
-        <div class="card-light">
-          <form id="profileForm" class="stack-16">
-            <div class="form-grid-2">
+      <div class="page-container">
+        <div class="profile-dossier-grid reveal-on-scroll">
+          <aside class="member-passport-card">
+            <div class="passport-top">
+              <div id="passportInitials" class="passport-crest">OV</div>
+              <h2 id="passportName" class="passport-name">Cellar Member</h2>
+              <span id="passportRoleBadge" class="passport-role-pill">Customer</span>
+              <p id="passportEmail" class="passport-email">—</p>
+            </div>
+            <div class="passport-stats">
+              <div class="passport-stat-box">
+                <small>Orders</small>
+                <strong id="passportOrdersCount">0</strong>
+              </div>
+              <div class="passport-stat-box">
+                <small>Cellar Spend</small>
+                <strong id="passportTotalSpent">₱0</strong>
+              </div>
+            </div>
+            <div class="passport-links">
+              <button class="btn-sand full-width btn-sm" data-route="orders" type="button">View Order Ledger</button>
+              <button class="btn-outline-light full-width btn-sm" data-route="wines" type="button">Explore Vintages</button>
+            </div>
+          </aside>
+
+          <div class="card-light profile-ledger-card">
+            <div class="washi-tape" aria-hidden="true"></div>
+            <h2 class="serif-heading mb-16" style="font-size:1.55rem;color:var(--crimson);">Account &amp; Delivery Details</h2>
+            <form id="profileForm" class="stack-16">
+              <div class="form-grid-2">
+                <label class="form-field">
+                  <span>Email Address</span>
+                  <input id="profEmail" type="email" readonly class="readonly-input" />
+                </label>
+                <label class="form-field">
+                  <span>Account Role</span>
+                  <input id="profRole" type="text" readonly class="readonly-input" />
+                </label>
+              </div>
               <label class="form-field">
-                <span>Email Address (Read-Only)</span>
-                <input id="profEmail" type="email" readonly class="readonly-input" />
+                <span>Full Name</span>
+                <input id="profFullName" type="text" required maxlength="100" />
               </label>
               <label class="form-field">
-                <span>Account Role (Read-Only)</span>
-                <input id="profRole" type="text" readonly class="readonly-input" />
+                <span>Mobile Number</span>
+                <input id="profPhone" type="tel" maxlength="13" placeholder="09XXXXXXXXX" />
               </label>
-            </div>
-            <label class="form-field">
-              <span>Full Name</span>
-              <input id="profFullName" type="text" required maxlength="100" />
-            </label>
-            <label class="form-field">
-              <span>Mobile Number</span>
-              <input id="profPhone" type="tel" maxlength="13" placeholder="09XXXXXXXXX" />
-            </label>
-            <label class="form-field">
-              <span>Delivery Address</span>
-              <textarea id="profAddress" rows="3" maxlength="255"></textarea>
-            </label>
-            <div class="form-actions-end">
-              <button type="submit" class="btn-crimson">Save Changes</button>
-            </div>
-          </form>
+              <label class="form-field">
+                <span>Delivery Address</span>
+                <textarea id="profAddress" rows="3" maxlength="255"></textarea>
+              </label>
+              <div class="form-actions-end">
+                <button type="submit" class="btn-crimson">Save Changes</button>
+              </div>
+            </form>
+
+            <hr class="profile-security-divider" />
+
+            <h2 class="serif-heading mb-16" style="font-size:1.45rem;color:var(--crimson);">Change Password</h2>
+            <form id="changePasswordForm" class="stack-16">
+              <label class="form-field">
+                <span>Current Password</span>
+                <div class="password-input-wrap">
+                  <input id="chgCurrentPassword" type="password" required autocomplete="current-password" placeholder="Enter current password" />
+                  <button type="button" class="pw-toggle-btn" data-toggle-pw="chgCurrentPassword" aria-label="Show password"></button>
+                </div>
+              </label>
+              <div class="form-grid-2">
+                <label class="form-field">
+                  <span>New Password</span>
+                  <div class="password-input-wrap">
+                    <input id="chgNewPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Min. 6 characters" />
+                    <button type="button" class="pw-toggle-btn" data-toggle-pw="chgNewPassword" aria-label="Show password"></button>
+                  </div>
+                </label>
+                <label class="form-field">
+                  <span>Confirm New Password</span>
+                  <div class="password-input-wrap">
+                    <input id="chgConfirmPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Re-enter new password" />
+                    <button type="button" class="pw-toggle-btn" data-toggle-pw="chgConfirmPassword" aria-label="Show password"></button>
+                  </div>
+                </label>
+              </div>
+              <div class="form-actions-end">
+                <button id="chgPasswordSubmitBtn" type="submit" class="btn-outline-dark">Update Password</button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ADMIN SHELL (FIGMA BENTO SETUP) ==================== -->
+    <!-- ==================== ADMIN SHELL ==================== -->
     <section id="view-admin" class="admin-shell hidden">
       <div id="adminMobileBar" class="admin-mobile-bar">
         <button id="adminSidebarToggle" class="btn-crimson btn-sm" type="button">☰ Winery</button>
@@ -525,10 +847,10 @@
         <button id="adminMobileLogout" class="btn-outline-dark btn-sm" type="button">Logout</button>
       </div>
 
-      <!-- LEFT COLUMN (Matches Figma Winery Nav + 2 Crimson Stat Tiles) -->
       <aside id="adminSidebar" class="admin-sidebar">
         <div class="admin-nav-card">
           <div class="admin-brand-head">
+            <img src="images/logo_white.png" alt="Oak Vine Cellar" class="admin-logo-img" onerror="this.style.display='none';" />
             <h2>Winery</h2>
           </div>
           <hr class="admin-nav-divider" />
@@ -554,6 +876,20 @@
               <span class="nav-label">Order Management</span>
               <span class="active-arrow" aria-hidden="true"></span>
             </button>
+            <button class="admin-nav-btn admin-only-nav" data-route="admin-users" type="button">
+              <span class="bottle-bullet" aria-hidden="true">
+                <svg viewBox="0 0 16 32" width="12" height="22"><rect x="6" y="1" width="4" height="6" rx="1" fill="currentColor"/><path d="M6 7 C3 9 3 12 3 15 L3 30 C3 31 4 31 5 31 L11 31 C12 31 13 31 13 30 L13 15 C13 12 13 9 10 7 Z" fill="currentColor"/><rect x="4.5" y="16" width="7" height="7" rx="0.5" fill="#49111C"/></svg>
+              </span>
+              <span class="nav-label">Users &amp; Roles</span>
+              <span class="active-arrow" aria-hidden="true"></span>
+            </button>
+            <button class="admin-nav-btn admin-only-nav" data-route="admin-faqs" type="button">
+              <span class="bottle-bullet" aria-hidden="true">
+                <svg viewBox="0 0 16 32" width="12" height="22"><rect x="6" y="1" width="4" height="6" rx="1" fill="currentColor"/><path d="M6 7 C3 9 3 12 3 15 L3 30 C3 31 4 31 5 31 L11 31 C12 31 13 31 13 30 L13 15 C13 12 13 9 10 7 Z" fill="currentColor"/><rect x="4.5" y="16" width="7" height="7" rx="0.5" fill="#49111C"/></svg>
+              </span>
+              <span class="nav-label">Sommelier FAQs</span>
+              <span class="active-arrow" aria-hidden="true"></span>
+            </button>
           </nav>
 
           <div class="admin-nav-footer">
@@ -562,7 +898,6 @@
           </div>
         </div>
 
-        <!-- Side Tile 1: Total Wine Products (always shown, matching Figma) -->
         <div class="figma-tile side-tile" data-route="admin-inventory">
           <div class="tile-top">
             <span class="tile-title">Total Wine Products</span>
@@ -579,7 +914,6 @@
           </div>
         </div>
 
-        <!-- Side Tile 2A: Total Orders (Dashboard & Orders view, aligns with bottom Figma row) -->
         <div id="sideTileTotalOrders" class="figma-tile side-tile" data-route="admin-orders">
           <div class="tile-top">
             <span class="tile-title">Total Orders</span>
@@ -595,7 +929,6 @@
           </div>
         </div>
 
-        <!-- Side Tile 2B: Low-Stock Alerts (Shown on Inventory view to match Figma bottom frame) -->
         <div id="sideTileLowStock" class="figma-tile side-tile hidden" data-route="admin-inventory">
           <div class="tile-top">
             <span class="tile-title">Low-Stock Alerts</span>
@@ -613,19 +946,17 @@
         </div>
       </aside>
 
-      <!-- RIGHT MAIN WORKSPACE -->
       <div class="admin-main">
         <!-- ==================== ADMIN: DASHBOARD OVERVIEW ==================== -->
         <div id="admin-tab-dashboard" class="admin-tab">
           <div class="admin-page-head">
             <div>
               <h1>Dashboard Overview</h1>
-              <p>Shop Overview &bull; Live Cellar &amp; Warehouse Ledger</p>
+              <p>Live Cellar &amp; Warehouse Ledger</p>
             </div>
             <span class="admin-corner-brand">Winery</span>
           </div>
 
-          <!-- FIGMA MAIN ROW: Pending Orders (Left Tall) + Inventory Summary / Themed Analytics (Right Wide) -->
           <div class="figma-mid-grid">
             <div id="kpiPendingCard" class="figma-tile tall-tile clickable-tile">
               <div class="tile-header-split">
@@ -648,7 +979,7 @@
                   </svg>
                   <div>
                     <span class="tile-title">Inventory Summary &amp; Analytics</span>
-                    <small class="tile-sub" id="chartActiveSubtitle">Cellar Stock Breakdown by Category</small>
+                    <small class="tile-sub" id="chartActiveSubtitle">Cellar Bottle Distribution by Varietal</small>
                   </div>
                 </div>
                 <div class="chart-toggle-group">
@@ -662,9 +993,7 @@
             </div>
           </div>
 
-          <!-- FIGMA BOTTOM ROW (3 Cards aligned with Total Orders on the left = 4-column base) -->
           <div class="figma-bottom-grid">
-            <!-- Completed Orders -->
             <div class="figma-tile bottom-tile">
               <div class="tile-header-split">
                 <span class="tile-title">Completed Orders</span>
@@ -676,7 +1005,6 @@
               </div>
             </div>
 
-            <!-- Recent Orders (Compact Scrollable Feed — solves page stretching) -->
             <div class="figma-tile bottom-tile">
               <div class="tile-header-split">
                 <span class="tile-title">Recent Orders</span>
@@ -685,8 +1013,7 @@
               <div id="adminRecentOrdersFeed" class="tile-scroll-feed compact-feed"></div>
             </div>
 
-            <!-- Low-Stock Alerts -->
-            <div class="figma-tile bottom-tile">
+            <div id="kpiLowStockCard" class="figma-tile bottom-tile clickable-tile" data-route="admin-inventory">
               <div class="tile-header-split">
                 <span class="tile-title">Low-Stock Alerts</span>
                 <span id="kpiLowStockBadge" class="pill-sand">0</span>
@@ -712,7 +1039,6 @@
             <button id="openAddWineModalBtn" class="btn-crimson" type="button">+ Add Wine</button>
           </div>
 
-          <!-- Crimson-framed scrollable ledger matching Figma -->
           <div class="crimson-ledger-panel">
             <div class="table-responsive ledger-scroll">
               <table class="ledger-table">
@@ -748,8 +1074,10 @@
               <option value="All">All Statuses</option>
               <option value="Pending">Pending</option>
               <option value="PendingPayment">Pending Payment</option>
+              <option value="Paid">Paid</option>
               <option value="Processing">Processing</option>
               <option value="Completed">Completed</option>
+              <option value="PaymentExpired">Payment Expired</option>
               <option value="Cancelled">Cancelled</option>
             </select>
             <button id="adminRefreshOrdersBtn" class="btn-outline-dark btn-sm" type="button">Refresh</button>
@@ -774,9 +1102,134 @@
             </div>
           </div>
         </div>
+
+        <!-- ==================== ADMIN: USERS & ROLES ==================== -->
+        <div id="admin-tab-users" class="admin-tab hidden">
+          <div class="admin-page-head">
+            <div>
+              <h1>Users &amp; Roles</h1>
+              <p>Manage registered accounts and Staff permissions</p>
+            </div>
+            <span class="admin-corner-brand">Winery</span>
+          </div>
+
+          <div class="admin-toolbar-row">
+            <input id="usrSearchInput" class="admin-search-input" type="search" placeholder="Search name or email..." />
+            <select id="usrRoleFilter" class="admin-select-input">
+              <option value="All">All Roles</option>
+              <option value="Admin">Admin</option>
+              <option value="Staff">Staff</option>
+              <option value="Customer">Customer</option>
+            </select>
+            <button id="adminRefreshUsersBtn" class="btn-outline-dark btn-sm" type="button">Refresh</button>
+          </div>
+
+          <div class="crimson-ledger-panel">
+            <div class="table-responsive ledger-scroll">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Contact &amp; Address</th>
+                    <th>Joined</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== ADMIN: SOMMELIER FAQS ==================== -->
+        <div id="admin-tab-faqs" class="admin-tab hidden">
+          <div class="admin-page-head">
+            <div>
+              <h1>Sommelier FAQs</h1>
+              <p>Train instant rule-based answers for the AI Sommelier</p>
+            </div>
+            <span class="admin-corner-brand">Winery</span>
+          </div>
+
+          <form id="adminFaqForm" class="admin-faq-bar">
+            <input id="faqQuestionInput" class="admin-search-input" type="text" required maxlength="255" placeholder="Customer question (e.g. Do you offer gift wrapping?)" />
+            <input id="faqAnswerInput" class="admin-search-input" type="text" required placeholder="Verified Sommelier answer..." />
+            <button type="submit" class="btn-crimson">+ Add FAQ</button>
+          </form>
+
+          <div class="crimson-ledger-panel">
+            <div class="table-responsive ledger-scroll">
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Question</th>
+                    <th>Answer</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminFaqsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
+
+  <!-- ==================== STOREFRONT FOOTER ==================== -->
+  <footer id="storeFooter" class="store-footer hidden">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-row">
+          <img src="images/logo_white.png" alt="Oak Vine Cellar" class="footer-logo-img" onerror="this.style.display='none';" />
+          <h3 class="serif-heading" style="font-size:1.35rem;color:var(--accent-light);">OAK VINE CELLAR</h3>
+        </div>
+        <p style="font-size:0.84rem;color:rgba(242,244,243,0.78);margin-top:8px;max-width:300px;">
+          Temperature-controlled heritage vintages delivered across the Philippines with insured bottle packaging.
+        </p>
+      </div>
+      <div>
+        <strong class="footer-col-title">Cellar Navigation</strong>
+        <div class="footer-links">
+          <button type="button" data-route="home">Estate Home</button>
+          <button type="button" data-route="wines">All Vintages</button>
+          <button type="button" data-route="basket">Shopping Basket</button>
+          <button type="button" data-route="orders">Track Orders</button>
+        </div>
+      </div>
+      <div>
+        <strong class="footer-col-title">Accepted via Xendit</strong>
+        <div class="footer-payment-badges">
+          <span>GCash</span>
+          <span>Maya</span>
+          <span>Visa / MC</span>
+          <span>BPI</span>
+          <span>UnionBank</span>
+        </div>
+        <p style="font-size:0.74rem;color:var(--accent-light);margin-top:10px;">
+          Strictly 18+ only. Drink responsibly.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 18+ LEGAL AGE GATE MODAL ==================== -->
+  <div id="ageGateModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="modal-box age-gate-box">
+      <span class="age-seal">18+</span>
+      <p class="auth-brand-sub" style="color:var(--crimson);">OAK VINE CELLAR</p>
+      <h2 id="ageGateTitle" class="serif-heading" style="font-size:1.85rem;margin:4px 0 8px;">Legal Drinking Age Verification</h2>
+      <p class="muted-text" style="max-width:380px;margin:0 auto 20px;">
+        By entering Oak Vine Cellar, you confirm that you are at least 18 years of age and legally permitted to purchase alcoholic beverages.
+      </p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button id="ageConfirmYesBtn" class="btn-crimson" type="button">I am 18 or older — Enter Cellar</button>
+        <button id="ageConfirmNoBtn" class="btn-outline-dark" type="button">Under 18 — Exit</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== MODALS ==================== -->
   <div id="wineDetailModal" class="modal-overlay hidden">
@@ -805,7 +1258,7 @@
         <div class="form-grid-2">
           <label class="form-field">
             <span>Category</span>
-            <input id="awCategory" type="text" required placeholder="Red Wine, White Wine..." />
+            <input id="awCategory" type="text" required maxlength="50" placeholder="Red Wine, White Wine..." />
           </label>
           <label class="form-field">
             <span>Price (₱)</span>
@@ -818,9 +1271,16 @@
             <input id="awStock" type="number" min="0" required />
           </label>
           <label class="form-field">
-            <span>Image URL (Optional Preview)</span>
-            <input id="awImageUrl" type="url" placeholder="https://..." />
+            <span>Upload Bottle Image</span>
+            <input id="awImageFile" type="file" accept="image/png,image/jpeg,image/webp" />
           </label>
+        </div>
+        <div class="form-grid-2" style="align-items:center;">
+          <label class="form-field">
+            <span>Or Image URL</span>
+            <input id="awImageUrl" type="text" placeholder="https://..." />
+          </label>
+          <div id="awImagePreview" class="image-upload-preview">No custom photo</div>
         </div>
         <label class="form-field">
           <span>Description</span>
@@ -834,6 +1294,18 @@
     </div>
   </div>
 
+  <div id="confirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-box modal-confirm">
+      <div class="confirm-seal" aria-hidden="true">!</div>
+      <h2 id="confirmModalTitle" class="serif-heading" style="font-size:1.55rem;color:var(--crimson);">Confirm Action</h2>
+      <p id="confirmModalMessage" class="muted-text mt-8"></p>
+      <div class="confirm-actions">
+        <button id="confirmModalCancel" class="btn-outline-dark" type="button">Cancel</button>
+        <button id="confirmModalOk" class="btn-danger" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== FLOATING AI SOMMELIER CHATBOT ==================== -->
   <div id="chatbotRoot" class="hidden">
     <button id="chatFab" class="chat-fab" type="button" aria-label="Open AI Sommelier">
@@ -842,15 +1314,14 @@
 
     <section id="chatWidget" class="chat-widget hidden" aria-label="AI Sommelier Chatbot">
       <div class="chat-header">
-        <div>
-          <strong>Oak Vine Sommelier</strong>
-          <small>Cellar Assistant</small>
+        <div class="chat-brand-row">
+          <img src="images/logo_white.png" alt="Oak Vine Cellar" class="chat-logo-img" onerror="this.style.display='none';" />
+          <div>
+            <strong>Oak Vine Sommelier</strong>
+            <small>Cellar Assistant</small>
+          </div>
         </div>
-        <div class="chat-header-controls">
-          <select id="chatSessionSelect" aria-label="Chat sessions"></select>
-          <button id="chatNewBtn" class="btn-sand btn-xs" type="button">New</button>
-          <button id="chatCloseBtn" class="chat-close" type="button">&times;</button>
-        </div>
+        <button id="chatCloseBtn" class="chat-close" type="button" aria-label="Close Sommelier">&times;</button>
       </div>
       <div id="chatQuickPrompts" class="chat-prompts"></div>
       <div id="chatMessages" class="chat-feed"></div>

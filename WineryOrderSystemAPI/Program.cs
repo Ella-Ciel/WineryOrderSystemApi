@@ -21,6 +21,7 @@ builder.Services.AddHttpClient<IChatbotService, ChatbotService>(client =>
 });
 
 builder.Services.AddHttpClient<XenditService>();
+builder.Services.AddMemoryCache();
 builder.Services.AddScoped<TokenService>();
 
 // JWT Authentication
