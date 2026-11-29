@@ -9,7 +9,6 @@ using WineryOrderSystemAPI.Models;
 
 namespace WineryOrderSystemAPI.Controllers
 {
-    [Authorize]
     [ApiController]
     [Route("api/v1/[controller]")]
     public class OrdersController : ControllerBase
@@ -24,6 +23,7 @@ namespace WineryOrderSystemAPI.Controllers
         }
 
         // GET: api/v1/Orders/{id}
+        [Authorize(Roles = "Customer,Admin")]
         [HttpGet("{id:int}")]
         public async Task<ActionResult<OrderReadDto>> GetOrder(int id)
         {
@@ -40,6 +40,7 @@ namespace WineryOrderSystemAPI.Controllers
         }
 
         // GET: api/v1/Orders/user/{userId}
+        [Authorize(Roles = "Customer,Admin")]
         [HttpGet("user/{userId:int}")]
         public async Task<ActionResult<IEnumerable<OrderReadDto>>> GetOrdersByUser(int userId)
         {
@@ -56,6 +57,7 @@ namespace WineryOrderSystemAPI.Controllers
 
         // GET: api/v1/Orders/my-orders
         // Convenience endpoint that uses the logged-in user
+        [Authorize(Roles = "Customer,Admin")]
         [HttpGet("my-orders")]
         public async Task<ActionResult<IEnumerable<OrderReadDto>>> GetMyOrders()
         {
@@ -73,6 +75,7 @@ namespace WineryOrderSystemAPI.Controllers
         }
 
         // POST: api/v1/Orders/checkout
+        [Authorize(Roles = "Customer,Admin")]
         [HttpPost("checkout")]
         public async Task<ActionResult<OrderReadDto>> Checkout([FromBody] CheckoutDto dto)
         {
@@ -150,6 +153,7 @@ namespace WineryOrderSystemAPI.Controllers
 
         // POST: api/v1/Orders/{id}/cancel
         // Cancel a pending order and restore stock
+        [Authorize(Roles = "Customer,Admin")]
         [HttpPost("{id:int}/cancel")]
         public async Task<IActionResult> CancelOrder(int id)
         {
@@ -178,6 +182,7 @@ namespace WineryOrderSystemAPI.Controllers
         }
 
         // PUT: api/v1/Orders/{id}/status
+        [Authorize(Roles = "Staff,Admin")]
         [HttpPut("{id:int}/status")]
         public async Task<IActionResult> UpdateStatus(int id, [FromBody] string status)
         {

@@ -32,17 +32,10 @@ namespace WineryOrderSystemAPI.Controllers
 
             var (hash, salt) = PasswordHelper.HashPassword(dto.Password);
 
-            var user = new User
-            {
-                FullName = dto.FullName,
-                Email = dto.Email,
-                Phone = dto.Phone,
-                Address = dto.Address,
-                PasswordHash = hash,
-                PasswordSalt = salt,
-                RoleId = 2,
-                CreatedAt = DateTime.UtcNow
-            };
+            var user = _mapper.Map<User>(dto);
+            user.PasswordHash = hash;
+            user.PasswordSalt = salt;
+            user.RoleId = 3;
 
             _context.Users.Add(user);
             await _context.SaveChangesAsync();

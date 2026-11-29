@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WineryOrderSystemAPI.Data;
@@ -54,6 +55,7 @@ namespace WineryOrderSystemAPI.Controllers
         }
 
         // Admin Endpoint: Train / Add new FAQ to Database
+        [Authorize(Roles = "Admin")]
         [HttpPost("faqs/add")]
         public async Task<IActionResult> AddFaq([FromBody] FaqCreateDto dto)
         {

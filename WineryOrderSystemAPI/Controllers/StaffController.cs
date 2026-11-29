@@ -1,0 +1,95 @@
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using WineryOrderSystemAPI.Data;
+using WineryOrderSystemAPI.DTOs;
+
+namespace WineryOrderSystemAPI.Controllers
+{
+    [Authorize(Roles = "Staff,Admin")]
+    [ApiController]
+    [Route("api/[controller]")]
+    public class StaffController : ControllerBase
+    {
+        private readonly WineryDbContext _context;
+        private readonly IMapper _mapper;
+
+        public StaffController(WineryDbContext context, IMapper mapper)
+        {
+            _context = context;
+            _mapper = mapper;
+        }
+
+        // GET: api/Staff/orders
+        [HttpGet("orders")]
+        public async Task<ActionResult<IEnumerable<OrderReadDto>>> GetOrders()
+        {
+            var orders = await _context.Orders
+                .Include(o => o.User)
+                .Include(o => o.OrderItems)
+                    .ThenInclude(oi => oi.Product)
+                .OrderByDescending(o => o.OrderDate)
+                .ToListAsync();
+
+            return Ok(_mapper.Map<List<OrderReadDto>>(orders));
+        }
+
+        // PUT: api/Staff/orders/5/status   body: "Processing"
+        [HttpPut("orders/{id:int}/status")]
+        public async Task<IActionResult> UpdateOrderStatus(int id, [FromBody] string status)
+        {
+            var order = await _context.Orders.FindAsync(id);
+            if (order == null) return NotFound("Order not found.");
+
+            order.Status = status;
+            await _context.SaveChangesAsync();
+            return Ok(new { order.OrderId, order.Status });
+        }
+
+        // GET: api/Staff/payments
+        [HttpGet("payments")]
+        public async Task<ActionResult<IEnumerable<PaymentReadDto>>> GetPayments()
+        {
+            var payments = await _context.Payments
+                .OrderByDescending(p => p.CreatedAt)
+                .ToListAsync();
+
+            return Ok(_mapper.Map<List<PaymentReadDto>>(payments));
+        }
+
+        // PUT: api/Staff/payments/5/verify   body: "Paid"
+        [HttpPut("payments/{id:int}/verify")]
+        public async Task<IActionResult> VerifyPayment(int id, [FromBody] string status)
+        {
+            var payment = await _context.Payments
+                .Include(p => p.Order)
+                .FirstOrDefaultAsync(p => p.PaymentId == id);
+
+            if (payment == null) return NotFound("Payment not found.");
+
+            payment.Status = status;
+            if (status == "Paid")
+            {
+                payment.PaidAt = DateTime.UtcNow;
+                if (payment.Order != null)
+                    payment.Order.Status = "Paid";
+            }
+
+            await _context.SaveChangesAsync();
+            return Ok(_mapper.Map<PaymentReadDto>(payment));
+        }
+
+        // PUT: api/Staff/inventory/5   body: 40
+        [HttpPut("inventory/{productId:int}")]
+        public async Task<IActionResult> UpdateStock(int productId, [FromBody] int stockQuantity)
+        {
+            var wine = await _context.Wines.FindAsync(productId);
+            if (wine == null) return NotFound("Wine not found.");
+
+            wine.StockQuantity = stockQuantity;
+            await _context.SaveChangesAsync();
+            return Ok(_mapper.Map<WineDto>(wine));
+        }
+    }
+}
