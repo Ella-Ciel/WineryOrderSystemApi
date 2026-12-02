@@ -6,6 +6,7 @@ import { initOrders, renderOrdersView, renderProfileView } from './orders.js';
 import { initChatbot, openChatbot } from './chatbot.js';
 import { initNotifications, pushNotification, renderNotifications } from './notifications.js';
 import { initAdmin, renderAdminDashboard, renderAdminInventory, renderAdminOrders, renderAdminUsers, renderAdminFaqs } from './admin.js';
+import { initAdminAnalytics, renderAdminAnalytics } from './analytics.js';
 
 const AGE_KEY = 'ovc_age_verified';
 
@@ -60,7 +61,7 @@ function updateNavAuthUI(route = '') {
   const staffOrAdmin = isAdmin();
   const strictAdmin = isStrictAdmin();
   const cleanRoute = String(route || window.location.hash || '').replace(/^#/, '');
-  const adminRoutes = ['admin-dashboard', 'admin-inventory', 'admin-orders', 'admin-users', 'admin-faqs'];
+  const adminRoutes = ['admin-dashboard', 'admin-analytics', 'admin-inventory', 'admin-orders', 'admin-users', 'admin-faqs'];
   const hideChat = !loggedIn || ['login', 'signup', ...adminRoutes].includes(cleanRoute);
 
   document.getElementById('navGuestActions')?.classList.toggle('hidden', loggedIn);
@@ -150,7 +151,7 @@ async function navigate(rawRoute) {
   document.getElementById('adminSidebar')?.classList.remove('open');
 
   const protectedUserRoutes = ['orders', 'checkout', 'profile'];
-  const adminRoutes = ['admin-dashboard', 'admin-inventory', 'admin-orders', 'admin-users', 'admin-faqs'];
+  const adminRoutes = ['admin-dashboard', 'admin-analytics', 'admin-inventory', 'admin-orders', 'admin-users', 'admin-faqs'];
   const strictAdminRoutes = ['admin-users', 'admin-faqs'];
 
   if (protectedUserRoutes.includes(route) && !loggedIn) {
@@ -217,7 +218,10 @@ async function navigate(rawRoute) {
     document.getElementById('sideTileTotalOrders')?.classList.toggle('hidden', isInventory);
     document.getElementById('sideTileLowStock')?.classList.toggle('hidden', !isInventory);
 
-    if (isInventory) {
+    if (route === 'admin-analytics') {
+      document.getElementById('admin-tab-analytics')?.classList.remove('hidden');
+      await renderAdminAnalytics();
+    } else if (isInventory) {
       document.getElementById('admin-tab-inventory')?.classList.remove('hidden');
       await renderAdminInventory();
     } else if (route === 'admin-orders') {
@@ -402,6 +406,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     initChatbot();
     initNotifications();
     initAdmin();
+    initAdminAnalytics();
 
     updateNavAuthUI();
     await handlePaymentRedirectQuery();
