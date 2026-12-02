@@ -130,10 +130,15 @@ namespace WineryOrderSystemAPI.Services
 
             var winesSummary = await winesTask;
             var topSalesSummary = await topSalesTask;
+            var policies = await _primaryContext.BusinessPolicies
+                .AsNoTracking()
+                .Select(p => $"{p.Topic}: {p.Content}")
+                .ToListAsync();
 
             string systemContext = $"SYSTEM DATA CONTEXT:\n" +
-                                   $"Available Catalog & Stock:\n- {string.Join("\n- ", winesSummary)}\n" +
-                                   $"Top Revenue Wines (Analytics):\n- {string.Join("\n- ", topSalesSummary)}\n";
+                       $"Business policies:\n- {string.Join("\n- ", policies)}\n" +
+                       $"Available Catalog & Stock:\n- {string.Join("\n- ", winesSummary)}\n" +
+                       $"Top Revenue Wines (Analytics):\n- {string.Join("\n- ", topSalesSummary)}\n";
 
             string fullSystemPrompt = "You are a virtual assistant for the 'Winery Order System'. " +
                                       "You MUST only answer questions related to this winery system (wines, prices, stock, orders, payments, delivery, FAQs). " +

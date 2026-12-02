@@ -118,18 +118,6 @@ namespace WineryOrderSystemAPI.Controllers
             return Ok("Wine details updated successfully.");
         }
 
-        // POST: api/admin/wines (Create new products)
-        [HttpPost("wines")]
-        public async Task<IActionResult> CreateWine([FromBody] CreateWineDto dto)
-        {
-            var wine = _mapper.Map<Wine>(dto);
-
-            _context.Wines.Add(wine);
-            await _context.SaveChangesAsync();
-
-            return CreatedAtAction("GetWine", "Wines", new { id = wine.ProductId }, _mapper.Map<WineDto>(wine));
-        }
-
         // DELETE: api/admin/wines/5 (Delete a product)
         [HttpDelete("wines/{id}")]
         public async Task<IActionResult> DeleteWine(int id)

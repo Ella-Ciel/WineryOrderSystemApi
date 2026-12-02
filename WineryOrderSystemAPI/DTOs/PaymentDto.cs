@@ -1,5 +1,10 @@
 ﻿namespace WineryOrderSystemAPI.DTOs
 {
+    public class CreatePaymentDto
+    {
+        public string? Channel { get; set; }
+    }
+
     public class PaymentReadDto
     {
         public int PaymentId { get; set; }

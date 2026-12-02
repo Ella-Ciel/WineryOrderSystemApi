@@ -1,6 +1,7 @@
 ﻿------CREATE DATABASE WineryDb;
 
 Use WineryDb;
+Use WineryDb_Replica;
 
 ------ Roles: User and Admin
 ----CREATE TABLE Roles (
@@ -52,7 +53,7 @@ Use WineryDb;
 ----INSERT INTO Roles (RoleName) VALUES ('Admin'), ('Customer');
 
 INSERT INTO Roles (RoleName) VALUES ('Staff');
-select * from roles;
+select * from roles
 
 select * from users;
 
@@ -100,7 +101,7 @@ WHERE RoleId = 2;
 INSERT INTO Users (FullName, Email, Phone, Address, RoleId) VALUES
 ('Jellal Fernandes', 'Jellal_f@gmail.com', '09471334521', 'Magnolia Town, Fiore', 2);
 
-DELETE FROM Users WHERE UserId = 20;
+DELETE FROM Users WHERE UserId = 36; --35, 36;
 
 ALTER TABLE Users
 DROP CONSTRAINT DF_Users_RoleId;
@@ -229,7 +230,6 @@ AND c.name = 'RoleId';
 ----);
 ----GO
 
-
 --USE WineryDb_Replica;
 ---- 2. Clone schema and current data from Primary
 --SELECT * INTO WineryDb_Replica.dbo.Roles FROM WineryDb.dbo.Roles;
@@ -338,7 +338,159 @@ USE WineryDb;
 --SET RoleId = 1
 --WHERE Email = 'mavis@gmail.com'; --p.w: mavis123
 
+UPDATE Users
+SET RoleId = 1
+WHERE Email = 'makarov@gmail.com'; --p.w: makarov123
+
 --ALTER TABLE Wines
 --ADD ImageUrl VARCHAR(500) NULL;
 
-select * from wines;
+select * from orders where userid = 230;
+select * from users where email = 'renji.yomo@wattpad.ph';
+
+SELECT COLUMN_NAME, DATA_TYPE, IS_NULLABLE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME = 'wines';
+
+ALTER TABLE wines
+DROP COLUMN ImageUrl;
+
+SELECT COUNT(*) AS TotalRows
+FROM Wines;
+
+SELECT COUNT(*) AS TotalRows
+FROM OrderItems;
+
+SELECT COUNT(*) AS TotalRows
+FROM Orders;
+
+SELECT COUNT(*) AS TotalRows
+FROM Users;
+
+select * from users;
+
+
+-- Warehouse
+USE WineryDb_Replica;
+
+DELETE FROM Fact_Sales;
+DELETE FROM Dim_Wine;
+DELETE FROM Dim_Customer;
+DELETE FROM Dim_Time;
+
+-- Populate Wine Dimension (copying product details from Wines table)
+INSERT INTO Dim_Wine (ProductId, WineName, Category)
+SELECT ProductId, WineName, Category
+FROM WineryDb.dbo.Wines;
+
+-- Populate Customer Dimension
+INSERT INTO Dim_Customer (UserId, FullName, Address)
+SELECT UserId, FullName, Address
+FROM WineryDb.dbo.Users;
+
+-- Populate Time Dimension
+INSERT INTO Dim_Time ([Date], [Month], Quarter, [Year])
+SELECT DISTINCT
+    CAST(o.OrderDate AS DATE),
+    MONTH(o.OrderDate),
+    DATEPART(QUARTER, o.OrderDate),
+    YEAR(o.OrderDate)
+FROM WineryDb.dbo.Orders o
+WHERE o.Status IN ('Paid', 'Processing', 'Shipped', 'Completed')
+  AND o.OrderDate IS NOT NULL;
+
+INSERT INTO Fact_Sales (WineKey, CustomerKey, TimeKey, QuantitySold, TotalRevenue)
+SELECT
+    w.WineKey,
+    c.CustomerKey,
+    t.TimeKey,
+    oi.Quantity,
+    oi.Quantity * oi.UnitPrice
+FROM WineryDb.dbo.OrderItems oi
+INNER JOIN WineryDb.dbo.Orders o ON o.OrderId = oi.OrderId
+INNER JOIN Dim_Wine w ON w.ProductId = oi.ProductId
+INNER JOIN Dim_Customer c ON c.UserId = o.UserId
+INNER JOIN Dim_Time t ON t.[Date] = CAST(o.OrderDate AS DATE)
+WHERE o.Status IN ('Paid', 'Processing', 'Shipped', 'Completed');
+GO
+
+
+-- Screenshot ig?
+-- Reconciliation (Audit checking, comparing live operational db [oltp] against reporting data warehouse [olap]
+-- this verify that etl load transferred all records and revenue accurately
+SELECT 'OLTP' AS Source, COUNT(*) AS Rows, SUM(oi.Quantity * oi.UnitPrice) AS Revenue
+FROM WineryDb.dbo.OrderItems oi
+INNER JOIN WineryDb.dbo.Orders o ON o.OrderId = oi.OrderId
+WHERE o.Status IN ('Paid', 'Processing', 'Shipped', 'Completed')
+UNION ALL
+SELECT 'OLAP', COUNT(*), SUM(TotalRevenue)
+FROM WineryDb_Replica.dbo.Fact_Sales;
+
+
+
+-- Performance
+USE WineryDb;
+SET STATISTICS TIME ON;
+SET STATISTICS IO ON;
+
+/* 1. Highest earning wines */
+SELECT TOP 10 w.WineName, SUM(oi.Quantity) AS Qty, SUM(oi.Quantity * oi.UnitPrice) AS Revenue
+FROM OrderItems oi
+INNER JOIN Wines w ON w.ProductId = oi.ProductId
+INNER JOIN Orders o ON o.OrderId = oi.OrderId
+WHERE o.Status IN ('Paid', 'Processing', 'Shipped', 'Completed')
+GROUP BY w.WineName
+ORDER BY Revenue DESC;
+
+/* 2. Completed orders in a date range */
+SELECT o.OrderId, o.UserId, u.FullName, o.OrderDate, o.TotalAmount
+FROM Orders o
+INNER JOIN Users u ON u.UserId = o.UserId
+WHERE o.Status = 'Completed'
+  AND o.OrderDate >= '2024-01-01'
+  AND o.OrderDate < '2026-01-01'
+ORDER BY o.OrderDate DESC;
+
+/* 3. Low-stock wines that already sold */
+SELECT w.WineName, w.Category, w.StockQuantity, SUM(oi.Quantity) AS Sold
+FROM Wines w
+INNER JOIN OrderItems oi ON oi.ProductId = w.ProductId
+WHERE w.StockQuantity < 20
+GROUP BY w.WineName, w.Category, w.StockQuantity
+ORDER BY w.StockQuantity, Sold DESC;
+
+
+--IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_OrderItems_ProductId' AND object_id = OBJECT_ID('OrderItems'))
+--    CREATE INDEX IX_OrderItems_ProductId ON OrderItems(ProductId) INCLUDE (Quantity, UnitPrice, OrderId);
+
+--IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Orders_Status_OrderDate' AND object_id = OBJECT_ID('Orders'))
+--    CREATE INDEX IX_Orders_Status_OrderDate ON Orders(Status, OrderDate) INCLUDE (UserId, TotalAmount);
+
+--IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_Wines_Stock_Category' AND object_id = OBJECT_ID('Wines'))
+--    CREATE INDEX IX_Wines_Stock_Category ON Wines(StockQuantity, Category) INCLUDE (WineName, ProductId);
+
+---- checking logical name
+--USE WineryDb;
+--SELECT name AS LogicalName, type_desc AS FileType, physical_name AS FilePath
+--FROM sys.database_files;
+
+-- BACKUP
+BACKUP DATABASE WineryDb
+TO DISK = 'C:\SqlBackups\WineryDb_full.bak'
+WITH FORMAT, INIT, STATS = 10;
+GO
+
+RESTORE DATABASE WineryDb_RecoveryTest
+FROM DISK = 'C:\SqlBackups\WineryDb_full.bak'
+WITH MOVE 'WineryDb' TO 'C:\SqlBackups\WineryDb_RecoveryTest.mdf',
+     MOVE 'WineryDb_log' TO 'C:\SqlBackups\WineryDb_RecoveryTest_log.ldf',
+     RECOVERY, REPLACE, STATS = 10;
+GO
+
+SELECT 'Original users' AS Source, COUNT(*) AS Total FROM WineryDb.dbo.Users
+UNION ALL
+SELECT 'Restored users', COUNT(*) FROM WineryDb_RecoveryTest.dbo.Users
+UNION ALL
+SELECT 'Original orders', COUNT(*) FROM WineryDb.dbo.Orders
+UNION ALL
+SELECT 'Restored orders', COUNT(*) FROM WineryDb_RecoveryTest.dbo.Orders;

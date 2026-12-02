@@ -65,6 +65,9 @@ namespace WineryOrderSystemAPI.Mappings
 
             // Chatbot / FAQ
             CreateMap<FaqCreateDto, Faq>();
+
+            //business policy
+            CreateMap<PolicyCreateDto, BusinessPolicy>();
         }
     }
 }

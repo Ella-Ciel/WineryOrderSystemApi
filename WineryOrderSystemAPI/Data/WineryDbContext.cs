@@ -14,28 +14,18 @@ public partial class WineryDbContext : DbContext
     }
 
     public virtual DbSet<AuditLog> AuditLogs { get; set; }
-
     public virtual DbSet<Cart> Carts { get; set; }
-
     public virtual DbSet<CartItem> CartItems { get; set; }
-
     public virtual DbSet<ChatMessage> ChatMessages { get; set; }
-
     public virtual DbSet<ChatSession> ChatSessions { get; set; }
-
     public virtual DbSet<Faq> Faqs { get; set; }
-
     public virtual DbSet<Order> Orders { get; set; }
-
     public virtual DbSet<OrderItem> OrderItems { get; set; }
-
     public virtual DbSet<Payment> Payments { get; set; }
-
     public virtual DbSet<Role> Roles { get; set; }
-
     public virtual DbSet<User> Users { get; set; }
-
     public virtual DbSet<Wine> Wines { get; set; }
+    public virtual DbSet<BusinessPolicy> BusinessPolicies { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -123,6 +113,16 @@ public partial class WineryDbContext : DbContext
             entity.ToTable("FAQs");
 
             entity.Property(e => e.Question).HasMaxLength(255);
+        });
+
+        modelBuilder.Entity<BusinessPolicy>(entity =>
+        {
+            entity.HasKey(e => e.PolicyId);
+            entity.ToTable("BusinessPolicies");
+            entity.Property(e => e.Topic)
+                .HasMaxLength(80)
+                .IsUnicode(false);
+            entity.Property(e => e.Content).HasMaxLength(2000);
         });
 
         modelBuilder.Entity<Order>(entity =>
@@ -240,9 +240,6 @@ public partial class WineryDbContext : DbContext
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");
             entity.Property(e => e.Description)
-                .HasMaxLength(500)
-                .IsUnicode(false);
-            entity.Property(e => e.ImageUrl)
                 .HasMaxLength(500)
                 .IsUnicode(false);
             entity.Property(e => e.Price).HasColumnType("decimal(18, 2)");

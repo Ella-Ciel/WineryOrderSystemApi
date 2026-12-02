@@ -100,5 +100,24 @@ namespace WineryOrderSystemAPI.Controllers
             var faqs = await _context.Faqs.ToListAsync();
             return Ok(faqs);
         }
+
+        // POST: api/Chatbot/policies
+        [Authorize(Roles = "Admin")]
+        [HttpPost("policies")]
+        public async Task<IActionResult> AddPolicy([FromBody] PolicyCreateDto dto)
+        {
+            var policy = _mapper.Map<BusinessPolicy>(dto);
+            _context.BusinessPolicies.Add(policy);
+            await _context.SaveChangesAsync();
+            return Ok(new { Message = "Policy added.", PolicyId = policy.PolicyId });
+        }
+
+        // GET: api/Chatbot/policies
+        [HttpGet("policies")]
+        public async Task<IActionResult> GetPolicies()
+        {
+            var policies = await _context.BusinessPolicies.AsNoTracking().ToListAsync();
+            return Ok(policies);
+        }
     }
 }
