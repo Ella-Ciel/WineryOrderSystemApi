@@ -16,18 +16,15 @@ import { openOrderDetailModal } from './orders.js';
 let adminOrdersCache = [];
 let adminUsersCache = [];
 let adminFaqsCache = [];
+let adminPoliciesCache = [];
 let editingWineId = null;
+let editingPolicyId = null;
+let activeSommelierTab = 'faqs';
 let chartMode = 'stock';
 let analyticsChart = null;
 
 function isStrictAdmin() {
   return String(getUser()?.role || '').toLowerCase() === 'admin';
-}
-
-function toDbImageUrl(rawUrl) {
-  const val = String(rawUrl || '').trim();
-  if (!val || val.startsWith('data:') || val.length > 500) return null;
-  return val;
 }
 
 async function fetchAdminOrders() {
@@ -622,7 +619,7 @@ export async function renderAdminUsers(forceFetch = true) {
     : '<tr><td colspan="5" style="text-align:center;padding:24px;">No matching accounts found.</td></tr>';
 }
 
-export async function renderAdminFaqs() {
+async function loadAdminFaqsTable() {
   const tbody = document.getElementById('adminFaqsTbody');
   if (!tbody) return;
   tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:24px;">Loading Sommelier FAQs...</td></tr>';
@@ -647,6 +644,80 @@ export async function renderAdminFaqs() {
         </tr>
       `).join('')
     : '<tr><td colspan="4" style="text-align:center;padding:24px;">No FAQs added yet.</td></tr>';
+}
+
+function resetPolicyForm() {
+  editingPolicyId = null;
+  const topicInput = document.getElementById('policyTopicInput');
+  const contentInput = document.getElementById('policyContentInput');
+  const submitBtn = document.getElementById('policySubmitBtn');
+  const cancelBtn = document.getElementById('policyCancelEditBtn');
+
+  if (topicInput) topicInput.value = '';
+  if (contentInput) contentInput.value = '';
+  if (submitBtn) submitBtn.textContent = '+ Add Policy';
+  cancelBtn?.classList.add('hidden');
+}
+
+export async function renderAdminPolicies() {
+  const tbody = document.getElementById('adminPoliciesTbody');
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:24px;">Loading business policies...</td></tr>';
+
+  try {
+    const res = await apiRequest('/api/Chatbot/policies');
+    adminPoliciesCache = Array.isArray(res) ? res : [];
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:24px;color:#fca5a5;">${escapeHtml(err.message || 'Unable to load policies.')}</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = adminPoliciesCache.length
+    ? adminPoliciesCache.map(p => `
+        <tr>
+          <td><strong>#${p.policyId}</strong></td>
+          <td style="max-width:210px;"><span class="pill-sand">${escapeHtml(p.topic)}</span></td>
+          <td style="max-width:410px;font-size:0.8rem;color:rgba(242,244,243,0.92);white-space:normal;">${escapeHtml(p.content)}</td>
+          <td>
+            <div class="action-btn-group">
+              <button class="btn-outline-light btn-xs" data-edit-policy="${p.policyId}" type="button">Edit</button>
+              <button class="btn-danger btn-xs" data-delete-policy="${p.policyId}" type="button">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('')
+    : '<tr><td colspan="4" style="text-align:center;padding:24px;">No business policies added yet.</td></tr>';
+}
+
+async function setSommelierTab(tab) {
+  activeSommelierTab = tab === 'policies' ? 'policies' : 'faqs';
+  const isPolicies = activeSommelierTab === 'policies';
+
+  document.querySelectorAll('.sommelier-tab-btn').forEach(btn => {
+    const active = btn.dataset.sommelierTab === activeSommelierTab;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  document.getElementById('sommelierPanelFaqs')?.classList.toggle('hidden', isPolicies);
+  document.getElementById('sommelierPanelPolicies')?.classList.toggle('hidden', !isPolicies);
+
+  const subhead = document.getElementById('sommelierSubhead');
+  if (subhead) {
+    subhead.textContent = isPolicies
+      ? 'Policies injected directly into the AI Sommelier context'
+      : 'Manage instant rule-based FAQs for the AI Sommelier';
+  }
+
+  if (isPolicies) {
+    await renderAdminPolicies();
+  } else {
+    await loadAdminFaqsTable();
+  }
+}
+
+export async function renderAdminFaqs() {
+  await setSommelierTab(activeSommelierTab);
 }
 
 function openWineFormModal(wine = null) {
@@ -743,14 +814,12 @@ export function initAdmin() {
   document.getElementById('adminWineForm')?.addEventListener('submit', async e => {
     e.preventDefault();
     const rawImage = document.getElementById('awImageUrl').value.trim();
-    const dbImageUrl = toDbImageUrl(rawImage);
     const payload = {
       wineName: document.getElementById('awName').value.trim(),
       category: document.getElementById('awCategory').value.trim(),
       price: parseFloat(document.getElementById('awPrice').value),
       stockQuantity: parseInt(document.getElementById('awStock').value, 10),
-      description: document.getElementById('awDesc').value.trim() || null,
-      imageUrl: dbImageUrl
+      description: document.getElementById('awDesc').value.trim() || null
     };
 
     try {
@@ -792,8 +861,7 @@ export function initAdmin() {
               description: wine.description || null,
               price: wine.price,
               stockQuantity: wine.stockQuantity + 10,
-              category: wine.category,
-              imageUrl: toDbImageUrl(wine.imageUrl)
+              category: wine.category
             }
           });
         } else {
@@ -930,7 +998,7 @@ export function initAdmin() {
       qInput.value = '';
       aInput.value = '';
       showToast('FAQ saved to Sommelier knowledge base.', 'success', 'FAQ Added');
-      await renderAdminFaqs();
+      await loadAdminFaqsTable();
     } catch (err) {
       showToast(err.message || 'Failed to add FAQ.', 'error');
     }
@@ -953,9 +1021,83 @@ export function initAdmin() {
     try {
       await apiRequest(`/api/Admin/faqs/${faqId}`, { method: 'DELETE' });
       showToast('FAQ removed.', 'info', 'FAQs Updated');
-      await renderAdminFaqs();
+      await loadAdminFaqsTable();
     } catch (err) {
       showToast(err.message || 'Failed to delete FAQ.', 'error');
+    }
+  });
+
+  // SOMMELIER SUB-TAB SWITCHER (FAQS | BUSINESS POLICIES)
+  document.querySelectorAll('.sommelier-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => setSommelierTab(btn.dataset.sommelierTab));
+  });
+
+  document.getElementById('policyCancelEditBtn')?.addEventListener('click', resetPolicyForm);
+
+  document.getElementById('adminPolicyForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const topicInput = document.getElementById('policyTopicInput');
+    const contentInput = document.getElementById('policyContentInput');
+    const topic = topicInput.value.trim();
+    const content = contentInput.value.trim();
+    if (!topic || !content) return;
+
+    try {
+      if (editingPolicyId) {
+        await apiRequest(`/api/Chatbot/policies/${editingPolicyId}`, {
+          method: 'PUT',
+          body: { topic, content }
+        });
+        showToast('Business policy updated.', 'success', 'Policy Updated');
+      } else {
+        await apiRequest('/api/Chatbot/policies', {
+          method: 'POST',
+          body: { topic, content }
+        });
+        showToast('Policy added to AI Sommelier context.', 'success', 'Policy Added');
+      }
+      resetPolicyForm();
+      await renderAdminPolicies();
+    } catch (err) {
+      showToast(err.message || 'Failed to save policy.', 'error');
+    }
+  });
+
+  document.getElementById('adminPoliciesTbody')?.addEventListener('click', async e => {
+    const editBtn = e.target.closest('[data-edit-policy]');
+    const delBtn = e.target.closest('[data-delete-policy]');
+
+    if (editBtn) {
+      const id = Number(editBtn.dataset.editPolicy);
+      const policy = adminPoliciesCache.find(p => Number(p.policyId) === id);
+      if (!policy) return;
+
+      editingPolicyId = id;
+      document.getElementById('policyTopicInput').value = policy.topic || '';
+      document.getElementById('policyContentInput').value = policy.content || '';
+      document.getElementById('policySubmitBtn').textContent = 'Save Policy';
+      document.getElementById('policyCancelEditBtn')?.classList.remove('hidden');
+      document.getElementById('policyTopicInput')?.focus();
+    } else if (delBtn) {
+      const id = Number(delBtn.dataset.deletePolicy);
+      const policy = adminPoliciesCache.find(p => Number(p.policyId) === id);
+      const ok = await showConfirmModal({
+        title: `Delete Policy #${id}?`,
+        message: `Remove "${policy?.topic || 'this policy'}" from the AI Sommelier context?`,
+        confirmText: 'Delete Policy',
+        cancelText: 'Keep Policy',
+        danger: true
+      });
+      if (!ok) return;
+
+      try {
+        await apiRequest(`/api/Chatbot/policies/${id}`, { method: 'DELETE' });
+        if (editingPolicyId === id) resetPolicyForm();
+        showToast('Policy removed.', 'info', 'Policies Updated');
+        await renderAdminPolicies();
+      } catch (err) {
+        showToast(err.message || 'Failed to delete policy.', 'error');
+      }
     }
   });
 }

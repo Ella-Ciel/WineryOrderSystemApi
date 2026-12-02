@@ -106,7 +106,13 @@ namespace WineryOrderSystemAPI.Controllers
         [HttpPost("policies")]
         public async Task<IActionResult> AddPolicy([FromBody] PolicyCreateDto dto)
         {
+            if (string.IsNullOrWhiteSpace(dto.Topic) || string.IsNullOrWhiteSpace(dto.Content))
+                return BadRequest("Topic and content are required.");
+
             var policy = _mapper.Map<BusinessPolicy>(dto);
+            policy.Topic = dto.Topic.Trim();
+            policy.Content = dto.Content.Trim();
+
             _context.BusinessPolicies.Add(policy);
             await _context.SaveChangesAsync();
             return Ok(new { Message = "Policy added.", PolicyId = policy.PolicyId });
@@ -116,8 +122,44 @@ namespace WineryOrderSystemAPI.Controllers
         [HttpGet("policies")]
         public async Task<IActionResult> GetPolicies()
         {
-            var policies = await _context.BusinessPolicies.AsNoTracking().ToListAsync();
+            var policies = await _context.BusinessPolicies
+                .AsNoTracking()
+                .OrderByDescending(p => p.PolicyId)
+                .ToListAsync();
             return Ok(policies);
+        }
+
+        // PUT: api/Chatbot/policies/{id}
+        [Authorize(Roles = "Admin")]
+        [HttpPut("policies/{id:int}")]
+        public async Task<IActionResult> UpdatePolicy(int id, [FromBody] PolicyCreateDto dto)
+        {
+            if (string.IsNullOrWhiteSpace(dto.Topic) || string.IsNullOrWhiteSpace(dto.Content))
+                return BadRequest("Topic and content are required.");
+
+            var policy = await _context.BusinessPolicies.FindAsync(id);
+            if (policy == null)
+                return NotFound("Business policy not found.");
+
+            policy.Topic = dto.Topic.Trim();
+            policy.Content = dto.Content.Trim();
+
+            await _context.SaveChangesAsync();
+            return Ok(new { Message = "Policy updated.", PolicyId = policy.PolicyId });
+        }
+
+        // DELETE: api/Chatbot/policies/{id}
+        [Authorize(Roles = "Admin")]
+        [HttpDelete("policies/{id:int}")]
+        public async Task<IActionResult> DeletePolicy(int id)
+        {
+            var policy = await _context.BusinessPolicies.FindAsync(id);
+            if (policy == null)
+                return NotFound("Business policy not found.");
+
+            _context.BusinessPolicies.Remove(policy);
+            await _context.SaveChangesAsync();
+            return Ok(new { Message = "Policy deleted." });
         }
     }
 }

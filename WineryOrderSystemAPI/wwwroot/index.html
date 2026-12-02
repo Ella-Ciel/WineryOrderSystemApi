@@ -887,7 +887,7 @@
               <span class="bottle-bullet" aria-hidden="true">
                 <svg viewBox="0 0 16 32" width="12" height="22"><rect x="6" y="1" width="4" height="6" rx="1" fill="currentColor"/><path d="M6 7 C3 9 3 12 3 15 L3 30 C3 31 4 31 5 31 L11 31 C12 31 13 31 13 30 L13 15 C13 12 13 9 10 7 Z" fill="currentColor"/><rect x="4.5" y="16" width="7" height="7" rx="0.5" fill="#49111C"/></svg>
               </span>
-              <span class="nav-label">Sommelier FAQs</span>
+              <span class="nav-label">Sommelier AI</span>
               <span class="active-arrow" aria-hidden="true"></span>
             </button>
           </nav>
@@ -1142,35 +1142,72 @@
           </div>
         </div>
 
-        <!-- ==================== ADMIN: SOMMELIER FAQS ==================== -->
+        <!-- ==================== ADMIN: SOMMELIER FAQS & BUSINESS POLICIES ==================== -->
         <div id="admin-tab-faqs" class="admin-tab hidden">
           <div class="admin-page-head">
             <div>
-              <h1>Sommelier FAQs</h1>
-              <p>Train instant rule-based answers for the AI Sommelier</p>
+              <h1>Sommelier Knowledge Base</h1>
+              <p id="sommelierSubhead">Manage instant rule-based FAQs for the AI Sommelier</p>
             </div>
-            <span class="admin-corner-brand">Winery</span>
+            <div class="sommelier-head-right">
+              <div class="sommelier-tab-group" role="tablist" aria-label="Knowledge Base Sections">
+                <button class="sommelier-tab-btn active" data-sommelier-tab="faqs" type="button" role="tab" aria-selected="true">FAQs</button>
+                <button class="sommelier-tab-btn" data-sommelier-tab="policies" type="button" role="tab" aria-selected="false">Business Policies</button>
+              </div>
+              <span class="admin-corner-brand">Winery</span>
+            </div>
           </div>
 
-          <form id="adminFaqForm" class="admin-faq-bar">
-            <input id="faqQuestionInput" class="admin-search-input" type="text" required maxlength="255" placeholder="Customer question (e.g. Do you offer gift wrapping?)" />
-            <input id="faqAnswerInput" class="admin-search-input" type="text" required placeholder="Verified Sommelier answer..." />
-            <button type="submit" class="btn-crimson">+ Add FAQ</button>
-          </form>
+          <!-- FAQs Sub-panel -->
+          <div id="sommelierPanelFaqs" class="sommelier-subpanel">
+            <form id="adminFaqForm" class="admin-faq-bar">
+              <input id="faqQuestionInput" class="admin-search-input" type="text" required maxlength="255" placeholder="Customer question (e.g. Do you offer gift wrapping?)" />
+              <input id="faqAnswerInput" class="admin-search-input" type="text" required placeholder="Verified Sommelier answer..." />
+              <button type="submit" class="btn-crimson">+ Add FAQ</button>
+            </form>
 
-          <div class="crimson-ledger-panel">
-            <div class="table-responsive ledger-scroll">
-              <table class="ledger-table">
-                <thead>
-                  <tr>
-                    <th>ID</th>
-                    <th>Question</th>
-                    <th>Answer</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="adminFaqsTbody"></tbody>
-              </table>
+            <div class="crimson-ledger-panel">
+              <div class="table-responsive ledger-scroll">
+                <table class="ledger-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Question</th>
+                      <th>Answer</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminFaqsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Business Policies Sub-panel -->
+          <div id="sommelierPanelPolicies" class="sommelier-subpanel hidden">
+            <form id="adminPolicyForm" class="admin-policy-bar">
+              <input id="policyTopicInput" class="admin-search-input" type="text" required maxlength="80" placeholder="Policy topic (e.g. Refund Policy, Delivery Hours)" />
+              <input id="policyContentInput" class="admin-search-input" type="text" required maxlength="2000" placeholder="Policy rule used by the AI Sommelier..." />
+              <div class="policy-form-actions">
+                <button id="policySubmitBtn" type="submit" class="btn-crimson">+ Add Policy</button>
+                <button id="policyCancelEditBtn" type="button" class="btn-outline-dark btn-sm hidden">Cancel</button>
+              </div>
+            </form>
+
+            <div class="crimson-ledger-panel">
+              <div class="table-responsive ledger-scroll">
+                <table class="ledger-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Topic</th>
+                      <th>Policy Details</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminPoliciesTbody"></tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
