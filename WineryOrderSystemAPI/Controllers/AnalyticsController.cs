@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WineryOrderSystemAPI.Data;
 using WineryOrderSystemAPI.DTOs;
+using WineryOrderSystemAPI.Models;
 
 namespace WineryOrderSystemAPI.Controllers
 {
@@ -18,11 +19,17 @@ namespace WineryOrderSystemAPI.Controllers
             _readContext = readContext;
         }
 
+        private IQueryable<FactSale> FilteredSales() =>
+            _readContext.FactSales.Where(f =>
+                f.TimeKeyNavigation.Year.HasValue &&
+                f.TimeKeyNavigation.Year.Value != 2024 &&
+                f.TimeKeyNavigation.Year.Value != 2025);
+
         // GET: api/Analytics/sales-report
         [HttpGet("sales-report")]
         public async Task<ActionResult<IEnumerable<TopSellingWineDto>>> GetSalesReport()
         {
-            var report = await _readContext.FactSales
+            var report = await FilteredSales()
                 .Include(f => f.WineKeyNavigation)
                 .GroupBy(f => f.WineKeyNavigation.WineName)
                 .Select(g => new TopSellingWineDto
@@ -41,7 +48,7 @@ namespace WineryOrderSystemAPI.Controllers
         [HttpGet("sales-by-category")]
         public async Task<ActionResult<IEnumerable<SalesByCategoryDto>>> GetSalesByCategory()
         {
-            var report = await _readContext.FactSales
+            var report = await FilteredSales()
                 .Include(f => f.WineKeyNavigation)
                 .GroupBy(f => f.WineKeyNavigation.Category)
                 .Select(g => new SalesByCategoryDto
@@ -60,7 +67,7 @@ namespace WineryOrderSystemAPI.Controllers
         [HttpGet("monthly-sales")]
         public async Task<ActionResult<IEnumerable<MonthlySalesDto>>> GetMonthlySales()
         {
-            var report = await _readContext.FactSales
+            var report = await FilteredSales()
                 .Include(f => f.TimeKeyNavigation)
                 .GroupBy(f => new { f.TimeKeyNavigation.Year, f.TimeKeyNavigation.Month })
                 .Select(g => new MonthlySalesDto

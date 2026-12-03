@@ -8,6 +8,7 @@ import {
 import { loadWines } from './catalog.js';
 
 const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const EXCLUDED_YEARS = new Set([2024, 2025]);
 
 let monthlyChart = null;
 let categoryChart = null;
@@ -355,21 +356,30 @@ export async function renderAdminAnalytics() {
     loadWines(false).catch(() => [])
   ]);
 
+  const filteredOlapMonthly = Array.isArray(olapMonthly)
+    ? olapMonthly.filter(r => !EXCLUDED_YEARS.has(Number(r.year)))
+    : [];
+
   const hasOlapCategory = Array.isArray(olapCategory) && olapCategory.length > 0;
   const hasOlapTop = Array.isArray(olapTop) && olapTop.length > 0;
-  const hasOlapMonthly = Array.isArray(olapMonthly) && olapMonthly.length > 0;
+  const hasOlapMonthly = filteredOlapMonthly.length > 0;
 
   let liveOrders = [];
   if (!hasOlapCategory || !hasOlapTop || !hasOlapMonthly) {
     liveOrders = await fetchLiveFallbackOrders();
   }
-  const validOrders = liveOrders.filter(o => o.status !== 'Cancelled' && o.status !== 'PaymentExpired');
+  const validOrders = liveOrders.filter(o => {
+    if (o.status === 'Cancelled' || o.status === 'PaymentExpired') return false;
+    const d = new Date(o.orderDate);
+    if (!Number.isNaN(d.getTime()) && EXCLUDED_YEARS.has(d.getFullYear())) return false;
+    return true;
+  });
   const wineCatMap = new Map(wines.map(w => [w.productId, w.category || 'Uncategorized']));
 
   // 1. Monthly Trend Rows
   let monthlyRows = [];
   if (hasOlapMonthly) {
-    monthlyRows = olapMonthly.map(r => {
+    monthlyRows = filteredOlapMonthly.map(r => {
       const m = Math.max(1, Math.min(12, Number(r.month || 1)));
       return {
         label: `${MONTH_SHORT[m - 1]} ${r.year || ''}`.trim(),
