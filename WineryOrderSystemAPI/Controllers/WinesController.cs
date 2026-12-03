@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using WineryOrderSystemAPI.Data;
 using WineryOrderSystemAPI.DTOs;
 using WineryOrderSystemAPI.Models;
@@ -15,12 +16,16 @@ namespace WineryOrderSystemAPI.Controllers
         private readonly WineryDbContext _context;
         private readonly IMapper _mapper;
 
-        public WinesController(WineryDbContext context, IMapper mapper)
+        private readonly IMemoryCache _cache;
+
+        private const string WinesCacheKey = "wines-all";
+
+        public WinesController(WineryDbContext context, IMapper mapper, IMemoryCache cache)
         {
             _context = context;
             _mapper = mapper;
+            _cache = cache;
         }
-
         // GET: api/v1/Wines
         // Get all wines with optional filtering and sorting
         [HttpGet]
@@ -32,6 +37,19 @@ namespace WineryOrderSystemAPI.Controllers
             [FromQuery] bool? inStockOnly,
             [FromQuery] string? sort)
         {
+            // Fast path: return cached full list when no filters/sort are applied
+            if (string.IsNullOrWhiteSpace(search) &&
+                string.IsNullOrWhiteSpace(category) &&
+                !minPrice.HasValue &&
+                !maxPrice.HasValue &&
+                inStockOnly != true &&
+                string.IsNullOrWhiteSpace(sort) &&
+                _cache.TryGetValue(WinesCacheKey, out List<WineDto>? cached) &&
+                cached != null)
+            {
+                return Ok(cached);
+            }
+
             var query = _context.Wines.AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(search))
@@ -58,8 +76,32 @@ namespace WineryOrderSystemAPI.Controllers
                 _ => query.OrderBy(w => w.WineName)
             };
 
-            var wines = await query.ToListAsync();
-            return Ok(_mapper.Map<List<WineDto>>(wines));
+            // Project directly to DTO (no full entity load) + no-tracking
+            var wines = await query
+                .AsNoTracking()
+                .Select(w => new WineDto
+                {
+                    ProductId = w.ProductId,
+                    WineName = w.WineName,
+                    Description = w.Description,
+                    Price = w.Price,
+                    StockQuantity = w.StockQuantity,
+                    Category = w.Category
+                })
+                .ToListAsync();
+
+            // Cache the full unfiltered list for 60 seconds
+            if (string.IsNullOrWhiteSpace(search) &&
+                string.IsNullOrWhiteSpace(category) &&
+                !minPrice.HasValue &&
+                !maxPrice.HasValue &&
+                inStockOnly != true &&
+                string.IsNullOrWhiteSpace(sort))
+            {
+                _cache.Set(WinesCacheKey, wines, TimeSpan.FromSeconds(60));
+            }
+
+            return Ok(wines);
         }
 
         // GET: api/v1/Wines/{id}
@@ -129,6 +171,7 @@ namespace WineryOrderSystemAPI.Controllers
 
             _context.Wines.Add(wine);
             await _context.SaveChangesAsync();
+            _cache.Remove(WinesCacheKey);
 
             return CreatedAtAction(nameof(GetWine), new { id = wine.ProductId }, _mapper.Map<WineDto>(wine));
         }
@@ -143,6 +186,7 @@ namespace WineryOrderSystemAPI.Controllers
 
             _mapper.Map(dto, wine);
             await _context.SaveChangesAsync();
+            _cache.Remove(WinesCacheKey);
 
             return NoContent();
         }
@@ -157,6 +201,7 @@ namespace WineryOrderSystemAPI.Controllers
 
             _context.Wines.Remove(wine);
             await _context.SaveChangesAsync();
+            _cache.Remove(WinesCacheKey);
 
             return NoContent();
         }

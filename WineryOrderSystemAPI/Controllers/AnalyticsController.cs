@@ -30,7 +30,7 @@ namespace WineryOrderSystemAPI.Controllers
         public async Task<ActionResult<IEnumerable<TopSellingWineDto>>> GetSalesReport()
         {
             var report = await FilteredSales()
-                .Include(f => f.WineKeyNavigation)
+                .Include(f => f.TimeKeyNavigation)
                 .GroupBy(f => f.WineKeyNavigation.WineName)
                 .Select(g => new TopSellingWineDto
                 {
@@ -49,7 +49,7 @@ namespace WineryOrderSystemAPI.Controllers
         public async Task<ActionResult<IEnumerable<SalesByCategoryDto>>> GetSalesByCategory()
         {
             var report = await FilteredSales()
-                .Include(f => f.WineKeyNavigation)
+                .Include(f => f.TimeKeyNavigation)
                 .GroupBy(f => f.WineKeyNavigation.Category)
                 .Select(g => new SalesByCategoryDto
                 {

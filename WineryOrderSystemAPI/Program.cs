@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using WineryOrderSystemAPI.Data;
 using WineryOrderSystemAPI.Services;
+using System.IO.Compression;
+using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -20,7 +22,16 @@ builder.Services.AddHttpClient<IChatbotService, ChatbotService>(client =>
     client.Timeout = TimeSpan.FromSeconds(60);
 });
 
-builder.Services.AddHttpClient<XenditService>();
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+});
+
+builder.Services.AddHttpClient<XenditService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(4);
+});
+
 builder.Services.AddMemoryCache();
 builder.Services.AddScoped<TokenService>();
 
@@ -77,6 +88,8 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 var app = builder.Build();
+
+app.UseResponseCompression();
 
 if (app.Environment.IsDevelopment())
 {

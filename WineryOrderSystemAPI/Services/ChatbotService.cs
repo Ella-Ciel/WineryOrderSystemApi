@@ -30,7 +30,6 @@ namespace WineryOrderSystemAPI.Services
 
         public async Task<ChatResponseDto> ProcessUserMessageAsync(ChatPromptDto request)
         {
-            // 1. Get or Create Session in Primary DB
             ChatSession session;
             if (request.SessionId.HasValue && request.SessionId > 0)
             {
@@ -42,7 +41,14 @@ namespace WineryOrderSystemAPI.Services
                 session = await CreateNewSessionAsync(request.UserId);
             }
 
-            // 2. Log User Prompt
+            var history = await _primaryContext.ChatMessages
+                .AsNoTracking()
+                .Where(m => m.SessionId == session.SessionId)
+                .OrderByDescending(m => m.SentAt)
+                .Take(8)
+                .ToListAsync();
+            history.Reverse();
+
             _primaryContext.ChatMessages.Add(new ChatMessage
             {
                 SessionId = session.SessionId,
@@ -51,27 +57,9 @@ namespace WineryOrderSystemAPI.Services
                 SentAt = DateTime.UtcNow
             });
 
-            // 3. Rule-Based Match (Check local FAQs first for instant response)
-            var faqs = await _primaryContext.Faqs.AsNoTracking().ToListAsync();
-            var matchedFaq = faqs.FirstOrDefault(f =>
-                request.Prompt.Contains(f.Question, StringComparison.OrdinalIgnoreCase) ||
-                f.Question.Contains(request.Prompt, StringComparison.OrdinalIgnoreCase));
-
-            string replyText;
+            string replyText = await FetchLiveGrokResponseAsync(request.Prompt, history);
             bool isFromFaq = false;
 
-            if (matchedFaq != null)
-            {
-                replyText = matchedFaq.Answer;
-                isFromFaq = true;
-            }
-            else
-            {
-                // 4. Live External AI Fallback with System Data Context
-                replyText = await FetchLiveGrokResponseAsync(request.Prompt);
-            }
-
-            // 5. Save AI Bot Response
             _primaryContext.ChatMessages.Add(new ChatMessage
             {
                 SessionId = session.SessionId,
@@ -102,7 +90,7 @@ namespace WineryOrderSystemAPI.Services
             return session;
         }
 
-        private async Task<string> FetchLiveGrokResponseAsync(string userPrompt)
+        private async Task<string> FetchLiveGrokResponseAsync(string userPrompt, List<ChatMessage> history)
         {
             var apiKey = _configuration["Grok:ApiKey"];
             if (string.IsNullOrWhiteSpace(apiKey))
@@ -112,7 +100,6 @@ namespace WineryOrderSystemAPI.Services
 
             var requestUrl = _configuration["Grok:BaseUrl"] ?? "https://api.x.ai/v1/chat/completions";
 
-            // 1. Gather System Context concurrently with non-tracking queries
             var winesTask = _primaryContext.Wines
                 .AsNoTracking()
                 .Select(w => $"{w.WineName} ({w.Category}): Price=₱{w.Price}, Stock={w.StockQuantity}")
@@ -135,19 +122,43 @@ namespace WineryOrderSystemAPI.Services
                 .Select(p => $"{p.Topic}: {p.Content}")
                 .ToListAsync();
 
+            var faqs = await _primaryContext.Faqs
+                .AsNoTracking()
+                .Select(f => $"{f.Question} {f.Answer}")
+                .ToListAsync();
+
             string systemContext = $"SYSTEM DATA CONTEXT:\n" +
                        $"Business policies:\n- {string.Join("\n- ", policies)}\n" +
+                       $"FAQs:\n- {string.Join("\n- ", faqs)}\n" +
                        $"Available Catalog & Stock:\n- {string.Join("\n- ", winesSummary)}\n" +
                        $"Top Revenue Wines (Analytics):\n- {string.Join("\n- ", topSalesSummary)}\n";
 
-            string fullSystemPrompt = "You are a virtual assistant for the 'Winery Order System'. " +
-                                      "You MUST only answer questions related to this winery system (wines, prices, stock, orders, payments, delivery, FAQs). " +
-                                      "If the question is unrelated to the system, reply only with: " +
-                                      "'I'm sorry, I can only help with questions about the Winery Order System.' " +
-                                      "Use the SYSTEM DATA CONTEXT below for relevant answers.\n\n" +
-                                      systemContext;
+            string fullSystemPrompt =
+                "You are the Oak Vine Cellar chat assistant. Talk like a helpful store staff member, not a formal manual. " +
+                "Match the user's tone. If they write a short casual message, answer in one or two short sentences. " +
+                "If they use Taglish, answer in Taglish. If they use slang, use light slang. Use contractions. " +
+                "Do not start with 'Certainly', 'Sure', or 'As an AI'. Do not use bullet points unless the user asked for a list. " +
+                "Answer only winery topics: wines, prices, stock, orders, payments, delivery, returns, roles, and the policies below. " +
+                "If the topic is unrelated, casually steer back. Example: 'Haha, I only know the cellar. Want a wine, an order, or delivery?' " +
+                "Use the facts below. Do not invent prices or stock.\n\n" +
+                systemContext;
 
-            // 2. Polly retry policy for 429 rate limits or 5xx transient server errors
+            var messages = new List<object>
+            {
+                new { role = "system", content = fullSystemPrompt }
+            };
+
+            foreach (var message in history)
+            {
+                messages.Add(new
+                {
+                    role = message.IsBot ? "assistant" : "user",
+                    content = message.MessageText
+                });
+            }
+
+            messages.Add(new { role = "user", content = userPrompt });
+
             var retryPolicy = Policy
                 .HandleResult<HttpResponseMessage>(r => (int)r.StatusCode == 429 || (int)r.StatusCode >= 500)
                 .WaitAndRetryAsync(
@@ -155,7 +166,6 @@ namespace WineryOrderSystemAPI.Services
                     sleepDurationProvider: attempt => TimeSpan.FromSeconds(2)
                 );
 
-            // 3. Multi-model fallback using Grok models from appsettings.json (with defaults)
             var candidateModels = _configuration.GetSection("Grok:Models").Get<string[]>()
                                   ?? new[] { "grok-3-mini", "grok-3" };
 
@@ -167,12 +177,8 @@ namespace WineryOrderSystemAPI.Services
                 var requestBody = new
                 {
                     model = model,
-                    messages = new[]
-                    {
-                        new { role = "system", content = fullSystemPrompt },
-                        new { role = "user", content = userPrompt }
-                    },
-                    temperature = 0.3
+                    messages = messages,
+                    temperature = 0.7
                 };
 
                 try

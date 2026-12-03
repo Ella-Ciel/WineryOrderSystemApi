@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using WineryOrderSystemAPI.Data;
 using WineryOrderSystemAPI.DTOs;
 
@@ -15,10 +16,15 @@ namespace WineryOrderSystemAPI.Controllers
         private readonly WineryDbContext _context;
         private readonly IMapper _mapper;
 
-        public StaffController(WineryDbContext context, IMapper mapper)
+        private readonly IMemoryCache _cache;
+
+        private const string WinesCacheKey = "wines-all";
+
+        public StaffController(WineryDbContext context, IMapper mapper, IMemoryCache cache)
         {
             _context = context;
             _mapper = mapper;
+            _cache = cache;
         }
 
         // GET: api/Staff/orders
@@ -26,13 +32,45 @@ namespace WineryOrderSystemAPI.Controllers
         public async Task<ActionResult<IEnumerable<OrderReadDto>>> GetOrders()
         {
             var orders = await _context.Orders
-                .Include(o => o.User)
-                .Include(o => o.OrderItems)
-                    .ThenInclude(oi => oi.Product)
+                .AsNoTracking()
                 .OrderByDescending(o => o.OrderDate)
+                .Select(o => new OrderReadDto
+                {
+                    OrderId = o.OrderId,
+                    UserId = o.UserId,
+                    CustomerName = o.User.FullName,
+                    OrderDate = o.OrderDate,
+                    Status = o.Status,
+                    TotalAmount = o.TotalAmount
+                })
                 .ToListAsync();
 
-            return Ok(_mapper.Map<List<OrderReadDto>>(orders));
+            var items = await _context.OrderItems
+                .AsNoTracking()
+                .Select(i => new
+                {
+                    i.OrderId,
+                    Item = new OrderItemReadDto
+                    {
+                        ProductId = i.ProductId,
+                        WineName = i.Product.WineName,
+                        Quantity = i.Quantity,
+                        UnitPrice = i.UnitPrice
+                    }
+                })
+                .ToListAsync();
+
+            var itemsByOrder = items
+                .GroupBy(x => x.OrderId)
+                .ToDictionary(g => g.Key, g => g.Select(x => x.Item).ToList());
+
+            foreach (var order in orders)
+            {
+                if (itemsByOrder.TryGetValue(order.OrderId, out var lines))
+                    order.Items = lines;
+            }
+
+            return Ok(orders);
         }
 
         // PUT: api/Staff/orders/5/status   body: "Processing"
@@ -44,6 +82,7 @@ namespace WineryOrderSystemAPI.Controllers
 
             order.Status = status;
             await _context.SaveChangesAsync();
+            _cache.Remove(WinesCacheKey);
             return Ok(new { order.OrderId, order.Status });
         }
 
@@ -77,6 +116,7 @@ namespace WineryOrderSystemAPI.Controllers
             }
 
             await _context.SaveChangesAsync();
+            _cache.Remove(WinesCacheKey);
             return Ok(_mapper.Map<PaymentReadDto>(payment));
         }
 
@@ -89,6 +129,7 @@ namespace WineryOrderSystemAPI.Controllers
 
             wine.StockQuantity = stockQuantity;
             await _context.SaveChangesAsync();
+            _cache.Remove(WinesCacheKey);
             return Ok(_mapper.Map<WineDto>(wine));
         }
     }

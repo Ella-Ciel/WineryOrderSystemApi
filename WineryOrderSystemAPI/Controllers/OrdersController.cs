@@ -60,6 +60,8 @@ namespace WineryOrderSystemAPI.Controllers
                 return Forbid();
 
             var orders = await _context.Orders
+                .AsNoTracking()
+                .AsSplitQuery()
                 .Include(o => o.User)
                 .Include(o => o.OrderItems)
                     .ThenInclude(oi => oi.Product)
@@ -78,6 +80,8 @@ namespace WineryOrderSystemAPI.Controllers
             var userId = GetCurrentUserId();
 
             var orders = await _context.Orders
+                .AsNoTracking()
+                .AsSplitQuery()
                 .Include(o => o.User)
                 .Include(o => o.OrderItems)
                     .ThenInclude(oi => oi.Product)
