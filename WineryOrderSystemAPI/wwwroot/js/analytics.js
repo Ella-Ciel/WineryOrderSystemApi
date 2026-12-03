@@ -25,6 +25,33 @@ function formatCompactPhp(val) {
   return `₱${Math.round(num).toLocaleString('en-PH')}`;
 }
 
+function truncateLabel(text, maxLen = 20) {
+  const str = String(text || '').trim();
+  return str.length > maxLen ? `${str.slice(0, maxLen - 1).trimEnd()}…` : str;
+}
+
+function mergeCategoryRows(rows) {
+  const merged = new Map();
+  rows.forEach(r => {
+    const raw = String(r.category || 'Uncategorized').trim();
+    const key = raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const displayLabel = key === 'rose wine' ? 'Rosé Wine' : raw;
+
+    const existing = merged.get(key);
+    if (existing) {
+      existing.revenue += Number(r.revenue || 0);
+      existing.qty += Number(r.qty || 0);
+    } else {
+      merged.set(key, {
+        category: displayLabel,
+        revenue: Number(r.revenue || 0),
+        qty: Number(r.qty || 0)
+      });
+    }
+  });
+  return [...merged.values()].sort((a, b) => b.revenue - a.revenue);
+}
+
 function destroyAnalyticsCharts() {
   if (monthlyChart) {
     monthlyChart.destroy();
@@ -61,7 +88,7 @@ function renderMonthlyAreaChart(rows) {
   const quantities = rows.length ? rows.map(r => r.qty) : [0];
   const orderCounts = rows.length ? rows.map(r => r.orders) : [0];
 
-  const areaGrad = ctx.createLinearGradient(0, 0, 0, 210);
+  const areaGrad = ctx.createLinearGradient(0, 0, 0, 260);
   areaGrad.addColorStop(0, 'rgba(235, 214, 183, 0.42)');
   areaGrad.addColorStop(0.75, 'rgba(169, 146, 125, 0.12)');
   areaGrad.addColorStop(1, 'rgba(73, 17, 28, 0.02)');
@@ -157,11 +184,11 @@ function renderCategoryDoughnutChart(rows) {
       c.textAlign = 'center';
       c.textBaseline = 'middle';
       c.fillStyle = '#ebd6b7';
-      c.font = '700 18px "Cormorant Garamond", Georgia, serif';
-      c.fillText(formatCompactPhp(totalRev), x, y - 6);
+      c.font = '700 15px "Cormorant Garamond", Georgia, serif';
+      c.fillText(formatCompactPhp(totalRev), x, y - 5);
       c.fillStyle = 'rgba(242, 244, 243, 0.65)';
-      c.font = '600 9px "DM Sans", sans-serif';
-      c.fillText('TOTAL REVENUE', x, y + 12);
+      c.font = '600 8px "DM Sans", sans-serif';
+      c.fillText('TOTAL REVENUE', x, y + 10);
       c.restore();
     }
   };
@@ -177,15 +204,15 @@ function renderCategoryDoughnutChart(rows) {
           : ['rgba(169, 146, 125, 0.2)'],
         borderColor: '#2a070f',
         borderWidth: 2,
-        borderRadius: 5,
+        borderRadius: 4,
         spacing: 2,
-        hoverOffset: 6
+        hoverOffset: 5
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      cutout: '70%',
+      cutout: '68%',
       animation: { duration: 600, easing: 'easeOutQuart' },
       plugins: {
         legend: {
@@ -193,12 +220,12 @@ function renderCategoryDoughnutChart(rows) {
           position: 'right',
           labels: {
             color: '#f2f4f3',
-            boxWidth: 10,
-            boxHeight: 10,
+            boxWidth: 9,
+            boxHeight: 9,
             usePointStyle: true,
             pointStyle: 'circle',
-            padding: 11,
-            font: { family: 'DM Sans', size: 11 },
+            padding: 7,
+            font: { family: 'DM Sans', size: 10.5 },
             generateLabels(chart) {
               const ds = chart.data.datasets[0];
               return chart.data.labels.map((lbl, i) => {
@@ -243,12 +270,13 @@ function renderTopWinesBarChart(rows) {
   if (!canvas || typeof Chart === 'undefined') return;
 
   const ctx = canvas.getContext('2d');
-  const topRows = rows.slice(0, 6);
-  const labels = topRows.length ? topRows.map(r => r.wineName) : ['No Sales Yet'];
+  const topRows = rows.slice(0, 5);
+  const fullNames = topRows.length ? topRows.map(r => r.wineName) : ['No Sales Yet'];
+  const shortLabels = fullNames.map(name => truncateLabel(name, 22));
   const qtyValues = topRows.length ? topRows.map(r => r.qty) : [0];
   const revValues = topRows.length ? topRows.map(r => r.revenue) : [0];
 
-  const barGrad = ctx.createLinearGradient(0, 0, 380, 0);
+  const barGrad = ctx.createLinearGradient(0, 0, 360, 0);
   barGrad.addColorStop(0, '#9e3b49');
   barGrad.addColorStop(1, '#ebd6b7');
 
@@ -261,8 +289,8 @@ function renderTopWinesBarChart(rows) {
       c.save();
       c.fillStyle = 'rgba(255, 252, 242, 0.06)';
       meta.data.forEach(bar => {
-        const h = bar.height || 14;
-        const r = Math.min(6, h / 2);
+        const h = bar.height || 12;
+        const r = Math.min(5, h / 2);
         c.beginPath();
         c.roundRect(chartArea.left, bar.y - h / 2, chartArea.right - chartArea.left, h, r);
         c.fill();
@@ -274,12 +302,12 @@ function renderTopWinesBarChart(rows) {
       const meta = chart.getDatasetMeta(0);
       if (!meta?.data?.length || !chartArea) return;
       c.save();
-      c.font = '600 11px "DM Sans", sans-serif';
+      c.font = '600 10.5px "DM Sans", sans-serif';
       c.textAlign = 'left';
       c.textBaseline = 'middle';
       c.fillStyle = '#ebd6b7';
       meta.data.forEach((bar, i) => {
-        c.fillText(`${qtyValues[i]} btl · ${formatCompactPhp(revValues[i])}`, chartArea.right + 10, bar.y);
+        c.fillText(`${qtyValues[i]} btl · ${formatCompactPhp(revValues[i])}`, chartArea.right + 8, bar.y);
       });
       c.restore();
     }
@@ -288,15 +316,15 @@ function renderTopWinesBarChart(rows) {
   topWinesChart = new Chart(ctx, {
     type: 'bar',
     data: {
-      labels,
+      labels: shortLabels,
       datasets: [{
         label: 'Bottles Sold',
         data: qtyValues,
         backgroundColor: barGrad,
-        borderRadius: 6,
+        borderRadius: 5,
         borderSkipped: false,
-        barThickness: 15,
-        maxBarThickness: 18
+        barThickness: 12,
+        maxBarThickness: 14
       }]
     },
     options: {
@@ -304,7 +332,7 @@ function renderTopWinesBarChart(rows) {
       responsive: true,
       maintainAspectRatio: false,
       animation: { duration: 550, easing: 'easeOutQuart' },
-      layout: { padding: { top: 2, bottom: 2, left: 2, right: 112 } },
+      layout: { padding: { top: 2, bottom: 2, left: 2, right: 102 } },
       plugins: {
         legend: { display: false },
         tooltip: {
@@ -317,6 +345,7 @@ function renderTopWinesBarChart(rows) {
           titleFont: { family: 'Cormorant Garamond', size: 14, weight: '700' },
           bodyFont: { family: 'DM Sans', size: 12 },
           callbacks: {
+            title: items => fullNames[items[0]?.dataIndex ?? 0] || '',
             label: item => {
               const i = item.dataIndex;
               return ` ${qtyValues[i]} bottles sold • ${formatCurrency(revValues[i])}`;
@@ -336,8 +365,9 @@ function renderTopWinesBarChart(rows) {
           border: { display: false },
           ticks: {
             color: '#f2f4f3',
-            padding: 8,
-            font: { family: 'Cormorant Garamond', size: 13.5, weight: '600' }
+            padding: 6,
+            autoSkip: false,
+            font: { family: 'Cormorant Garamond', size: 12.5, weight: '600' }
           }
         }
       }
@@ -410,16 +440,14 @@ export async function renderAdminAnalytics() {
     monthlyRows = Object.values(byMonth).sort((a, b) => a.key.localeCompare(b.key));
   }
 
-  // 2. Category Revenue Rows
-  let categoryRows = [];
+  // 2. Category Revenue Rows (merged to combine Rose Wine + Rosé Wine)
+  let rawCategoryRows = [];
   if (hasOlapCategory) {
-    categoryRows = [...olapCategory]
-      .map(r => ({
-        category: r.category || 'Uncategorized',
-        revenue: Number(r.totalRevenue || 0),
-        qty: Number(r.totalQuantitySold || 0)
-      }))
-      .sort((a, b) => b.revenue - a.revenue);
+    rawCategoryRows = olapCategory.map(r => ({
+      category: r.category || 'Uncategorized',
+      revenue: Number(r.totalRevenue || 0),
+      qty: Number(r.totalQuantitySold || 0)
+    }));
   } else {
     const byCat = {};
     validOrders.forEach(o => {
@@ -430,8 +458,9 @@ export async function renderAdminAnalytics() {
         byCat[cat].qty += Number(it.quantity) || 0;
       });
     });
-    categoryRows = Object.values(byCat).sort((a, b) => b.revenue - a.revenue);
+    rawCategoryRows = Object.values(byCat);
   }
+  const categoryRows = mergeCategoryRows(rawCategoryRows);
 
   // 3. Top-Selling Wines Rows
   let topRows = [];
