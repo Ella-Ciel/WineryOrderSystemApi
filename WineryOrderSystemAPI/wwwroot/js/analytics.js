@@ -2,7 +2,6 @@ import {
   apiRequest,
   getUser,
   formatCurrency,
-  escapeHtml,
   normalizeOrder,
   showToast
 } from './api.js';
@@ -445,6 +444,19 @@ export async function renderAdminAnalytics() {
       });
     });
     topRows = Object.values(byWine).sort((a, b) => b.revenue - a.revenue);
+  }
+
+  // Keep sidebar totals populated on direct page reload
+  const sideWines = document.getElementById('sideTotalWines');
+  const sideOrders = document.getElementById('sideTotalOrders');
+  const sideLow = document.getElementById('sideLowStock');
+
+  if (sideWines) sideWines.textContent = String(wines.length);
+  if (sideLow) sideLow.textContent = String(wines.filter(w => w.stockQuantity < 10).length);
+
+  if (sideOrders && sideOrders.textContent.trim() === '0') {
+    const ordersForCount = liveOrders.length ? liveOrders : await fetchLiveFallbackOrders();
+    sideOrders.textContent = String(ordersForCount.length);
   }
 
   // Update KPI strip
