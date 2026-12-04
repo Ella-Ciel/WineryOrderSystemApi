@@ -238,6 +238,9 @@ namespace WineryOrderSystemAPI.Controllers
             var order = await _context.Orders.FindAsync(id);
             if (order == null) return NotFound("Order not found.");
 
+            if (order.Status == "Cancelled" || order.Status == "PaymentExpired")
+                return BadRequest("Cannot change the status of a cancelled or payment-expired order.");
+
             order.Status = status;
             await _context.SaveChangesAsync();
             _cache.Remove(WinesCacheKey);

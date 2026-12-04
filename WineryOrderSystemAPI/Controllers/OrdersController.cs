@@ -241,8 +241,18 @@ namespace WineryOrderSystemAPI.Controllers
             if (order == null)
                 return NotFound("Order not found.");
 
+            if (order == null)
+                return NotFound("Order not found.");
+
+            // Block any status change once the order is cancelled or payment-expired
+            if (order.Status == "Cancelled" || order.Status == "PaymentExpired")
+                return BadRequest("Cannot change the status of a cancelled or payment-expired order.");
+
             var wasActive = order.Status != "Cancelled" && order.Status != "PaymentExpired";
+
             var becomingCancelled = status == "Cancelled" || status == "PaymentExpired";
+
+
 
             if (wasActive && becomingCancelled)
             {

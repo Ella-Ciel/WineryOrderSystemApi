@@ -16,6 +16,7 @@ namespace WineryOrderSystemAPI.Controllers
     [Route("api/v1/[controller]")]
     public class AuthController : ControllerBase
     {
+        private readonly IConfiguration _configuration;
         private readonly WineryDbContext _context;
         private readonly TokenService _tokenService;
         private readonly IMapper _mapper;
@@ -27,13 +28,15 @@ namespace WineryOrderSystemAPI.Controllers
             TokenService tokenService,
             IMapper mapper,
             IMemoryCache cache,
-            IWebHostEnvironment env)
+            IWebHostEnvironment env,
+            IConfiguration configuration)
         {
             _context = context;
             _tokenService = tokenService;
             _mapper = mapper;
             _cache = cache;
             _env = env;
+            _configuration = configuration;
         }
 
         // POST: api/v1/Auth/register
@@ -85,20 +88,73 @@ namespace WineryOrderSystemAPI.Controllers
             var normalizedEmail = dto.Email.Trim().ToLowerInvariant();
             var user = await _context.Users.FirstOrDefaultAsync(u => u.Email.ToLower() == normalizedEmail);
 
-            if (user == null)
-            {
-                return Ok(new { message = "If that email is registered, a 6-digit reset code has been generated." });
-            }
-
             var code = RandomNumberGenerator.GetInt32(100000, 999999).ToString();
             var cacheKey = $"pwd_reset_{normalizedEmail}";
             _cache.Set(cacheKey, code, TimeSpan.FromMinutes(5));
 
+            // Email does not exist → return a dev code so you can still test
+            if (user == null)
+            {
+                return Ok(new
+                {
+                    message = "No account found for that email. Dev reset code generated (valid 5 minutes).",
+                    devCode = code
+                });
+            }
+
+            // Email exists and is a Gmail → send the code
+            if (normalizedEmail.EndsWith("@gmail.com"))
+            {
+                try
+                {
+                    await SendResetEmailAsync(normalizedEmail, code);
+                    return Ok(new
+                    {
+                        message = "A 6-digit reset code has been sent to your Gmail (valid for 5 minutes)."
+                    });
+                }
+                catch (Exception ex)
+                {
+                    // If sending fails, still return the code so testing is not blocked
+                    return Ok(new
+                    {
+                        message = "Account found, but email could not be sent. Use the dev code.",
+                        devCode = code,
+                        error = ex.Message
+                    });
+                }
+            }
+
+            // Exists but not Gmail → just give the dev code
             return Ok(new
             {
-                message = "A 6-digit reset code has been generated (valid for 5 minutes).",
-                devCode = _env.IsDevelopment() ? code : null
+                message = "Account found. Dev reset code generated (valid for 5 minutes).",
+                devCode = code
             });
+        }
+
+        private async Task SendResetEmailAsync(string toEmail, string code)
+        {
+            var host = _configuration["Smtp:Host"] ?? "smtp.gmail.com";
+            var port = int.Parse(_configuration["Smtp:Port"] ?? "587");
+            var username = _configuration["Smtp:Username"];
+            var password = _configuration["Smtp:Password"];
+            var from = _configuration["Smtp:From"] ?? username;
+
+            using var client = new System.Net.Mail.SmtpClient(host, port)
+            {
+                EnableSsl = true,
+                Credentials = new System.Net.NetworkCredential(username, password)
+            };
+
+            var mail = new System.Net.Mail.MailMessage(from!, toEmail)
+            {
+                Subject = "Oak Vine Cellar – Password Reset Code",
+                Body = $"Your password reset code is: {code}\n\nThis code expires in 5 minutes.",
+                IsBodyHtml = false
+            };
+
+            await client.SendMailAsync(mail);
         }
 
         // POST: api/v1/Auth/reset-password

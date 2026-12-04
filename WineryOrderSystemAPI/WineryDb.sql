@@ -56,6 +56,7 @@ INSERT INTO Roles (RoleName) VALUES ('Staff');
 select * from roles
 
 select * from users;
+select * from wines;
 
 SELECT 
     u.UserId,
@@ -182,6 +183,30 @@ AND c.name = 'RoleId';
 ----    UserId INT NOT NULL CONSTRAINT FK_ChatSessions_Users FOREIGN KEY REFERENCES Users(UserId) ON DELETE CASCADE,
 ----    StartedAt DATETIME DEFAULT GETDATE()
 ----);
+
+CREATE TABLE BusinessPolicies (
+    PolicyId INT IDENTITY(1,1) PRIMARY KEY,
+    Topic VARCHAR(80) NOT NULL,
+    Content NVARCHAR(2000) NOT NULL
+);
+
+INSERT INTO BusinessPolicies (Topic, Content) VALUES
+('Delivery', 'Metro Manila 2–3 business days. Provincial Luzon 3–4 days. Visayas and Mindanao 4–6 days. Delivery is complimentary.'),
+('Payment', 'Customers pay through Xendit using GCash, Maya, Visa or Mastercard, BPI, or UnionBank. The payment link expires in 15 minutes.'),
+('Orders', 'Statuses are Pending, PendingPayment, Paid, Processing, Shipped, Completed, Cancelled, and PaymentExpired. Customers can cancel only before the order is paid.'),
+('Roles', 'Customer browses and orders. Staff updates order status and stock. Admin manages users, roles, wines, and FAQs.'),
+('Returns', 'Unopened bottles can be reported within 48 hours of delivery if damaged. Opened bottles are not returned.'),
+('Age', 'Customers must be 18 years old or older to register and buy wine. The system does not sell to minors.'),
+('Catalog', 'The catalog shows the wine name, category, price in Philippine pesos, and live stock. A bottle with zero stock cannot be added to the basket.'),
+('Basket', 'A signed-in customer has one basket. Adding the same wine again increases the quantity. The basket is cleared after a successful checkout.'),
+('Checkout', 'Checkout needs a full name, phone number, and delivery address. The order is created as PendingPayment, then the customer is sent to the selected Xendit channel.'),
+('Payment failure', 'If the Xendit link expires or the payment fails, the order becomes PaymentExpired. The customer can open My Orders and start payment again.'),
+('Cancellation', 'A customer may cancel only while the status is Pending or PendingPayment. Paid, Processing, Shipped, and Completed orders cannot be cancelled by the customer. Staff or Admin can cancel and the stock is restored.'),
+('Tracking', 'Customers see their own orders under My Orders. Staff and Admin see all orders and can move the status from Paid to Processing, Shipped, and Completed.'),
+('Stock', 'Staff can adjust the stock quantity. Admin can add, edit, and delete wines. A sale reduces stock when the order is placed.'),
+('Gift', 'An order of at least ₱3,000 includes complimentary gift wrapping.'),
+('Account', 'Registration creates a Customer account. Admin can later change that user to Staff. Customers can update their name, phone, and address from the profile page.'),
+('Support', 'The chatbot answers questions about wines, stock, prices, orders, payment, delivery, and these policies. It does not answer questions that are not about the winery system.');
 
 --use WineryDb;
 --select * from ChatSessions
@@ -367,8 +392,54 @@ FROM Orders;
 SELECT COUNT(*) AS TotalRows
 FROM Users;
 
-select * from users;
+select * from wines;
 
+USE WineryDb;
+
+USE WineryDb;
+
+UPDATE Wines
+SET WineName = 'Dog Point Section 94 Sauvignon Blanc',
+    Description = 'Marlborough white wine with ripe citrus, passionfruit, and a dry mineral finish.'
+WHERE ProductId = 108;
+
+UPDATE Wines
+SET WineName = 'Chateau d''Esclans Garrus Rose 2021',
+    Description = 'Pale Provence rose with wild strawberry, citrus zest, and a clean saline finish.'
+WHERE ProductId = 408;
+
+UPDATE Wines
+SET WineName = 'Henschke Hill of Grace Shiraz',
+    Description = 'Australian single-vineyard shiraz with dark plum, mocha, spice, and firm tannins.'
+WHERE ProductId = 7;
+
+UPDATE Wines
+SET WineName = 'Shafer Hillside Select Cabernet Sauvignon',
+    Description = 'Napa Valley cabernet with black currant, cocoa, cedar, and a long oak finish.'
+WHERE ProductId = 8;
+
+USE WineryDb;
+
+SELECT WineName, COUNT(*) AS Copies
+FROM Wines
+GROUP BY WineName
+HAVING COUNT(*) > 1
+ORDER BY Copies DESC, WineName;
+
+SELECT ProductId, WineName, Category, Price, StockQuantity
+FROM Wines
+WHERE WineName IN (
+    SELECT WineName
+    FROM Wines
+    GROUP BY WineName
+    HAVING COUNT(*) > 1
+)
+ORDER BY WineName, ProductId;
+
+SELECT ProductId, COUNT(*) AS OrderLines
+FROM OrderItems
+WHERE ProductId IN (2)
+GROUP BY ProductId;
 
 -- Warehouse
 USE WineryDb_Replica;
@@ -494,3 +565,259 @@ UNION ALL
 SELECT 'Original orders', COUNT(*) FROM WineryDb.dbo.Orders
 UNION ALL
 SELECT 'Restored orders', COUNT(*) FROM WineryDb_RecoveryTest.dbo.Orders;
+
+
+Use WineryDb;
+
+-- CHECKING INDEXES
+SELECT 
+    t.name AS TableName,
+    i.name AS IndexName,
+    i.type_desc AS IndexType,
+    i.is_unique,
+    i.is_primary_key,
+    STRING_AGG(c.name, ', ') WITHIN GROUP (ORDER BY ic.key_ordinal) AS KeyColumns
+FROM sys.indexes i
+JOIN sys.tables t ON i.object_id = t.object_id
+JOIN sys.index_columns ic ON i.object_id = ic.object_id AND i.index_id = ic.index_id
+JOIN sys.columns c ON ic.object_id = c.object_id AND ic.column_id = c.column_id
+WHERE t.name IN ('Orders', 'OrderItems', 'Wines', 'Users', 'Payments')
+  AND i.name IS NOT NULL
+GROUP BY t.name, i.name, i.type_desc, i.is_unique, i.is_primary_key
+ORDER BY t.name, i.name;
+
+CREATE INDEX IX_OrderItems_OrderId
+    ON OrderItems (OrderId)
+    INCLUDE (ProductId, Quantity, UnitPrice);
+
+CREATE INDEX IX_Orders_UserId_OrderDate
+    ON Orders (UserId, OrderDate DESC)
+    INCLUDE (Status, TotalAmount);
+
+
+use winerydb_replica;
+
+SELECT
+    t.name AS TableName,
+    i.name AS IndexName,
+    i.type_desc AS IndexType,
+    i.is_primary_key,
+    ic.is_included_column,
+    ic.key_ordinal,
+    c.name AS ColumnName
+FROM sys.tables t
+JOIN sys.indexes i
+    ON t.object_id = i.object_id
+JOIN sys.index_columns ic
+    ON i.object_id = ic.object_id
+   AND i.index_id = ic.index_id
+JOIN sys.columns c
+    ON ic.object_id = c.object_id
+   AND ic.column_id = c.column_id
+WHERE i.type > 0
+ORDER BY t.name, i.name, ic.is_included_column, ic.key_ordinal;
+
+
+
+CREATE INDEX IX_Fact_Sales_WineKey
+    ON Fact_Sales (WineKey)
+    INCLUDE (QuantitySold, TotalRevenue, TimeKey);
+
+CREATE INDEX IX_Fact_Sales_TimeKey
+    ON Fact_Sales (TimeKey)
+    INCLUDE (WineKey, QuantitySold, TotalRevenue);
+
+CREATE INDEX IX_Dim_Time_Year_Month
+    ON Dim_Time ([Year], [Month])
+    INCLUDE ([Date]);
+
+
+USE WineryDb;
+
+SELECT COUNT(*) AS Orders FROM Orders;
+SELECT COUNT(*) AS OrderItems FROM OrderItems;
+
+SELECT YEAR(OrderDate) AS [Year], MONTH(OrderDate) AS [Month], COUNT(*) AS Orders
+FROM Orders
+GROUP BY YEAR(OrderDate), MONTH(OrderDate)
+ORDER BY [Year], [Month];
+
+-- reloading warehouse
+USE WineryDb_Replica;
+
+DELETE FROM Fact_Sales;
+DELETE FROM Dim_Wine;
+DELETE FROM Dim_Customer;
+DELETE FROM Dim_Time;
+
+INSERT INTO Dim_Wine (ProductId, WineName, Category)
+SELECT ProductId, WineName, Category
+FROM WineryDb.dbo.Wines;
+
+INSERT INTO Dim_Customer (UserId, FullName, Address)
+SELECT UserId, FullName, Address
+FROM WineryDb.dbo.Users;
+
+INSERT INTO Dim_Time ([Date], [Month], Quarter, [Year])
+SELECT DISTINCT
+    CAST(o.OrderDate AS DATE),
+    MONTH(o.OrderDate),
+    DATEPART(QUARTER, o.OrderDate),
+    YEAR(o.OrderDate)
+FROM WineryDb.dbo.Orders o
+WHERE o.Status IN ('Paid', 'Processing', 'Shipped', 'Completed')
+  AND o.OrderDate IS NOT NULL;
+
+INSERT INTO Fact_Sales (WineKey, CustomerKey, TimeKey, QuantitySold, TotalRevenue)
+SELECT
+    w.WineKey,
+    c.CustomerKey,
+    t.TimeKey,
+    oi.Quantity,
+    oi.Quantity * oi.UnitPrice
+FROM WineryDb.dbo.OrderItems oi
+INNER JOIN WineryDb.dbo.Orders o ON o.OrderId = oi.OrderId
+INNER JOIN Dim_Wine w ON w.ProductId = oi.ProductId
+INNER JOIN Dim_Customer c ON c.UserId = o.UserId
+INNER JOIN Dim_Time t ON t.[Date] = CAST(o.OrderDate AS DATE)
+WHERE o.Status IN ('Paid', 'Processing', 'Shipped', 'Completed');
+
+SELECT 'OLTP' AS Source, COUNT(*) AS Rows, SUM(oi.Quantity * oi.UnitPrice) AS Revenue
+FROM WineryDb.dbo.OrderItems oi
+INNER JOIN WineryDb.dbo.Orders o ON o.OrderId = oi.OrderId
+WHERE o.Status IN ('Paid', 'Processing', 'Shipped', 'Completed')
+UNION ALL
+SELECT 'OLAP', COUNT(*), SUM(TotalRevenue)
+FROM WineryDb_Replica.dbo.Fact_Sales;
+
+
+-- RERUN PERFORMANCE
+USE WineryDb;
+SET STATISTICS TIME ON;
+SET STATISTICS IO ON;
+
+/* 1. Highest earning wines */
+SELECT TOP 10 w.WineName, SUM(oi.Quantity) AS Qty, SUM(oi.Quantity * oi.UnitPrice) AS Revenue
+FROM OrderItems oi
+INNER JOIN Wines w ON w.ProductId = oi.ProductId
+INNER JOIN Orders o ON o.OrderId = oi.OrderId
+WHERE o.Status IN ('Paid', 'Processing', 'Shipped', 'Completed')
+GROUP BY w.WineName
+ORDER BY Revenue DESC;
+
+/* 2. Completed orders from October to November 2026 */
+SELECT o.OrderId, o.UserId, u.FullName, o.OrderDate, o.TotalAmount
+FROM Orders o
+INNER JOIN Users u ON u.UserId = o.UserId
+WHERE o.Status = 'Completed'
+  AND o.OrderDate >= '2026-10-01'
+  AND o.OrderDate < '2026-12-01'
+ORDER BY o.OrderDate DESC;
+
+/* 3. Low-stock wines that already sold */
+SELECT w.WineName, w.Category, w.StockQuantity, SUM(oi.Quantity) AS Sold
+FROM Wines w
+INNER JOIN OrderItems oi ON oi.ProductId = w.ProductId
+WHERE w.StockQuantity < 20
+GROUP BY w.WineName, w.Category, w.StockQuantity
+ORDER BY w.StockQuantity, Sold DESC;
+
+
+-- RESTORE
+BACKUP DATABASE WineryDb
+TO DISK = 'C:\SqlBackups\WineryDb_full.bak'
+WITH FORMAT, INIT, STATS = 10;
+GO
+
+RESTORE DATABASE WineryDb_RecoveryTest
+FROM DISK = 'C:\SqlBackups\WineryDb_full.bak'
+WITH MOVE 'WineryDb' TO 'C:\SqlBackups\WineryDb_RecoveryTest.mdf',
+     MOVE 'WineryDb_log' TO 'C:\SqlBackups\WineryDb_RecoveryTest_log.ldf',
+     RECOVERY, REPLACE, STATS = 10;
+GO
+
+SELECT 'Original orders' AS Source, COUNT(*) AS Total FROM WineryDb.dbo.Orders
+UNION ALL
+SELECT 'Restored orders', COUNT(*) FROM WineryDb_RecoveryTest.dbo.Orders
+UNION ALL
+SELECT 'Original order items', COUNT(*) FROM WineryDb.dbo.OrderItems
+UNION ALL
+SELECT 'Restored order items', COUNT(*) FROM WineryDb_RecoveryTest.dbo.OrderItems;
+
+
+
+
+
+
+-- WAREHOUSE AFTER UPDATING WINENAME OF 4 WINES
+USE WineryDb_Replica;
+
+DELETE FROM Fact_Sales;
+DELETE FROM Dim_Wine;
+DELETE FROM Dim_Customer;
+DELETE FROM Dim_Time;
+
+INSERT INTO Dim_Wine (ProductId, WineName, Category)
+SELECT ProductId, WineName, Category
+FROM WineryDb.dbo.Wines;
+
+INSERT INTO Dim_Customer (UserId, FullName, Address)
+SELECT UserId, FullName, Address
+FROM WineryDb.dbo.Users;
+
+INSERT INTO Dim_Time ([Date], [Month], Quarter, [Year])
+SELECT DISTINCT
+    CAST(o.OrderDate AS DATE),
+    MONTH(o.OrderDate),
+    DATEPART(QUARTER, o.OrderDate),
+    YEAR(o.OrderDate)
+FROM WineryDb.dbo.Orders o
+WHERE o.Status IN ('Paid', 'Processing', 'Shipped', 'Completed')
+  AND o.OrderDate IS NOT NULL;
+
+INSERT INTO Fact_Sales (WineKey, CustomerKey, TimeKey, QuantitySold, TotalRevenue)
+SELECT
+    w.WineKey,
+    c.CustomerKey,
+    t.TimeKey,
+    oi.Quantity,
+    oi.Quantity * oi.UnitPrice
+FROM WineryDb.dbo.OrderItems oi
+INNER JOIN WineryDb.dbo.Orders o ON o.OrderId = oi.OrderId
+INNER JOIN Dim_Wine w ON w.ProductId = oi.ProductId
+INNER JOIN Dim_Customer c ON c.UserId = o.UserId
+INNER JOIN Dim_Time t ON t.[Date] = CAST(o.OrderDate AS DATE)
+WHERE o.Status IN ('Paid', 'Processing', 'Shipped', 'Completed');
+
+
+
+-- CHECKING
+SELECT 'OLTP' AS Source, COUNT(*) AS Rows, SUM(oi.Quantity * oi.UnitPrice) AS Revenue
+FROM WineryDb.dbo.OrderItems oi
+INNER JOIN WineryDb.dbo.Orders o ON o.OrderId = oi.OrderId
+WHERE o.Status IN ('Paid', 'Processing', 'Shipped', 'Completed')
+UNION ALL
+SELECT 'OLAP', COUNT(*), SUM(TotalRevenue)
+FROM WineryDb_Replica.dbo.Fact_Sales;
+
+
+-- RECOVERY
+BACKUP DATABASE WineryDb
+TO DISK = 'C:\SqlBackups\WineryDb_full.bak'
+WITH FORMAT, INIT, STATS = 10;
+GO
+
+RESTORE DATABASE WineryDb_RecoveryTest
+FROM DISK = 'C:\SqlBackups\WineryDb_full.bak'
+WITH MOVE 'WineryDb' TO 'C:\SqlBackups\WineryDb_RecoveryTest.mdf',
+     MOVE 'WineryDb_log' TO 'C:\SqlBackups\WineryDb_RecoveryTest_log.ldf',
+     RECOVERY, REPLACE, STATS = 10;
+GO
+
+SELECT 'Original orders' AS Source, COUNT(*) AS Total FROM WineryDb.dbo.Orders
+UNION ALL
+SELECT 'Restored orders', COUNT(*) FROM WineryDb_RecoveryTest.dbo.Orders
+UNION ALL
+SELECT 'Original order items', COUNT(*) FROM WineryDb.dbo.OrderItems
+UNION ALL
+SELECT 'Restored order items', COUNT(*) FROM WineryDb_RecoveryTest.dbo.OrderItems;
