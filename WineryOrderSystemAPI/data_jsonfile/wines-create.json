@@ -1,0 +1,3789 @@
+[
+  {
+    "wineName": "Penfolds Grange Shiraz",
+    "description": "Iconic Australian full-bodied red wine with notes of dark berries, chocolate, and spice.",
+    "price": 38000.0,
+    "stockQuantity": 10,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Robert Mondavi Cabernet Sauvignon",
+    "description": "Rich Napa Valley red wine with flavors of black currant, plum, oak, and cedar.",
+    "price": 3200.0,
+    "stockQuantity": 30,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Chateau Margaux Cabernet Sauvignon 2015",
+    "description": "Chateau Margaux (2015) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 4650.0,
+    "stockQuantity": 11,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Opus One Tempranillo 2020",
+    "description": "Opus One (2020) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 8650.0,
+    "stockQuantity": 19,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Duckhorn Cabernet Sauvignon 2015",
+    "description": "Duckhorn (2015) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 2450.0,
+    "stockQuantity": 79,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Antinori Tempranillo 2020",
+    "description": "Antinori (2020) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 9200.0,
+    "stockQuantity": 43,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Ruffino Cabernet Sauvignon 2015",
+    "description": "Ruffino (2015) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 7300.0,
+    "stockQuantity": 105,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Vega Sicilia Tempranillo 2020",
+    "description": "Vega Sicilia (2020) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 9400.0,
+    "stockQuantity": 41,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Penfolds Cabernet Sauvignon 2015",
+    "description": "Penfolds (2015) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 9300.0,
+    "stockQuantity": 114,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Henschke Tempranillo 2020",
+    "description": "Henschke (2020) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 10150.0,
+    "stockQuantity": 37,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Villa Maria Cabernet Sauvignon 2015",
+    "description": "Villa Maria (2015) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 11100.0,
+    "stockQuantity": 28,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Concha y Toro Tempranillo 2020",
+    "description": "Concha y Toro (2020) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 2600.0,
+    "stockQuantity": 85,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Catena Zapata Cabernet Sauvignon 2015",
+    "description": "Catena Zapata (2015) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 16050.0,
+    "stockQuantity": 36,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Moet & Chandon Tempranillo 2020",
+    "description": "Moet & Chandon (2020) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 5100.0,
+    "stockQuantity": 16,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Pol Roger Cabernet Sauvignon 2015",
+    "description": "Pol Roger (2015) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 13500.0,
+    "stockQuantity": 26,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Gerard Bertrand Tempranillo 2020",
+    "description": "Gerard Bertrand (2020) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 9150.0,
+    "stockQuantity": 62,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Dr. Loosen Cabernet Sauvignon 2015",
+    "description": "Dr. Loosen (2015) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 3000.0,
+    "stockQuantity": 118,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "M. Chapoutier Tempranillo 2020",
+    "description": "M. Chapoutier (2020) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 6600.0,
+    "stockQuantity": 56,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Kanonkop Cabernet Sauvignon 2015",
+    "description": "Kanonkop (2015) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 4700.0,
+    "stockQuantity": 95,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Taylor Fladgate Tempranillo 2020",
+    "description": "Taylor Fladgate (2020) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 7250.0,
+    "stockQuantity": 28,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Chateau d'Yquem Cabernet Sauvignon 2015",
+    "description": "Chateau d'Yquem (2015) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 17800.0,
+    "stockQuantity": 46,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Chateau Haut-Brion Cabernet Sauvignon 2021",
+    "description": "Chateau Haut-Brion (2021) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 14300.0,
+    "stockQuantity": 10,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Stags Leap Tempranillo 2016",
+    "description": "Stags Leap (2016) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 2700.0,
+    "stockQuantity": 18,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "La Crema Cabernet Sauvignon 2021",
+    "description": "La Crema (2021) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 13950.0,
+    "stockQuantity": 78,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Ornellaia Tempranillo 2016",
+    "description": "Ornellaia (2016) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 11000.0,
+    "stockQuantity": 96,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Masi Cabernet Sauvignon 2021",
+    "description": "Masi (2021) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 15000.0,
+    "stockQuantity": 65,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Campo Viejo Tempranillo 2016",
+    "description": "Campo Viejo (2016) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 4600.0,
+    "stockQuantity": 83,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Wolf Blass Cabernet Sauvignon 2021",
+    "description": "Wolf Blass (2021) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 2600.0,
+    "stockQuantity": 118,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Leeuwin Estate Tempranillo 2016",
+    "description": "Leeuwin Estate (2016) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 8600.0,
+    "stockQuantity": 24,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Brancott Estate Cabernet Sauvignon 2021",
+    "description": "Brancott Estate (2021) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 12800.0,
+    "stockQuantity": 53,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Errazuriz Tempranillo 2016",
+    "description": "Errazuriz (2016) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 9950.0,
+    "stockQuantity": 20,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Luigi Bosca Cabernet Sauvignon 2021",
+    "description": "Luigi Bosca (2021) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 15500.0,
+    "stockQuantity": 65,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Bollinger Tempranillo 2016",
+    "description": "Bollinger (2016) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 8700.0,
+    "stockQuantity": 20,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Ruinart Cabernet Sauvignon 2021",
+    "description": "Ruinart (2021) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 12200.0,
+    "stockQuantity": 70,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Domaines Ott Tempranillo 2016",
+    "description": "Domaines Ott (2016) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 5050.0,
+    "stockQuantity": 108,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Hugel Cabernet Sauvignon 2021",
+    "description": "Hugel (2021) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 14250.0,
+    "stockQuantity": 27,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Domaine Leflaive Tempranillo 2016",
+    "description": "Domaine Leflaive (2016) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 5700.0,
+    "stockQuantity": 15,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Rust en Vrede Cabernet Sauvignon 2021",
+    "description": "Rust en Vrede (2021) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 3850.0,
+    "stockQuantity": 116,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Sandeman Tempranillo 2016",
+    "description": "Sandeman (2016) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 3200.0,
+    "stockQuantity": 80,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Tio Pepe Cabernet Sauvignon 2021",
+    "description": "Tio Pepe (2021) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 16700.0,
+    "stockQuantity": 80,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Chateau Lafite Rothschild Tempranillo 2022",
+    "description": "Chateau Lafite Rothschild (2022) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 10250.0,
+    "stockQuantity": 99,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Caymus Vineyards Cabernet Sauvignon 2017",
+    "description": "Caymus Vineyards (2017) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 13500.0,
+    "stockQuantity": 48,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Cakebread Cellars Tempranillo 2022",
+    "description": "Cakebread Cellars (2022) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 4400.0,
+    "stockQuantity": 72,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Sassicaia Cabernet Sauvignon 2017",
+    "description": "Sassicaia (2017) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 9050.0,
+    "stockQuantity": 28,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Santa Margherita Tempranillo 2022",
+    "description": "Santa Margherita (2022) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 8450.0,
+    "stockQuantity": 9,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Marques de Riscal Cabernet Sauvignon 2017",
+    "description": "Marques de Riscal (2017) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 8550.0,
+    "stockQuantity": 22,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Jacob's Creek Tempranillo 2022",
+    "description": "Jacob's Creek (2022) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 10850.0,
+    "stockQuantity": 51,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Torbreck Cabernet Sauvignon 2017",
+    "description": "Torbreck (2017) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 18000.0,
+    "stockQuantity": 62,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Oyster Bay Tempranillo 2022",
+    "description": "Oyster Bay (2022) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 5050.0,
+    "stockQuantity": 28,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Montes Alpha Cabernet Sauvignon 2017",
+    "description": "Montes Alpha (2017) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 5600.0,
+    "stockQuantity": 77,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Trapiche Tempranillo 2022",
+    "description": "Trapiche (2022) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 2200.0,
+    "stockQuantity": 47,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Veuve Clicquot Cabernet Sauvignon 2017",
+    "description": "Veuve Clicquot (2017) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 4400.0,
+    "stockQuantity": 53,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Louis Roederer Tempranillo 2022",
+    "description": "Louis Roederer (2022) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 3750.0,
+    "stockQuantity": 110,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Miraval Cabernet Sauvignon 2017",
+    "description": "Miraval (2017) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 12300.0,
+    "stockQuantity": 110,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Schloss Johannisberg Tempranillo 2022",
+    "description": "Schloss Johannisberg (2022) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 2150.0,
+    "stockQuantity": 117,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Louis Jadot Cabernet Sauvignon 2017",
+    "description": "Louis Jadot (2017) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 7600.0,
+    "stockQuantity": 36,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Klein Constantia Tempranillo 2022",
+    "description": "Klein Constantia (2022) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 5250.0,
+    "stockQuantity": 52,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Graham's Cabernet Sauvignon 2017",
+    "description": "Graham's (2017) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 8450.0,
+    "stockQuantity": 30,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Tokaji Oremus Tempranillo 2022",
+    "description": "Tokaji Oremus (2022) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 5700.0,
+    "stockQuantity": 63,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Chateau Mouton Rothschild Tempranillo 2018",
+    "description": "Chateau Mouton Rothschild (2018) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 10250.0,
+    "stockQuantity": 33,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Beringer Cabernet Sauvignon 2023",
+    "description": "Beringer (2023) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 4950.0,
+    "stockQuantity": 100,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Meiomi Tempranillo 2018",
+    "description": "Meiomi (2018) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 10600.0,
+    "stockQuantity": 45,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Gaja Cabernet Sauvignon 2023",
+    "description": "Gaja (2023) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 6250.0,
+    "stockQuantity": 86,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Frescobaldi Tempranillo 2018",
+    "description": "Frescobaldi (2018) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 7200.0,
+    "stockQuantity": 108,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Faustino Cabernet Sauvignon 2023",
+    "description": "Faustino (2023) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 6100.0,
+    "stockQuantity": 92,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Yalumba Tempranillo 2018",
+    "description": "Yalumba (2018) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 4700.0,
+    "stockQuantity": 94,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Vasse Felix Cabernet Sauvignon 2023",
+    "description": "Vasse Felix (2023) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 17400.0,
+    "stockQuantity": 116,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Craggy Range Tempranillo 2018",
+    "description": "Craggy Range (2018) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 6600.0,
+    "stockQuantity": 71,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Almaviva Cabernet Sauvignon 2023",
+    "description": "Almaviva (2023) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 12650.0,
+    "stockQuantity": 36,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Zuccardi Tempranillo 2018",
+    "description": "Zuccardi (2018) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 3250.0,
+    "stockQuantity": 66,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Taittinger Cabernet Sauvignon 2023",
+    "description": "Taittinger (2023) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 13100.0,
+    "stockQuantity": 86,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Laurent-Perrier Tempranillo 2018",
+    "description": "Laurent-Perrier (2018) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 7750.0,
+    "stockQuantity": 65,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Chateau d'Esclans Cabernet Sauvignon 2023",
+    "description": "Chateau d'Esclans (2023) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 15100.0,
+    "stockQuantity": 70,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "E. Guigal Tempranillo 2018",
+    "description": "E. Guigal (2018) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 5150.0,
+    "stockQuantity": 50,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Chateau de Beaucastel Cabernet Sauvignon 2023",
+    "description": "Chateau de Beaucastel (2023) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 5700.0,
+    "stockQuantity": 98,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Boekenhoutskloof Tempranillo 2018",
+    "description": "Boekenhoutskloof (2018) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 2450.0,
+    "stockQuantity": 34,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Fonseca Cabernet Sauvignon 2023",
+    "description": "Fonseca (2023) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 14000.0,
+    "stockQuantity": 8,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Lustau Tempranillo 2018",
+    "description": "Lustau (2018) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 7050.0,
+    "stockQuantity": 76,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Chateau Latour Cabernet Sauvignon 2019",
+    "description": "Chateau Latour (2019) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 17200.0,
+    "stockQuantity": 36,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Opus One Cabernet Sauvignon 2015",
+    "description": "Opus One (2015) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 9300.0,
+    "stockQuantity": 36,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Duckhorn Tempranillo 2020",
+    "description": "Duckhorn (2020) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 8750.0,
+    "stockQuantity": 75,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Kendall-Jackson Cabernet Sauvignon 2019",
+    "description": "Kendall-Jackson (2019) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 2450.0,
+    "stockQuantity": 58,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Antinori Cabernet Sauvignon 2015",
+    "description": "Antinori (2015) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 8200.0,
+    "stockQuantity": 37,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Tignanello Tempranillo Reserve",
+    "description": "Tignanello (Reserve) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 2300.0,
+    "stockQuantity": 41,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Banfi Cabernet Sauvignon 2019",
+    "description": "Banfi (2019) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 11500.0,
+    "stockQuantity": 43,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Torres Tempranillo Reserve",
+    "description": "Torres (Reserve) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 8600.0,
+    "stockQuantity": 14,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Yellow Tail Cabernet Sauvignon 2019",
+    "description": "Yellow Tail (2019) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 6900.0,
+    "stockQuantity": 115,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "d'Arenberg Tempranillo Reserve",
+    "description": "d'Arenberg (Reserve) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 8900.0,
+    "stockQuantity": 35,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Kim Crawford Cabernet Sauvignon 2019",
+    "description": "Kim Crawford (2019) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 4700.0,
+    "stockQuantity": 107,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Santa Rita Tempranillo Reserve",
+    "description": "Santa Rita (Reserve) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 10350.0,
+    "stockQuantity": 56,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Norton Cabernet Sauvignon 2019",
+    "description": "Norton (2019) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 8000.0,
+    "stockQuantity": 21,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Krug Tempranillo Reserve",
+    "description": "Krug (Reserve) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 2200.0,
+    "stockQuantity": 52,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Perrier-Jouet Cabernet Sauvignon 2019",
+    "description": "Perrier-Jouet (2019) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 12550.0,
+    "stockQuantity": 113,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Minuty Tempranillo Reserve",
+    "description": "Minuty (Reserve) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 3650.0,
+    "stockQuantity": 63,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Trimbach Cabernet Sauvignon 2019",
+    "description": "Trimbach (2019) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 14150.0,
+    "stockQuantity": 67,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Joseph Drouhin Tempranillo Reserve",
+    "description": "Joseph Drouhin (Reserve) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 2800.0,
+    "stockQuantity": 43,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Meerlust Cabernet Sauvignon 2019",
+    "description": "Meerlust (2019) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 2500.0,
+    "stockQuantity": 71,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Dow's Tempranillo Reserve",
+    "description": "Dow's (Reserve) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 6050.0,
+    "stockQuantity": 43,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Inniskillin Cabernet Sauvignon 2019",
+    "description": "Inniskillin (2019) - Full-bodied red with blackcurrant, dark cherry, cedar, and firm tannins.",
+    "price": 3950.0,
+    "stockQuantity": 38,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Chateau Margaux Tempranillo 2020",
+    "description": "Chateau Margaux (2020) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 4750.0,
+    "stockQuantity": 96,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Silver Oak Tempranillo Reserve",
+    "description": "Silver Oak (Reserve) - Structured Spanish red offering dried fig, leather, tobacco, and vanilla oak.",
+    "price": 10250.0,
+    "stockQuantity": 94,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Cloudy Bay Sauvignon Blanc",
+    "description": "Famous New Zealand white wine with vibrant lime, passionfruit, and crisp acidity.",
+    "price": 2400.0,
+    "stockQuantity": 45,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Chateau Latour Pinot Grigio 2019",
+    "description": "Chateau Latour (2019) - Light, refreshing Italian white with white peach, pear, and clean mineral finish.",
+    "price": 1800.0,
+    "stockQuantity": 25,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Silver Oak Riesling Reserve",
+    "description": "Silver Oak (Reserve) - Aromatic white wine with nectarine, honeycrisp apple, jasmine, and bright acidity.",
+    "price": 1800.0,
+    "stockQuantity": 19,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Kendall-Jackson Chenin Blanc 2019",
+    "description": "Kendall-Jackson (2019) - Versatile white offering quince, yellow apple, chamomile, and honeycomb.",
+    "price": 5500.0,
+    "stockQuantity": 97,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Tignanello Albarino Reserve",
+    "description": "Tignanello (Reserve) - Coastal Spanish white brimming with white blossom, apricot, and saline minerality.",
+    "price": 2600.0,
+    "stockQuantity": 97,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Banfi Viognier 2019",
+    "description": "Banfi (2019) - Lush, fragrant white with tangerine, honeysuckle, mango, and creamy texture.",
+    "price": 2300.0,
+    "stockQuantity": 56,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Torres Gewurztraminer Reserve",
+    "description": "Torres (Reserve) - Exotic aromatic white showing lychee, rosewater, ginger, and Mandarin peel.",
+    "price": 4550.0,
+    "stockQuantity": 76,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Yellow Tail Sauvignon Blanc 2019",
+    "description": "Yellow Tail (2019) - Crisp, zesty white wine with grapefruit, gooseberry, lime, and fresh grass.",
+    "price": 3500.0,
+    "stockQuantity": 81,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "d'Arenberg Chardonnay Reserve",
+    "description": "d'Arenberg (Reserve) - Rich white wine balancing golden apple, Meyer lemon, butter, and toasted oak.",
+    "price": 12400.0,
+    "stockQuantity": 37,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Kim Crawford Pinot Grigio 2019",
+    "description": "Kim Crawford (2019) - Light, refreshing Italian white with white peach, pear, and clean mineral finish.",
+    "price": 1750.0,
+    "stockQuantity": 93,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Santa Rita Riesling Reserve",
+    "description": "Santa Rita (Reserve) - Aromatic white wine with nectarine, honeycrisp apple, jasmine, and bright acidity.",
+    "price": 4550.0,
+    "stockQuantity": 28,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Norton Chenin Blanc 2019",
+    "description": "Norton (2019) - Versatile white offering quince, yellow apple, chamomile, and honeycomb.",
+    "price": 1700.0,
+    "stockQuantity": 37,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Krug Albarino Reserve",
+    "description": "Krug (Reserve) - Coastal Spanish white brimming with white blossom, apricot, and saline minerality.",
+    "price": 3600.0,
+    "stockQuantity": 35,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Perrier-Jouet Viognier 2019",
+    "description": "Perrier-Jouet (2019) - Lush, fragrant white with tangerine, honeysuckle, mango, and creamy texture.",
+    "price": 3300.0,
+    "stockQuantity": 103,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Minuty Gewurztraminer Reserve",
+    "description": "Minuty (Reserve) - Exotic aromatic white showing lychee, rosewater, ginger, and Mandarin peel.",
+    "price": 3050.0,
+    "stockQuantity": 25,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Trimbach Sauvignon Blanc 2019",
+    "description": "Trimbach (2019) - Crisp, zesty white wine with grapefruit, gooseberry, lime, and fresh grass.",
+    "price": 5200.0,
+    "stockQuantity": 28,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Joseph Drouhin Chardonnay Reserve",
+    "description": "Joseph Drouhin (Reserve) - Rich white wine balancing golden apple, Meyer lemon, butter, and toasted oak.",
+    "price": 8250.0,
+    "stockQuantity": 40,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Meerlust Pinot Grigio 2019",
+    "description": "Meerlust (2019) - Light, refreshing Italian white with white peach, pear, and clean mineral finish.",
+    "price": 1950.0,
+    "stockQuantity": 106,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Dow's Riesling Reserve",
+    "description": "Dow's (Reserve) - Aromatic white wine with nectarine, honeycrisp apple, jasmine, and bright acidity.",
+    "price": 4800.0,
+    "stockQuantity": 72,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Inniskillin Chenin Blanc 2019",
+    "description": "Inniskillin (2019) - Versatile white offering quince, yellow apple, chamomile, and honeycomb.",
+    "price": 4550.0,
+    "stockQuantity": 85,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Chateau Margaux Riesling 2020",
+    "description": "Chateau Margaux (2020) - Aromatic white wine with nectarine, honeycrisp apple, jasmine, and bright acidity.",
+    "price": 3500.0,
+    "stockQuantity": 77,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Opus One Chenin Blanc 2015",
+    "description": "Opus One (2015) - Versatile white offering quince, yellow apple, chamomile, and honeycomb.",
+    "price": 3300.0,
+    "stockQuantity": 38,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Duckhorn Albarino 2020",
+    "description": "Duckhorn (2020) - Coastal Spanish white brimming with white blossom, apricot, and saline minerality.",
+    "price": 2000.0,
+    "stockQuantity": 105,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Antinori Viognier 2015",
+    "description": "Antinori (2015) - Lush, fragrant white with tangerine, honeysuckle, mango, and creamy texture.",
+    "price": 5100.0,
+    "stockQuantity": 119,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Ruffino Gewurztraminer 2020",
+    "description": "Ruffino (2020) - Exotic aromatic white showing lychee, rosewater, ginger, and Mandarin peel.",
+    "price": 3600.0,
+    "stockQuantity": 59,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Vega Sicilia Sauvignon Blanc 2015",
+    "description": "Vega Sicilia (2015) - Crisp, zesty white wine with grapefruit, gooseberry, lime, and fresh grass.",
+    "price": 2600.0,
+    "stockQuantity": 16,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Penfolds Chardonnay 2020",
+    "description": "Penfolds (2020) - Rich white wine balancing golden apple, Meyer lemon, butter, and toasted oak.",
+    "price": 2400.0,
+    "stockQuantity": 98,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Henschke Pinot Grigio 2015",
+    "description": "Henschke (2015) - Light, refreshing Italian white with white peach, pear, and clean mineral finish.",
+    "price": 2700.0,
+    "stockQuantity": 38,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Villa Maria Riesling 2020",
+    "description": "Villa Maria (2020) - Aromatic white wine with nectarine, honeycrisp apple, jasmine, and bright acidity.",
+    "price": 7500.0,
+    "stockQuantity": 111,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Concha y Toro Chenin Blanc 2015",
+    "description": "Concha y Toro (2015) - Versatile white offering quince, yellow apple, chamomile, and honeycomb.",
+    "price": 4300.0,
+    "stockQuantity": 118,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Catena Zapata Albarino 2020",
+    "description": "Catena Zapata (2020) - Coastal Spanish white brimming with white blossom, apricot, and saline minerality.",
+    "price": 3750.0,
+    "stockQuantity": 110,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Moet & Chandon Viognier 2015",
+    "description": "Moet & Chandon (2015) - Lush, fragrant white with tangerine, honeysuckle, mango, and creamy texture.",
+    "price": 2900.0,
+    "stockQuantity": 43,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Pol Roger Gewurztraminer 2020",
+    "description": "Pol Roger (2020) - Exotic aromatic white showing lychee, rosewater, ginger, and Mandarin peel.",
+    "price": 5100.0,
+    "stockQuantity": 115,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Gerard Bertrand Sauvignon Blanc 2015",
+    "description": "Gerard Bertrand (2015) - Crisp, zesty white wine with grapefruit, gooseberry, lime, and fresh grass.",
+    "price": 3750.0,
+    "stockQuantity": 15,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Dr. Loosen Chardonnay 2020",
+    "description": "Dr. Loosen (2020) - Rich white wine balancing golden apple, Meyer lemon, butter, and toasted oak.",
+    "price": 6900.0,
+    "stockQuantity": 97,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "M. Chapoutier Pinot Grigio 2015",
+    "description": "M. Chapoutier (2015) - Light, refreshing Italian white with white peach, pear, and clean mineral finish.",
+    "price": 1750.0,
+    "stockQuantity": 15,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Kanonkop Riesling 2020",
+    "description": "Kanonkop (2020) - Aromatic white wine with nectarine, honeycrisp apple, jasmine, and bright acidity.",
+    "price": 7550.0,
+    "stockQuantity": 72,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Taylor Fladgate Chenin Blanc 2015",
+    "description": "Taylor Fladgate (2015) - Versatile white offering quince, yellow apple, chamomile, and honeycomb.",
+    "price": 5150.0,
+    "stockQuantity": 16,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Chateau d'Yquem Albarino 2020",
+    "description": "Chateau d'Yquem (2020) - Coastal Spanish white brimming with white blossom, apricot, and saline minerality.",
+    "price": 5400.0,
+    "stockQuantity": 13,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Chateau Haut-Brion Albarino 2016",
+    "description": "Chateau Haut-Brion (2016) - Coastal Spanish white brimming with white blossom, apricot, and saline minerality.",
+    "price": 3250.0,
+    "stockQuantity": 58,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Stags Leap Viognier 2021",
+    "description": "Stags Leap (2021) - Lush, fragrant white with tangerine, honeysuckle, mango, and creamy texture.",
+    "price": 4650.0,
+    "stockQuantity": 87,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "La Crema Gewurztraminer 2016",
+    "description": "La Crema (2016) - Exotic aromatic white showing lychee, rosewater, ginger, and Mandarin peel.",
+    "price": 3850.0,
+    "stockQuantity": 120,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Ornellaia Sauvignon Blanc 2021",
+    "description": "Ornellaia (2021) - Crisp, zesty white wine with grapefruit, gooseberry, lime, and fresh grass.",
+    "price": 4650.0,
+    "stockQuantity": 98,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Masi Chardonnay 2016",
+    "description": "Masi (2016) - Rich white wine balancing golden apple, Meyer lemon, butter, and toasted oak.",
+    "price": 8550.0,
+    "stockQuantity": 46,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Campo Viejo Pinot Grigio 2021",
+    "description": "Campo Viejo (2021) - Light, refreshing Italian white with white peach, pear, and clean mineral finish.",
+    "price": 2850.0,
+    "stockQuantity": 27,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Wolf Blass Riesling 2016",
+    "description": "Wolf Blass (2016) - Aromatic white wine with nectarine, honeycrisp apple, jasmine, and bright acidity.",
+    "price": 4800.0,
+    "stockQuantity": 72,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Leeuwin Estate Chenin Blanc 2021",
+    "description": "Leeuwin Estate (2021) - Versatile white offering quince, yellow apple, chamomile, and honeycomb.",
+    "price": 1600.0,
+    "stockQuantity": 8,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Brancott Estate Albarino 2016",
+    "description": "Brancott Estate (2016) - Coastal Spanish white brimming with white blossom, apricot, and saline minerality.",
+    "price": 4300.0,
+    "stockQuantity": 79,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Errazuriz Viognier 2021",
+    "description": "Errazuriz (2021) - Lush, fragrant white with tangerine, honeysuckle, mango, and creamy texture.",
+    "price": 4100.0,
+    "stockQuantity": 82,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Luigi Bosca Gewurztraminer 2016",
+    "description": "Luigi Bosca (2016) - Exotic aromatic white showing lychee, rosewater, ginger, and Mandarin peel.",
+    "price": 1900.0,
+    "stockQuantity": 53,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Bollinger Sauvignon Blanc 2021",
+    "description": "Bollinger (2021) - Crisp, zesty white wine with grapefruit, gooseberry, lime, and fresh grass.",
+    "price": 3800.0,
+    "stockQuantity": 87,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Ruinart Chardonnay 2016",
+    "description": "Ruinart (2016) - Rich white wine balancing golden apple, Meyer lemon, butter, and toasted oak.",
+    "price": 6750.0,
+    "stockQuantity": 11,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Domaines Ott Pinot Grigio 2021",
+    "description": "Domaines Ott (2021) - Light, refreshing Italian white with white peach, pear, and clean mineral finish.",
+    "price": 1600.0,
+    "stockQuantity": 108,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Hugel Riesling 2016",
+    "description": "Hugel (2016) - Aromatic white wine with nectarine, honeycrisp apple, jasmine, and bright acidity.",
+    "price": 4000.0,
+    "stockQuantity": 112,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Domaine Leflaive Chenin Blanc 2021",
+    "description": "Domaine Leflaive (2021) - Versatile white offering quince, yellow apple, chamomile, and honeycomb.",
+    "price": 2550.0,
+    "stockQuantity": 59,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Rust en Vrede Albarino 2016",
+    "description": "Rust en Vrede (2016) - Coastal Spanish white brimming with white blossom, apricot, and saline minerality.",
+    "price": 4150.0,
+    "stockQuantity": 94,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Sandeman Viognier 2021",
+    "description": "Sandeman (2021) - Lush, fragrant white with tangerine, honeysuckle, mango, and creamy texture.",
+    "price": 2400.0,
+    "stockQuantity": 84,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Tio Pepe Gewurztraminer 2016",
+    "description": "Tio Pepe (2016) - Exotic aromatic white showing lychee, rosewater, ginger, and Mandarin peel.",
+    "price": 5300.0,
+    "stockQuantity": 32,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Chateau Lafite Rothschild Viognier 2017",
+    "description": "Chateau Lafite Rothschild (2017) - Lush, fragrant white with tangerine, honeysuckle, mango, and creamy texture.",
+    "price": 5050.0,
+    "stockQuantity": 111,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Caymus Vineyards Gewurztraminer 2022",
+    "description": "Caymus Vineyards (2022) - Exotic aromatic white showing lychee, rosewater, ginger, and Mandarin peel.",
+    "price": 2050.0,
+    "stockQuantity": 93,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Cakebread Cellars Sauvignon Blanc 2017",
+    "description": "Cakebread Cellars (2017) - Crisp, zesty white wine with grapefruit, gooseberry, lime, and fresh grass.",
+    "price": 4400.0,
+    "stockQuantity": 47,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Sassicaia Chardonnay 2022",
+    "description": "Sassicaia (2022) - Rich white wine balancing golden apple, Meyer lemon, butter, and toasted oak.",
+    "price": 3950.0,
+    "stockQuantity": 61,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Santa Margherita Pinot Grigio 2017",
+    "description": "Santa Margherita (2017) - Light, refreshing Italian white with white peach, pear, and clean mineral finish.",
+    "price": 2850.0,
+    "stockQuantity": 114,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Marques de Riscal Riesling 2022",
+    "description": "Marques de Riscal (2022) - Aromatic white wine with nectarine, honeycrisp apple, jasmine, and bright acidity.",
+    "price": 7100.0,
+    "stockQuantity": 64,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Jacob's Creek Chenin Blanc 2017",
+    "description": "Jacob's Creek (2017) - Versatile white offering quince, yellow apple, chamomile, and honeycomb.",
+    "price": 4600.0,
+    "stockQuantity": 92,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Torbreck Albarino 2022",
+    "description": "Torbreck (2022) - Coastal Spanish white brimming with white blossom, apricot, and saline minerality.",
+    "price": 2850.0,
+    "stockQuantity": 26,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Oyster Bay Viognier 2017",
+    "description": "Oyster Bay (2017) - Lush, fragrant white with tangerine, honeysuckle, mango, and creamy texture.",
+    "price": 4400.0,
+    "stockQuantity": 88,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Montes Alpha Gewurztraminer 2022",
+    "description": "Montes Alpha (2022) - Exotic aromatic white showing lychee, rosewater, ginger, and Mandarin peel.",
+    "price": 2550.0,
+    "stockQuantity": 91,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Trapiche Sauvignon Blanc 2017",
+    "description": "Trapiche (2017) - Crisp, zesty white wine with grapefruit, gooseberry, lime, and fresh grass.",
+    "price": 4500.0,
+    "stockQuantity": 67,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Veuve Clicquot Chardonnay 2022",
+    "description": "Veuve Clicquot (2022) - Rich white wine balancing golden apple, Meyer lemon, butter, and toasted oak.",
+    "price": 7400.0,
+    "stockQuantity": 93,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Louis Roederer Pinot Grigio 2017",
+    "description": "Louis Roederer (2017) - Light, refreshing Italian white with white peach, pear, and clean mineral finish.",
+    "price": 3750.0,
+    "stockQuantity": 78,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Miraval Riesling 2022",
+    "description": "Miraval (2022) - Aromatic white wine with nectarine, honeycrisp apple, jasmine, and bright acidity.",
+    "price": 4600.0,
+    "stockQuantity": 115,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Schloss Johannisberg Chenin Blanc 2017",
+    "description": "Schloss Johannisberg (2017) - Versatile white offering quince, yellow apple, chamomile, and honeycomb.",
+    "price": 3100.0,
+    "stockQuantity": 64,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Louis Jadot Albarino 2022",
+    "description": "Louis Jadot (2022) - Coastal Spanish white brimming with white blossom, apricot, and saline minerality.",
+    "price": 2100.0,
+    "stockQuantity": 25,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Klein Constantia Viognier 2017",
+    "description": "Klein Constantia (2017) - Lush, fragrant white with tangerine, honeysuckle, mango, and creamy texture.",
+    "price": 4400.0,
+    "stockQuantity": 60,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Graham's Gewurztraminer 2022",
+    "description": "Graham's (2022) - Exotic aromatic white showing lychee, rosewater, ginger, and Mandarin peel.",
+    "price": 5350.0,
+    "stockQuantity": 97,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Tokaji Oremus Sauvignon Blanc 2017",
+    "description": "Tokaji Oremus (2017) - Crisp, zesty white wine with grapefruit, gooseberry, lime, and fresh grass.",
+    "price": 3100.0,
+    "stockQuantity": 104,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Chateau Mouton Rothschild Sauvignon Blanc 2023",
+    "description": "Chateau Mouton Rothschild (2023) - Crisp, zesty white wine with grapefruit, gooseberry, lime, and fresh grass.",
+    "price": 2900.0,
+    "stockQuantity": 63,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Beringer Chardonnay 2018",
+    "description": "Beringer (2018) - Rich white wine balancing golden apple, Meyer lemon, butter, and toasted oak.",
+    "price": 3600.0,
+    "stockQuantity": 115,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Meiomi Pinot Grigio 2023",
+    "description": "Meiomi (2023) - Light, refreshing Italian white with white peach, pear, and clean mineral finish.",
+    "price": 3150.0,
+    "stockQuantity": 62,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Gaja Riesling 2018",
+    "description": "Gaja (2018) - Aromatic white wine with nectarine, honeycrisp apple, jasmine, and bright acidity.",
+    "price": 4150.0,
+    "stockQuantity": 66,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Frescobaldi Chenin Blanc 2023",
+    "description": "Frescobaldi (2023) - Versatile white offering quince, yellow apple, chamomile, and honeycomb.",
+    "price": 4000.0,
+    "stockQuantity": 40,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Faustino Albarino 2018",
+    "description": "Faustino (2018) - Coastal Spanish white brimming with white blossom, apricot, and saline minerality.",
+    "price": 5750.0,
+    "stockQuantity": 16,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Yalumba Viognier 2023",
+    "description": "Yalumba (2023) - Lush, fragrant white with tangerine, honeysuckle, mango, and creamy texture.",
+    "price": 2700.0,
+    "stockQuantity": 38,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Vasse Felix Gewurztraminer 2018",
+    "description": "Vasse Felix (2018) - Exotic aromatic white showing lychee, rosewater, ginger, and Mandarin peel.",
+    "price": 3250.0,
+    "stockQuantity": 106,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Craggy Range Sauvignon Blanc 2023",
+    "description": "Craggy Range (2023) - Crisp, zesty white wine with grapefruit, gooseberry, lime, and fresh grass.",
+    "price": 3150.0,
+    "stockQuantity": 21,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Almaviva Chardonnay 2018",
+    "description": "Almaviva (2018) - Rich white wine balancing golden apple, Meyer lemon, butter, and toasted oak.",
+    "price": 4000.0,
+    "stockQuantity": 17,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Zuccardi Pinot Grigio 2023",
+    "description": "Zuccardi (2023) - Light, refreshing Italian white with white peach, pear, and clean mineral finish.",
+    "price": 3250.0,
+    "stockQuantity": 84,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Taittinger Riesling 2018",
+    "description": "Taittinger (2018) - Aromatic white wine with nectarine, honeycrisp apple, jasmine, and bright acidity.",
+    "price": 6150.0,
+    "stockQuantity": 16,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Laurent-Perrier Chenin Blanc 2023",
+    "description": "Laurent-Perrier (2023) - Versatile white offering quince, yellow apple, chamomile, and honeycomb.",
+    "price": 4100.0,
+    "stockQuantity": 54,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Chateau d'Esclans Albarino 2018",
+    "description": "Chateau d'Esclans (2018) - Coastal Spanish white brimming with white blossom, apricot, and saline minerality.",
+    "price": 4900.0,
+    "stockQuantity": 91,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "E. Guigal Viognier 2023",
+    "description": "E. Guigal (2023) - Lush, fragrant white with tangerine, honeysuckle, mango, and creamy texture.",
+    "price": 6400.0,
+    "stockQuantity": 83,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Chateau de Beaucastel Gewurztraminer 2018",
+    "description": "Chateau de Beaucastel (2018) - Exotic aromatic white showing lychee, rosewater, ginger, and Mandarin peel.",
+    "price": 4600.0,
+    "stockQuantity": 80,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Boekenhoutskloof Sauvignon Blanc 2023",
+    "description": "Boekenhoutskloof (2023) - Crisp, zesty white wine with grapefruit, gooseberry, lime, and fresh grass.",
+    "price": 2350.0,
+    "stockQuantity": 70,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Fonseca Chardonnay 2018",
+    "description": "Fonseca (2018) - Rich white wine balancing golden apple, Meyer lemon, butter, and toasted oak.",
+    "price": 12750.0,
+    "stockQuantity": 43,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Lustau Pinot Grigio 2023",
+    "description": "Lustau (2023) - Light, refreshing Italian white with white peach, pear, and clean mineral finish.",
+    "price": 2850.0,
+    "stockQuantity": 105,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Chateau Latour Chardonnay Reserve",
+    "description": "Chateau Latour (Reserve) - Rich white wine balancing golden apple, Meyer lemon, butter, and toasted oak.",
+    "price": 10600.0,
+    "stockQuantity": 70,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Silver Oak Pinot Grigio 2019",
+    "description": "Silver Oak (2019) - Light, refreshing Italian white with white peach, pear, and clean mineral finish.",
+    "price": 1850.0,
+    "stockQuantity": 47,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Kendall-Jackson Riesling Reserve",
+    "description": "Kendall-Jackson (Reserve) - Aromatic white wine with nectarine, honeycrisp apple, jasmine, and bright acidity.",
+    "price": 5650.0,
+    "stockQuantity": 53,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Tignanello Chenin Blanc 2019",
+    "description": "Tignanello (2019) - Versatile white offering quince, yellow apple, chamomile, and honeycomb.",
+    "price": 2550.0,
+    "stockQuantity": 48,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Dom Perignon Vintage Champagne",
+    "description": "Prestigious French vintage champagne with delicate notes of brioche, citrus, and minerality.",
+    "price": 15500.0,
+    "stockQuantity": 15,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Chateau Mouton Rothschild Cava Brut Nature 2023",
+    "description": "Chateau Mouton Rothschild (2023) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 3400.0,
+    "stockQuantity": 102,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Beringer Cremant de Bourgogne 2018",
+    "description": "Beringer (2018) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 5300.0,
+    "stockQuantity": 85,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Meiomi Blanc de Blancs 2023",
+    "description": "Meiomi (2023) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 9400.0,
+    "stockQuantity": 65,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Gaja Moscato d'Asti 2018",
+    "description": "Gaja (2018) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 2000.0,
+    "stockQuantity": 27,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Frescobaldi Brut Champagne 2023",
+    "description": "Frescobaldi (2023) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 26150.0,
+    "stockQuantity": 52,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Faustino Prosecco Superiore 2018",
+    "description": "Faustino (2018) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 1550.0,
+    "stockQuantity": 78,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Yalumba Cava Brut Nature 2023",
+    "description": "Yalumba (2023) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 1450.0,
+    "stockQuantity": 13,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Vasse Felix Cremant de Bourgogne 2018",
+    "description": "Vasse Felix (2018) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 3850.0,
+    "stockQuantity": 66,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Craggy Range Blanc de Blancs 2023",
+    "description": "Craggy Range (2023) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 21250.0,
+    "stockQuantity": 90,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Almaviva Moscato d'Asti 2018",
+    "description": "Almaviva (2018) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 2000.0,
+    "stockQuantity": 89,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Zuccardi Brut Champagne 2023",
+    "description": "Zuccardi (2023) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 12550.0,
+    "stockQuantity": 59,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Taittinger Prosecco Superiore 2018",
+    "description": "Taittinger (2018) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 2550.0,
+    "stockQuantity": 90,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Laurent-Perrier Cava Brut Nature 2023",
+    "description": "Laurent-Perrier (2023) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 2050.0,
+    "stockQuantity": 103,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Chateau d'Esclans Cremant de Bourgogne 2018",
+    "description": "Chateau d'Esclans (2018) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 2650.0,
+    "stockQuantity": 104,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "E. Guigal Blanc de Blancs 2023",
+    "description": "E. Guigal (2023) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 19050.0,
+    "stockQuantity": 16,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Chateau de Beaucastel Moscato d'Asti 2018",
+    "description": "Chateau de Beaucastel (2018) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 1150.0,
+    "stockQuantity": 95,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Boekenhoutskloof Brut Champagne 2023",
+    "description": "Boekenhoutskloof (2023) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 7350.0,
+    "stockQuantity": 45,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Fonseca Prosecco Superiore 2018",
+    "description": "Fonseca (2018) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 4200.0,
+    "stockQuantity": 21,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Lustau Cava Brut Nature 2023",
+    "description": "Lustau (2023) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 2400.0,
+    "stockQuantity": 105,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Chateau Latour Moscato d'Asti Reserve",
+    "description": "Chateau Latour (Reserve) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 3050.0,
+    "stockQuantity": 49,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Silver Oak Brut Champagne 2019",
+    "description": "Silver Oak (2019) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 26950.0,
+    "stockQuantity": 80,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Kendall-Jackson Prosecco Superiore Reserve",
+    "description": "Kendall-Jackson (Reserve) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 1700.0,
+    "stockQuantity": 24,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Tignanello Cava Brut Nature 2019",
+    "description": "Tignanello (2019) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 1900.0,
+    "stockQuantity": 77,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Banfi Cremant de Bourgogne Reserve",
+    "description": "Banfi (Reserve) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 4450.0,
+    "stockQuantity": 64,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Torres Blanc de Blancs 2019",
+    "description": "Torres (2019) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 18850.0,
+    "stockQuantity": 78,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Yellow Tail Moscato d'Asti Reserve",
+    "description": "Yellow Tail (Reserve) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 1850.0,
+    "stockQuantity": 16,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "d'Arenberg Brut Champagne 2019",
+    "description": "d'Arenberg (2019) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 16900.0,
+    "stockQuantity": 35,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Kim Crawford Prosecco Superiore Reserve",
+    "description": "Kim Crawford (Reserve) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 1600.0,
+    "stockQuantity": 20,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Santa Rita Cava Brut Nature 2019",
+    "description": "Santa Rita (2019) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 3400.0,
+    "stockQuantity": 91,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Norton Cremant de Bourgogne Reserve",
+    "description": "Norton (Reserve) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 3300.0,
+    "stockQuantity": 32,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Krug Blanc de Blancs 2019",
+    "description": "Krug (2019) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 5700.0,
+    "stockQuantity": 64,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Perrier-Jouet Moscato d'Asti Reserve",
+    "description": "Perrier-Jouet (Reserve) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 1900.0,
+    "stockQuantity": 29,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Minuty Brut Champagne 2019",
+    "description": "Minuty (2019) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 4550.0,
+    "stockQuantity": 57,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Trimbach Prosecco Superiore Reserve",
+    "description": "Trimbach (Reserve) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 3050.0,
+    "stockQuantity": 92,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Joseph Drouhin Cava Brut Nature 2019",
+    "description": "Joseph Drouhin (2019) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 2950.0,
+    "stockQuantity": 15,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Meerlust Cremant de Bourgogne Reserve",
+    "description": "Meerlust (Reserve) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 2450.0,
+    "stockQuantity": 73,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Dow's Blanc de Blancs 2019",
+    "description": "Dow's (2019) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 9800.0,
+    "stockQuantity": 59,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Inniskillin Moscato d'Asti Reserve",
+    "description": "Inniskillin (Reserve) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 2450.0,
+    "stockQuantity": 92,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Chateau Margaux Cava Brut Nature 2015",
+    "description": "Chateau Margaux (2015) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 2050.0,
+    "stockQuantity": 34,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Opus One Cremant de Bourgogne 2020",
+    "description": "Opus One (2020) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 6200.0,
+    "stockQuantity": 46,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Duckhorn Blanc de Blancs 2015",
+    "description": "Duckhorn (2015) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 5650.0,
+    "stockQuantity": 76,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Antinori Moscato d'Asti 2020",
+    "description": "Antinori (2020) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 1900.0,
+    "stockQuantity": 55,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Ruffino Brut Champagne 2015",
+    "description": "Ruffino (2015) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 25150.0,
+    "stockQuantity": 91,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Vega Sicilia Prosecco Superiore 2020",
+    "description": "Vega Sicilia (2020) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 4100.0,
+    "stockQuantity": 25,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Penfolds Cava Brut Nature 2015",
+    "description": "Penfolds (2015) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 3150.0,
+    "stockQuantity": 34,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Henschke Cremant de Bourgogne 2020",
+    "description": "Henschke (2020) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 2400.0,
+    "stockQuantity": 19,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Villa Maria Blanc de Blancs 2015",
+    "description": "Villa Maria (2015) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 7100.0,
+    "stockQuantity": 89,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Concha y Toro Moscato d'Asti 2020",
+    "description": "Concha y Toro (2020) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 1350.0,
+    "stockQuantity": 96,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Catena Zapata Brut Champagne 2015",
+    "description": "Catena Zapata (2015) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 15500.0,
+    "stockQuantity": 24,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Moet & Chandon Prosecco Superiore 2020",
+    "description": "Moet & Chandon (2020) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 2050.0,
+    "stockQuantity": 93,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Pol Roger Cava Brut Nature 2015",
+    "description": "Pol Roger (2015) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 2000.0,
+    "stockQuantity": 118,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Gerard Bertrand Cremant de Bourgogne 2020",
+    "description": "Gerard Bertrand (2020) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 4200.0,
+    "stockQuantity": 108,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Dr. Loosen Blanc de Blancs 2015",
+    "description": "Dr. Loosen (2015) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 13550.0,
+    "stockQuantity": 119,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "M. Chapoutier Moscato d'Asti 2020",
+    "description": "M. Chapoutier (2020) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 2100.0,
+    "stockQuantity": 113,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Kanonkop Brut Champagne 2015",
+    "description": "Kanonkop (2015) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 26600.0,
+    "stockQuantity": 16,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Taylor Fladgate Prosecco Superiore 2020",
+    "description": "Taylor Fladgate (2020) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 1350.0,
+    "stockQuantity": 22,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Chateau d'Yquem Cava Brut Nature 2015",
+    "description": "Chateau d'Yquem (2015) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 3550.0,
+    "stockQuantity": 108,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Chateau Haut-Brion Brut Champagne 2021",
+    "description": "Chateau Haut-Brion (2021) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 22900.0,
+    "stockQuantity": 102,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Stags Leap Prosecco Superiore 2016",
+    "description": "Stags Leap (2016) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 2300.0,
+    "stockQuantity": 92,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "La Crema Cava Brut Nature 2021",
+    "description": "La Crema (2021) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 2250.0,
+    "stockQuantity": 59,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Ornellaia Cremant de Bourgogne 2016",
+    "description": "Ornellaia (2016) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 6400.0,
+    "stockQuantity": 103,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Masi Blanc de Blancs 2021",
+    "description": "Masi (2021) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 11100.0,
+    "stockQuantity": 34,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Campo Viejo Moscato d'Asti 2016",
+    "description": "Campo Viejo (2016) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 2750.0,
+    "stockQuantity": 68,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Wolf Blass Brut Champagne 2021",
+    "description": "Wolf Blass (2021) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 13050.0,
+    "stockQuantity": 19,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Leeuwin Estate Prosecco Superiore 2016",
+    "description": "Leeuwin Estate (2016) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 2050.0,
+    "stockQuantity": 68,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Brancott Estate Cava Brut Nature 2021",
+    "description": "Brancott Estate (2021) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 3500.0,
+    "stockQuantity": 97,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Errazuriz Cremant de Bourgogne 2016",
+    "description": "Errazuriz (2016) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 2750.0,
+    "stockQuantity": 107,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Luigi Bosca Blanc de Blancs 2021",
+    "description": "Luigi Bosca (2021) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 10150.0,
+    "stockQuantity": 116,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Bollinger Moscato d'Asti 2016",
+    "description": "Bollinger (2016) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 3050.0,
+    "stockQuantity": 48,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Ruinart Brut Champagne 2021",
+    "description": "Ruinart (2021) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 23500.0,
+    "stockQuantity": 118,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Domaines Ott Prosecco Superiore 2016",
+    "description": "Domaines Ott (2016) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 3750.0,
+    "stockQuantity": 107,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Hugel Cava Brut Nature 2021",
+    "description": "Hugel (2021) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 2150.0,
+    "stockQuantity": 38,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Domaine Leflaive Cremant de Bourgogne 2016",
+    "description": "Domaine Leflaive (2016) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 4550.0,
+    "stockQuantity": 96,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Rust en Vrede Blanc de Blancs 2021",
+    "description": "Rust en Vrede (2021) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 15700.0,
+    "stockQuantity": 61,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Sandeman Moscato d'Asti 2016",
+    "description": "Sandeman (2016) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 2950.0,
+    "stockQuantity": 56,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Tio Pepe Brut Champagne 2021",
+    "description": "Tio Pepe (2021) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 27300.0,
+    "stockQuantity": 114,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Chateau Lafite Rothschild Cremant de Bourgogne 2022",
+    "description": "Chateau Lafite Rothschild (2022) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 5550.0,
+    "stockQuantity": 110,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Caymus Vineyards Blanc de Blancs 2017",
+    "description": "Caymus Vineyards (2017) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 13750.0,
+    "stockQuantity": 51,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Cakebread Cellars Moscato d'Asti 2022",
+    "description": "Cakebread Cellars (2022) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 3100.0,
+    "stockQuantity": 76,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Sassicaia Brut Champagne 2017",
+    "description": "Sassicaia (2017) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 16300.0,
+    "stockQuantity": 31,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Santa Margherita Prosecco Superiore 2022",
+    "description": "Santa Margherita (2022) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 3700.0,
+    "stockQuantity": 120,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Marques de Riscal Cava Brut Nature 2017",
+    "description": "Marques de Riscal (2017) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 1300.0,
+    "stockQuantity": 103,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Jacob's Creek Cremant de Bourgogne 2022",
+    "description": "Jacob's Creek (2022) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 2250.0,
+    "stockQuantity": 39,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Torbreck Blanc de Blancs 2017",
+    "description": "Torbreck (2017) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 20900.0,
+    "stockQuantity": 22,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Oyster Bay Moscato d'Asti 2022",
+    "description": "Oyster Bay (2022) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 3050.0,
+    "stockQuantity": 85,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Montes Alpha Brut Champagne 2017",
+    "description": "Montes Alpha (2017) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 12450.0,
+    "stockQuantity": 81,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Trapiche Prosecco Superiore 2022",
+    "description": "Trapiche (2022) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 3950.0,
+    "stockQuantity": 88,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Veuve Clicquot Cava Brut Nature 2017",
+    "description": "Veuve Clicquot (2017) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 3050.0,
+    "stockQuantity": 108,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Louis Roederer Cremant de Bourgogne 2022",
+    "description": "Louis Roederer (2022) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 4250.0,
+    "stockQuantity": 9,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Miraval Blanc de Blancs 2017",
+    "description": "Miraval (2017) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 15550.0,
+    "stockQuantity": 98,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Schloss Johannisberg Moscato d'Asti 2022",
+    "description": "Schloss Johannisberg (2022) - Gently sparkling sweet Italian wine with orange blossom, peach, and apricot.",
+    "price": 2850.0,
+    "stockQuantity": 107,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Louis Jadot Brut Champagne 2017",
+    "description": "Louis Jadot (2017) - Traditional method French sparkling with green apple, brioche, and fine mousse.",
+    "price": 26300.0,
+    "stockQuantity": 39,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Klein Constantia Prosecco Superiore 2022",
+    "description": "Klein Constantia (2022) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 2500.0,
+    "stockQuantity": 51,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Graham's Cava Brut Nature 2017",
+    "description": "Graham's (2017) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 3800.0,
+    "stockQuantity": 41,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Tokaji Oremus Cremant de Bourgogne 2022",
+    "description": "Tokaji Oremus (2022) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 5400.0,
+    "stockQuantity": 32,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Chateau Mouton Rothschild Prosecco Superiore 2018",
+    "description": "Chateau Mouton Rothschild (2018) - Lively Italian sparkling wine with white pear, honeysuckle, and crisp bubbles.",
+    "price": 1350.0,
+    "stockQuantity": 19,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Beringer Cava Brut Nature 2023",
+    "description": "Beringer (2023) - Spanish sparkling wine offering toasted almond, citrus zest, and dry finish.",
+    "price": 2400.0,
+    "stockQuantity": 68,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Meiomi Cremant de Bourgogne 2018",
+    "description": "Meiomi (2018) - Refined French sparkling with orchard fruit, biscuit, and lively acidity.",
+    "price": 3800.0,
+    "stockQuantity": 47,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Gaja Blanc de Blancs 2023",
+    "description": "Gaja (2023) - 100% Chardonnay sparkling wine with lemon curd, chalky minerality, and elegance.",
+    "price": 17500.0,
+    "stockQuantity": 105,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Whispering Angel Rose",
+    "description": "Classic Cotes de Provence rose with subtle strawberry, peach, and floral notes.",
+    "price": 1850.0,
+    "stockQuantity": 60,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Chateau Lafite Rothschild Pinot Noir Rose 2022",
+    "description": "Chateau Lafite Rothschild (2022) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 3150.0,
+    "stockQuantity": 39,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Caymus Vineyards Grenache Rose 2017",
+    "description": "Caymus Vineyards (2017) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 4050.0,
+    "stockQuantity": 12,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Cakebread Cellars Sparkling Rose 2022",
+    "description": "Cakebread Cellars (2022) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 4700.0,
+    "stockQuantity": 99,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Sassicaia Provence Rose 2017",
+    "description": "Sassicaia (2017) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 1500.0,
+    "stockQuantity": 105,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Santa Margherita Pinot Noir Rose 2022",
+    "description": "Santa Margherita (2022) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 3550.0,
+    "stockQuantity": 21,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Marques de Riscal Grenache Rose 2017",
+    "description": "Marques de Riscal (2017) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 1600.0,
+    "stockQuantity": 101,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Jacob's Creek Sparkling Rose 2022",
+    "description": "Jacob's Creek (2022) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 10200.0,
+    "stockQuantity": 87,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Torbreck Provence Rose 2017",
+    "description": "Torbreck (2017) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 3350.0,
+    "stockQuantity": 18,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Oyster Bay Pinot Noir Rose 2022",
+    "description": "Oyster Bay (2022) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 3750.0,
+    "stockQuantity": 53,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Montes Alpha Grenache Rose 2017",
+    "description": "Montes Alpha (2017) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 2400.0,
+    "stockQuantity": 76,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Trapiche Sparkling Rose 2022",
+    "description": "Trapiche (2022) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 10950.0,
+    "stockQuantity": 49,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Veuve Clicquot Provence Rose 2017",
+    "description": "Veuve Clicquot (2017) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 2850.0,
+    "stockQuantity": 80,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Louis Roederer Pinot Noir Rose 2022",
+    "description": "Louis Roederer (2022) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 3050.0,
+    "stockQuantity": 25,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Miraval Grenache Rose 2017",
+    "description": "Miraval (2017) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 3900.0,
+    "stockQuantity": 54,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Schloss Johannisberg Sparkling Rose 2022",
+    "description": "Schloss Johannisberg (2022) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 3600.0,
+    "stockQuantity": 27,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Louis Jadot Provence Rose 2017",
+    "description": "Louis Jadot (2017) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 5300.0,
+    "stockQuantity": 67,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Klein Constantia Pinot Noir Rose 2022",
+    "description": "Klein Constantia (2022) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 4800.0,
+    "stockQuantity": 104,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Graham's Grenache Rose 2017",
+    "description": "Graham's (2017) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 4250.0,
+    "stockQuantity": 8,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Tokaji Oremus Sparkling Rose 2022",
+    "description": "Tokaji Oremus (2022) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 12950.0,
+    "stockQuantity": 89,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Chateau Mouton Rothschild Sparkling Rose 2018",
+    "description": "Chateau Mouton Rothschild (2018) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 3600.0,
+    "stockQuantity": 54,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Beringer Provence Rose 2023",
+    "description": "Beringer (2023) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 4600.0,
+    "stockQuantity": 112,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Meiomi Pinot Noir Rose 2018",
+    "description": "Meiomi (2018) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 2450.0,
+    "stockQuantity": 41,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Gaja Grenache Rose 2023",
+    "description": "Gaja (2023) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 2600.0,
+    "stockQuantity": 99,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Frescobaldi Sparkling Rose 2018",
+    "description": "Frescobaldi (2018) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 3700.0,
+    "stockQuantity": 39,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Faustino Provence Rose 2023",
+    "description": "Faustino (2023) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 2900.0,
+    "stockQuantity": 8,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Yalumba Pinot Noir Rose 2018",
+    "description": "Yalumba (2018) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 3500.0,
+    "stockQuantity": 17,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Vasse Felix Grenache Rose 2023",
+    "description": "Vasse Felix (2023) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 4350.0,
+    "stockQuantity": 39,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Craggy Range Sparkling Rose 2018",
+    "description": "Craggy Range (2018) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 7600.0,
+    "stockQuantity": 60,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Almaviva Provence Rose 2023",
+    "description": "Almaviva (2023) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 1850.0,
+    "stockQuantity": 59,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Zuccardi Pinot Noir Rose 2018",
+    "description": "Zuccardi (2018) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 2250.0,
+    "stockQuantity": 62,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Taittinger Grenache Rose 2023",
+    "description": "Taittinger (2023) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 1650.0,
+    "stockQuantity": 91,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Laurent-Perrier Sparkling Rose 2018",
+    "description": "Laurent-Perrier (2018) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 8350.0,
+    "stockQuantity": 35,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Chateau d'Esclans Provence Rose 2023",
+    "description": "Chateau d'Esclans (2023) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 4400.0,
+    "stockQuantity": 44,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "E. Guigal Pinot Noir Rose 2018",
+    "description": "E. Guigal (2018) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 2600.0,
+    "stockQuantity": 45,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Chateau de Beaucastel Grenache Rose 2023",
+    "description": "Chateau de Beaucastel (2023) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 1650.0,
+    "stockQuantity": 82,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Boekenhoutskloof Sparkling Rose 2018",
+    "description": "Boekenhoutskloof (2018) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 4550.0,
+    "stockQuantity": 16,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Fonseca Provence Rose 2023",
+    "description": "Fonseca (2023) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 3050.0,
+    "stockQuantity": 82,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Lustau Pinot Noir Rose 2018",
+    "description": "Lustau (2018) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 4700.0,
+    "stockQuantity": 48,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Chateau Latour Provence Rose 2019",
+    "description": "Chateau Latour (2019) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 3500.0,
+    "stockQuantity": 38,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Silver Oak Pinot Noir Rose Reserve",
+    "description": "Silver Oak (Reserve) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 1850.0,
+    "stockQuantity": 9,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Kendall-Jackson Grenache Rose 2019",
+    "description": "Kendall-Jackson (2019) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 3000.0,
+    "stockQuantity": 24,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Tignanello Sparkling Rose Reserve",
+    "description": "Tignanello (Reserve) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 7800.0,
+    "stockQuantity": 114,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Banfi Provence Rose 2019",
+    "description": "Banfi (2019) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 5750.0,
+    "stockQuantity": 112,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Torres Pinot Noir Rose Reserve",
+    "description": "Torres (Reserve) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 2050.0,
+    "stockQuantity": 103,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Yellow Tail Grenache Rose 2019",
+    "description": "Yellow Tail (2019) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 2650.0,
+    "stockQuantity": 95,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "d'Arenberg Sparkling Rose Reserve",
+    "description": "d'Arenberg (Reserve) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 12800.0,
+    "stockQuantity": 43,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Kim Crawford Provence Rose 2019",
+    "description": "Kim Crawford (2019) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 4300.0,
+    "stockQuantity": 78,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Santa Rita Pinot Noir Rose Reserve",
+    "description": "Santa Rita (Reserve) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 1600.0,
+    "stockQuantity": 114,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Norton Grenache Rose 2019",
+    "description": "Norton (2019) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 3650.0,
+    "stockQuantity": 109,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Krug Sparkling Rose Reserve",
+    "description": "Krug (Reserve) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 12150.0,
+    "stockQuantity": 79,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Perrier-Jouet Provence Rose 2019",
+    "description": "Perrier-Jouet (2019) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 2600.0,
+    "stockQuantity": 120,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Minuty Pinot Noir Rose Reserve",
+    "description": "Minuty (Reserve) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 2950.0,
+    "stockQuantity": 42,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Trimbach Grenache Rose 2019",
+    "description": "Trimbach (2019) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 4350.0,
+    "stockQuantity": 36,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Joseph Drouhin Sparkling Rose Reserve",
+    "description": "Joseph Drouhin (Reserve) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 2500.0,
+    "stockQuantity": 92,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Meerlust Provence Rose 2019",
+    "description": "Meerlust (2019) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 5600.0,
+    "stockQuantity": 73,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Dow's Pinot Noir Rose Reserve",
+    "description": "Dow's (Reserve) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 3050.0,
+    "stockQuantity": 12,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Inniskillin Grenache Rose 2019",
+    "description": "Inniskillin (2019) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 2050.0,
+    "stockQuantity": 57,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Chateau Margaux Pinot Noir Rose 2020",
+    "description": "Chateau Margaux (2020) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 4150.0,
+    "stockQuantity": 8,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Opus One Grenache Rose 2015",
+    "description": "Opus One (2015) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 3650.0,
+    "stockQuantity": 63,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Duckhorn Sparkling Rose 2020",
+    "description": "Duckhorn (2020) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 13700.0,
+    "stockQuantity": 46,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Antinori Provence Rose 2015",
+    "description": "Antinori (2015) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 5000.0,
+    "stockQuantity": 24,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Ruffino Pinot Noir Rose 2020",
+    "description": "Ruffino (2020) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 3300.0,
+    "stockQuantity": 59,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Vega Sicilia Grenache Rose 2015",
+    "description": "Vega Sicilia (2015) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 3400.0,
+    "stockQuantity": 67,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Penfolds Sparkling Rose 2020",
+    "description": "Penfolds (2020) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 3250.0,
+    "stockQuantity": 44,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Henschke Provence Rose 2015",
+    "description": "Henschke (2015) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 3450.0,
+    "stockQuantity": 36,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Villa Maria Pinot Noir Rose 2020",
+    "description": "Villa Maria (2020) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 1850.0,
+    "stockQuantity": 66,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Concha y Toro Grenache Rose 2015",
+    "description": "Concha y Toro (2015) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 3900.0,
+    "stockQuantity": 39,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Catena Zapata Sparkling Rose 2020",
+    "description": "Catena Zapata (2020) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 4450.0,
+    "stockQuantity": 110,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Moet & Chandon Provence Rose 2015",
+    "description": "Moet & Chandon (2015) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 2350.0,
+    "stockQuantity": 110,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Pol Roger Pinot Noir Rose 2020",
+    "description": "Pol Roger (2020) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 4600.0,
+    "stockQuantity": 62,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Gerard Bertrand Grenache Rose 2015",
+    "description": "Gerard Bertrand (2015) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 3000.0,
+    "stockQuantity": 104,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Dr. Loosen Sparkling Rose 2020",
+    "description": "Dr. Loosen (2020) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 10200.0,
+    "stockQuantity": 38,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "M. Chapoutier Provence Rose 2015",
+    "description": "M. Chapoutier (2015) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 3500.0,
+    "stockQuantity": 77,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Kanonkop Pinot Noir Rose 2020",
+    "description": "Kanonkop (2020) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 2750.0,
+    "stockQuantity": 16,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Taylor Fladgate Grenache Rose 2015",
+    "description": "Taylor Fladgate (2015) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 4000.0,
+    "stockQuantity": 57,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Chateau d'Yquem Sparkling Rose 2020",
+    "description": "Chateau d'Yquem (2020) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 14250.0,
+    "stockQuantity": 53,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Chateau Haut-Brion Sparkling Rose 2016",
+    "description": "Chateau Haut-Brion (2016) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 8400.0,
+    "stockQuantity": 36,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Stags Leap Provence Rose 2021",
+    "description": "Stags Leap (2021) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 4050.0,
+    "stockQuantity": 100,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "La Crema Pinot Noir Rose 2016",
+    "description": "La Crema (2016) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 1550.0,
+    "stockQuantity": 18,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Ornellaia Grenache Rose 2021",
+    "description": "Ornellaia (2021) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 3750.0,
+    "stockQuantity": 49,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Masi Sparkling Rose 2016",
+    "description": "Masi (2016) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 11800.0,
+    "stockQuantity": 114,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Campo Viejo Provence Rose 2021",
+    "description": "Campo Viejo (2021) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 3700.0,
+    "stockQuantity": 36,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Wolf Blass Pinot Noir Rose 2016",
+    "description": "Wolf Blass (2016) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 1500.0,
+    "stockQuantity": 87,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Leeuwin Estate Grenache Rose 2021",
+    "description": "Leeuwin Estate (2021) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 4300.0,
+    "stockQuantity": 97,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Brancott Estate Sparkling Rose 2016",
+    "description": "Brancott Estate (2016) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 12650.0,
+    "stockQuantity": 28,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Errazuriz Provence Rose 2021",
+    "description": "Errazuriz (2021) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 4000.0,
+    "stockQuantity": 99,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Luigi Bosca Pinot Noir Rose 2016",
+    "description": "Luigi Bosca (2016) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 3300.0,
+    "stockQuantity": 116,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Bollinger Grenache Rose 2021",
+    "description": "Bollinger (2021) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 4050.0,
+    "stockQuantity": 92,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Ruinart Sparkling Rose 2016",
+    "description": "Ruinart (2016) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 8450.0,
+    "stockQuantity": 21,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Domaines Ott Provence Rose 2021",
+    "description": "Domaines Ott (2021) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 2600.0,
+    "stockQuantity": 101,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Hugel Pinot Noir Rose 2016",
+    "description": "Hugel (2016) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 4150.0,
+    "stockQuantity": 113,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Domaine Leflaive Grenache Rose 2021",
+    "description": "Domaine Leflaive (2021) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 4200.0,
+    "stockQuantity": 39,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Rust en Vrede Sparkling Rose 2016",
+    "description": "Rust en Vrede (2016) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 13050.0,
+    "stockQuantity": 49,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Sandeman Provence Rose 2021",
+    "description": "Sandeman (2021) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 5300.0,
+    "stockQuantity": 97,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Tio Pepe Pinot Noir Rose 2016",
+    "description": "Tio Pepe (2016) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 4000.0,
+    "stockQuantity": 70,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Chateau Lafite Rothschild Provence Rose 2017",
+    "description": "Chateau Lafite Rothschild (2017) - Pale salmon French rose with wild strawberry, white peach, and crisp minerality.",
+    "price": 4500.0,
+    "stockQuantity": 90,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Caymus Vineyards Pinot Noir Rose 2022",
+    "description": "Caymus Vineyards (2022) - Delicate dry rose showcasing watermelon, raspberry, and vibrant floral lift.",
+    "price": 3950.0,
+    "stockQuantity": 96,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Cakebread Cellars Grenache Rose 2017",
+    "description": "Cakebread Cellars (2017) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 3550.0,
+    "stockQuantity": 62,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Sassicaia Sparkling Rose 2022",
+    "description": "Sassicaia (2022) - Festive pink sparkling wine with crushed strawberries, rose petal, and brioche.",
+    "price": 3700.0,
+    "stockQuantity": 100,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Ornellaia Grenache Rose 2021",
+    "description": "Ornellaia (2021) - Refreshing Mediterranean rose with pink grapefruit, red currant, and herbs.",
+    "price": 3750.0,
+    "stockQuantity": 49,
+    "category": "Rose Wine"
+  },
+  {
+    "wineName": "Chateau Haut-Brion Tawny Port 2016",
+    "description": "Chateau Haut-Brion (2016) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 11800.0,
+    "stockQuantity": 21,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Stags Leap Tawny Port 2021",
+    "description": "Stags Leap (2021) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 5150.0,
+    "stockQuantity": 37,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "La Crema Tawny Port 2016",
+    "description": "La Crema (2016) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9350.0,
+    "stockQuantity": 61,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Ornellaia Tawny Port 2021",
+    "description": "Ornellaia (2021) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 7800.0,
+    "stockQuantity": 51,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Masi Tawny Port 2016",
+    "description": "Masi (2016) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 3600.0,
+    "stockQuantity": 53,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Campo Viejo Tawny Port 2021",
+    "description": "Campo Viejo (2021) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 3950.0,
+    "stockQuantity": 56,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Wolf Blass Tawny Port 2016",
+    "description": "Wolf Blass (2016) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 4850.0,
+    "stockQuantity": 98,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Leeuwin Estate Tawny Port 2021",
+    "description": "Leeuwin Estate (2021) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 3650.0,
+    "stockQuantity": 56,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Brancott Estate Tawny Port 2016",
+    "description": "Brancott Estate (2016) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 5800.0,
+    "stockQuantity": 97,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Errazuriz Tawny Port 2021",
+    "description": "Errazuriz (2021) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 8300.0,
+    "stockQuantity": 56,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Luigi Bosca Tawny Port 2016",
+    "description": "Luigi Bosca (2016) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 2800.0,
+    "stockQuantity": 111,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Bollinger Tawny Port 2021",
+    "description": "Bollinger (2021) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10750.0,
+    "stockQuantity": 71,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Ruinart Tawny Port 2016",
+    "description": "Ruinart (2016) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9550.0,
+    "stockQuantity": 76,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Domaines Ott Tawny Port 2021",
+    "description": "Domaines Ott (2021) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 8900.0,
+    "stockQuantity": 71,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Hugel Tawny Port 2016",
+    "description": "Hugel (2016) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 11100.0,
+    "stockQuantity": 62,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Domaine Leflaive Tawny Port 2021",
+    "description": "Domaine Leflaive (2021) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9450.0,
+    "stockQuantity": 118,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Rust en Vrede Tawny Port 2016",
+    "description": "Rust en Vrede (2016) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10600.0,
+    "stockQuantity": 51,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Sandeman Tawny Port 2021",
+    "description": "Sandeman (2021) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 4650.0,
+    "stockQuantity": 72,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Tio Pepe Tawny Port 2016",
+    "description": "Tio Pepe (2016) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 4900.0,
+    "stockQuantity": 27,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Chateau Lafite Rothschild Tawny Port 2017",
+    "description": "Chateau Lafite Rothschild (2017) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9150.0,
+    "stockQuantity": 8,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Caymus Vineyards Tawny Port 2022",
+    "description": "Caymus Vineyards (2022) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 3100.0,
+    "stockQuantity": 38,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Cakebread Cellars Tawny Port 2017",
+    "description": "Cakebread Cellars (2017) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9200.0,
+    "stockQuantity": 106,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Sassicaia Tawny Port 2022",
+    "description": "Sassicaia (2022) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10150.0,
+    "stockQuantity": 62,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Santa Margherita Tawny Port 2017",
+    "description": "Santa Margherita (2017) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10950.0,
+    "stockQuantity": 91,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Marques de Riscal Tawny Port 2022",
+    "description": "Marques de Riscal (2022) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 6700.0,
+    "stockQuantity": 10,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Jacob's Creek Tawny Port 2017",
+    "description": "Jacob's Creek (2017) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10450.0,
+    "stockQuantity": 15,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Torbreck Tawny Port 2022",
+    "description": "Torbreck (2022) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 5950.0,
+    "stockQuantity": 93,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Oyster Bay Tawny Port 2017",
+    "description": "Oyster Bay (2017) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 7600.0,
+    "stockQuantity": 32,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Montes Alpha Tawny Port 2022",
+    "description": "Montes Alpha (2022) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 11700.0,
+    "stockQuantity": 14,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Trapiche Tawny Port 2017",
+    "description": "Trapiche (2017) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 3750.0,
+    "stockQuantity": 39,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Veuve Clicquot Tawny Port 2022",
+    "description": "Veuve Clicquot (2022) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 8300.0,
+    "stockQuantity": 39,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Louis Roederer Tawny Port 2017",
+    "description": "Louis Roederer (2017) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 2550.0,
+    "stockQuantity": 19,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Miraval Tawny Port 2022",
+    "description": "Miraval (2022) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 4500.0,
+    "stockQuantity": 56,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Schloss Johannisberg Tawny Port 2017",
+    "description": "Schloss Johannisberg (2017) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 11750.0,
+    "stockQuantity": 108,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Louis Jadot Tawny Port 2022",
+    "description": "Louis Jadot (2022) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9800.0,
+    "stockQuantity": 102,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Klein Constantia Tawny Port 2017",
+    "description": "Klein Constantia (2017) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9150.0,
+    "stockQuantity": 28,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Graham's Tawny Port 2022",
+    "description": "Graham's (2022) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 11000.0,
+    "stockQuantity": 118,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Tokaji Oremus Tawny Port 2017",
+    "description": "Tokaji Oremus (2017) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10300.0,
+    "stockQuantity": 18,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Chateau Mouton Rothschild Tawny Port 2023",
+    "description": "Chateau Mouton Rothschild (2023) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 4050.0,
+    "stockQuantity": 93,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Beringer Tawny Port 2018",
+    "description": "Beringer (2018) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9600.0,
+    "stockQuantity": 20,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Meiomi Tawny Port 2023",
+    "description": "Meiomi (2023) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 3250.0,
+    "stockQuantity": 120,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Gaja Tawny Port 2018",
+    "description": "Gaja (2018) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 6250.0,
+    "stockQuantity": 86,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Frescobaldi Tawny Port 2023",
+    "description": "Frescobaldi (2023) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10850.0,
+    "stockQuantity": 21,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Faustino Tawny Port 2018",
+    "description": "Faustino (2018) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 5850.0,
+    "stockQuantity": 44,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Yalumba Tawny Port 2023",
+    "description": "Yalumba (2023) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 8650.0,
+    "stockQuantity": 40,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Vasse Felix Tawny Port 2018",
+    "description": "Vasse Felix (2018) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 6650.0,
+    "stockQuantity": 106,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Craggy Range Tawny Port 2023",
+    "description": "Craggy Range (2023) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 2500.0,
+    "stockQuantity": 22,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Almaviva Tawny Port 2018",
+    "description": "Almaviva (2018) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9450.0,
+    "stockQuantity": 26,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Zuccardi Tawny Port 2023",
+    "description": "Zuccardi (2023) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 5050.0,
+    "stockQuantity": 95,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Taittinger Tawny Port 2018",
+    "description": "Taittinger (2018) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 11950.0,
+    "stockQuantity": 27,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Laurent-Perrier Tawny Port 2023",
+    "description": "Laurent-Perrier (2023) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 4650.0,
+    "stockQuantity": 102,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Chateau d'Esclans Tawny Port 2018",
+    "description": "Chateau d'Esclans (2018) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 11350.0,
+    "stockQuantity": 21,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "E. Guigal Tawny Port 2023",
+    "description": "E. Guigal (2023) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 8250.0,
+    "stockQuantity": 52,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Chateau de Beaucastel Tawny Port 2018",
+    "description": "Chateau de Beaucastel (2018) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 6600.0,
+    "stockQuantity": 43,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Boekenhoutskloof Tawny Port 2023",
+    "description": "Boekenhoutskloof (2023) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9250.0,
+    "stockQuantity": 50,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Fonseca Tawny Port 2018",
+    "description": "Fonseca (2018) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 7950.0,
+    "stockQuantity": 52,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Lustau Tawny Port 2023",
+    "description": "Lustau (2023) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 5650.0,
+    "stockQuantity": 13,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Chateau Latour Tawny Port Reserve",
+    "description": "Chateau Latour (Reserve) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9250.0,
+    "stockQuantity": 95,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Silver Oak Tawny Port 2019",
+    "description": "Silver Oak (2019) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 6600.0,
+    "stockQuantity": 87,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Kendall-Jackson Tawny Port Reserve",
+    "description": "Kendall-Jackson (Reserve) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10900.0,
+    "stockQuantity": 60,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Tignanello Tawny Port 2019",
+    "description": "Tignanello (2019) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10900.0,
+    "stockQuantity": 56,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Banfi Tawny Port Reserve",
+    "description": "Banfi (Reserve) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 2400.0,
+    "stockQuantity": 46,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Torres Tawny Port 2019",
+    "description": "Torres (2019) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 11000.0,
+    "stockQuantity": 35,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Yellow Tail Tawny Port Reserve",
+    "description": "Yellow Tail (Reserve) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10500.0,
+    "stockQuantity": 87,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "d'Arenberg Tawny Port 2019",
+    "description": "d'Arenberg (2019) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 2700.0,
+    "stockQuantity": 13,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Kim Crawford Tawny Port Reserve",
+    "description": "Kim Crawford (Reserve) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9750.0,
+    "stockQuantity": 32,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Santa Rita Tawny Port 2019",
+    "description": "Santa Rita (2019) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 11200.0,
+    "stockQuantity": 8,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Norton Tawny Port Reserve",
+    "description": "Norton (Reserve) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 3000.0,
+    "stockQuantity": 79,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Krug Tawny Port 2019",
+    "description": "Krug (2019) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9150.0,
+    "stockQuantity": 79,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Perrier-Jouet Tawny Port Reserve",
+    "description": "Perrier-Jouet (Reserve) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 8100.0,
+    "stockQuantity": 28,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Minuty Tawny Port 2019",
+    "description": "Minuty (2019) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10550.0,
+    "stockQuantity": 43,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Trimbach Tawny Port Reserve",
+    "description": "Trimbach (Reserve) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 3350.0,
+    "stockQuantity": 99,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Joseph Drouhin Tawny Port 2019",
+    "description": "Joseph Drouhin (2019) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 4300.0,
+    "stockQuantity": 37,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Meerlust Tawny Port Reserve",
+    "description": "Meerlust (Reserve) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 6600.0,
+    "stockQuantity": 77,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Dow's Tawny Port 2019",
+    "description": "Dow's (2019) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 2650.0,
+    "stockQuantity": 117,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Inniskillin Tawny Port Reserve",
+    "description": "Inniskillin (Reserve) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 7350.0,
+    "stockQuantity": 117,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Chateau Margaux Tawny Port 2015",
+    "description": "Chateau Margaux (2015) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 11950.0,
+    "stockQuantity": 102,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Opus One Tawny Port 2020",
+    "description": "Opus One (2020) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 8600.0,
+    "stockQuantity": 11,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Duckhorn Tawny Port 2015",
+    "description": "Duckhorn (2015) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 8350.0,
+    "stockQuantity": 24,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Antinori Tawny Port 2020",
+    "description": "Antinori (2020) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 4100.0,
+    "stockQuantity": 118,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Ruffino Tawny Port 2015",
+    "description": "Ruffino (2015) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 6550.0,
+    "stockQuantity": 51,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Vega Sicilia Tawny Port 2020",
+    "description": "Vega Sicilia (2020) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 3400.0,
+    "stockQuantity": 68,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Penfolds Tawny Port 2015",
+    "description": "Penfolds (2015) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10700.0,
+    "stockQuantity": 13,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Henschke Tawny Port 2020",
+    "description": "Henschke (2020) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 4000.0,
+    "stockQuantity": 68,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Villa Maria Tawny Port 2015",
+    "description": "Villa Maria (2015) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 7100.0,
+    "stockQuantity": 29,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Concha y Toro Tawny Port 2020",
+    "description": "Concha y Toro (2020) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9800.0,
+    "stockQuantity": 11,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Catena Zapata Tawny Port 2015",
+    "description": "Catena Zapata (2015) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9950.0,
+    "stockQuantity": 96,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Moet & Chandon Tawny Port 2020",
+    "description": "Moet & Chandon (2020) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 3900.0,
+    "stockQuantity": 109,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Pol Roger Tawny Port 2015",
+    "description": "Pol Roger (2015) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 8850.0,
+    "stockQuantity": 90,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Gerard Bertrand Tawny Port 2020",
+    "description": "Gerard Bertrand (2020) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10500.0,
+    "stockQuantity": 114,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Dr. Loosen Tawny Port 2015",
+    "description": "Dr. Loosen (2015) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 5850.0,
+    "stockQuantity": 86,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "M. Chapoutier Tawny Port 2020",
+    "description": "M. Chapoutier (2020) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 5800.0,
+    "stockQuantity": 49,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Kanonkop Tawny Port 2015",
+    "description": "Kanonkop (2015) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10200.0,
+    "stockQuantity": 93,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Taylor Fladgate Tawny Port 2020",
+    "description": "Taylor Fladgate (2020) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 5100.0,
+    "stockQuantity": 53,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Chateau d'Yquem Tawny Port 2015",
+    "description": "Chateau d'Yquem (2015) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 9500.0,
+    "stockQuantity": 9,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Chateau Haut-Brion Tawny Port 2021",
+    "description": "Chateau Haut-Brion (2021) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 8100.0,
+    "stockQuantity": 109,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Stags Leap Tawny Port 2016",
+    "description": "Stags Leap (2016) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 10850.0,
+    "stockQuantity": 82,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "La Crema Tawny Port 2021",
+    "description": "La Crema (2021) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 11350.0,
+    "stockQuantity": 66,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Ornellaia Tawny Port 2016",
+    "description": "Ornellaia (2016) - Aged Portuguese fortified wine with caramel, roasted walnut, fig, and spice.",
+    "price": 3900.0,
+    "stockQuantity": 103,
+    "category": "Dessert & Fortified Wine"
+  },
+  {
+    "wineName": "Agiorgitiko",
+    "description": "Medium to full-bodied red wine produced from a rare, high-quality Greek grape grown almost exclusively in Greece.",
+    "price": 2850.0,
+    "stockQuantity": 42,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Aglianico",
+    "description": "Full-bodied Southern Italian red wine with natural high acidity, bold tannins, concentrated black fruits, white pepper, and earthy leather notes.",
+    "price": 3400.0,
+    "stockQuantity": 28,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Alicante Bouschet",
+    "description": "Full-bodied red wine with moderate tannin and acidity featuring rich flavors of black cherry, black plum, and blackberry.",
+    "price": 2600.0,
+    "stockQuantity": 55,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Baco Noir",
+    "description": "Light- to medium-bodied red wine with moderate tannin, offering dark fruit depth with extended skin contact or bright red-fruit notes.",
+    "price": 2150.0,
+    "stockQuantity": 64,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Baga",
+    "description": "Dark-skinned Portuguese red wine from the central coast with firm tannins, vibrant acidity, and structured dark berry character.",
+    "price": 2950.0,
+    "stockQuantity": 35,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Barbera",
+    "description": "Piedmont Italian red wine known for deep color, low tannins, high acidity, and bright cherry, strawberry, and plum flavors.",
+    "price": 2700.0,
+    "stockQuantity": 48,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Blaufrankisch",
+    "description": "Medium-bodied red wine (also known as Lemberger and Kekfrankos) with medium-high acidity, structured tannins, rich black fruit, and peppery spice.",
+    "price": 2550.0,
+    "stockQuantity": 51,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Bobal",
+    "description": "Deeply colored Spanish red from Valencia with medium to full body, dark cherry, plum, earthy spice, and balanced alcohol.",
+    "price": 2200.0,
+    "stockQuantity": 72,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Bonarda",
+    "description": "Medium-bodied Argentine red wine with moderate tannin, medium acidity, and lively flavors of cherry, strawberry, raspberry, and plum.",
+    "price": 1950.0,
+    "stockQuantity": 80,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Cabernet Franc",
+    "description": "Medium-bodied red wine with gentle acidity and distinctive aromatic notes of red berries and fresh green bell pepper.",
+    "price": 3100.0,
+    "stockQuantity": 39,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Cabernet Sauvignon",
+    "description": "Deeply colored, full-bodied red wine with bold tannins and aromas of black currant, black cherry, black pepper, licorice, and vanilla oak.",
+    "price": 3650.0,
+    "stockQuantity": 44,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Carignan",
+    "description": "Medium-bodied red wine with moderate tannins and lively acidity, showcasing blackberry, raspberry, cranberry, pepper, licorice, and baking spices.",
+    "price": 2400.0,
+    "stockQuantity": 60,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Carmenere",
+    "description": "Velvety, medium-light bodied red wine known for plush black fruit flavors of blackberry, black cherry, and ripe plum.",
+    "price": 2750.0,
+    "stockQuantity": 53,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Castelao",
+    "description": "Medium-bodied Portuguese red wine with medium-high tannin and acidity, offering flavors of red currant, strawberry, and plum.",
+    "price": 2300.0,
+    "stockQuantity": 67,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Chambourcin",
+    "description": "Deeply pigmented French-American hybrid red wine prized for vibrant dark berry fruit and crisp, food-friendly acidity.",
+    "price": 2100.0,
+    "stockQuantity": 45,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Chancellor",
+    "description": "Cold-hardy hybrid red wine offering robust dark berry flavors, moderate tannins, and bright structure.",
+    "price": 2050.0,
+    "stockQuantity": 38,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Cinsault",
+    "description": "Light- to medium-bodied aromatic red wine bursting with fresh red-fruit flavors of strawberry and raspberry.",
+    "price": 2250.0,
+    "stockQuantity": 74,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Corvina",
+    "description": "Traditional Valpolicella light-bodied, low-tannin red wine defined by bright tart cherry and ripe plum flavors.",
+    "price": 2650.0,
+    "stockQuantity": 49,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Counoise",
+    "description": "Light-bodied French red wine from the Rhone with high acidity and lively flavors of strawberry, plum, pepper, and licorice.",
+    "price": 2900.0,
+    "stockQuantity": 31,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Dolcetto",
+    "description": "Deep ruby to purple Piedmont red wine with fruity dark berry character, noticeable tannins, and low to moderate acidity.",
+    "price": 2500.0,
+    "stockQuantity": 58,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Dornfelder",
+    "description": "Medium-bodied German red wine with soft tannins and approachable flavors of blackberry, black cherry, dark chocolate, and spice.",
+    "price": 2150.0,
+    "stockQuantity": 69,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Egiodola",
+    "description": "Deeply colored, richly tannic red wine from Southwest France and Languedoc with concentrated dark fruit flavors.",
+    "price": 2450.0,
+    "stockQuantity": 33,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Enantio",
+    "description": "Ancient Northern Italian red wine from Trentino-Alto Adige producing deeply pigmented, rustic, and robust red flavors.",
+    "price": 3200.0,
+    "stockQuantity": 22,
+    "category": "Red Wine"
+  },
+  {
+    "wineName": "Albarino / Alvarinho",
+    "description": "High-acid Spanish and Portuguese white wine offering crisp citrus, stone fruit, subtle salinity, and creamy lees texture.",
+    "price": 2750.0,
+    "stockQuantity": 52,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Aligote",
+    "description": "Light, zesty Burgundy white wine marked by crisp citrus flavors and refreshing high acidity.",
+    "price": 2350.0,
+    "stockQuantity": 61,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Arinto",
+    "description": "Indigenous Portuguese white wine with vibrant high acidity and age-worthy flavors of lemon zest, grapefruit, and white peach.",
+    "price": 2450.0,
+    "stockQuantity": 47,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Arneis",
+    "description": "Medium-bodied Piedmont white wine offering delicate orchard and stone fruit flavors of apple, pear, and apricot.",
+    "price": 2650.0,
+    "stockQuantity": 40,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Assyrtiko",
+    "description": "Crisp, refreshing Greek white wine with aromas of lime, lemon, honey, peppery spice, and marked volcanic minerality.",
+    "price": 3150.0,
+    "stockQuantity": 36,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Chardonnay",
+    "description": "Versatile white wine ranging from crisp, mineral unoaked green apple and lemon to rich oak-aged vanilla, butter, and toasted brioche.",
+    "price": 3300.0,
+    "stockQuantity": 65,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Chenin Blanc",
+    "description": "High-acid Loire Valley white wine spanning green apple, pineapple, and lemon to apricot, mango, honey, and caramel.",
+    "price": 2600.0,
+    "stockQuantity": 57,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Colombard",
+    "description": "Light-bodied, high-acid white wine bursting with fresh tropical and citrus flavors of guava, lime, and green apple.",
+    "price": 1850.0,
+    "stockQuantity": 88,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Ehrenfelser",
+    "description": "Aromatic German white wine crossing Riesling and Silvaner, delivering lush honeyed stone-fruit and floral notes.",
+    "price": 2500.0,
+    "stockQuantity": 34,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Elbling",
+    "description": "Ultra-crisp, high-acid, low-alcohol European white wine from Germany's Mosel region with clean citrus and green apple.",
+    "price": 2100.0,
+    "stockQuantity": 46,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Emir",
+    "description": "Crisp, dry, mineral-forward white wine grown in the high-altitude volcanic soils of Cappadocia, Turkey.",
+    "price": 2800.0,
+    "stockQuantity": 29,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Encruzado",
+    "description": "Flagship full-bodied white wine from Portugal's Dao region known for complex structure, minerality, and ageability.",
+    "price": 3450.0,
+    "stockQuantity": 25,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Ezerjo",
+    "description": "Traditional Hungarian white wine from Mor yielding fiery, dry, high-acid citrus and orchard fruit character.",
+    "price": 2400.0,
+    "stockQuantity": 37,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Falanghina",
+    "description": "Medium-light bodied Campania white wine with apple, pear, lemon, lime, pineapple, banana, kiwi, candied peel, and spicy minerality.",
+    "price": 2550.0,
+    "stockQuantity": 54,
+    "category": "White Wine"
+  },
+  {
+    "wineName": "Brachetto",
+    "description": "Semi-sparkling (frizzante) sweet red wine from Piedmont, Italy, celebrated for candied berry and fragrant floral aromas.",
+    "price": 2350.0,
+    "stockQuantity": 43,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Cava",
+    "description": "Traditional-method Spanish sparkling wine crafted from Macabeo, Parellada, and Xarel-lo with crisp apple, citrus, and nutty notes.",
+    "price": 2250.0,
+    "stockQuantity": 76,
+    "category": "Sparkling Wine"
+  },
+  {
+    "wineName": "Champagne",
+    "description": "Prestige French sparkling wine from Champagne made from Chardonnay, Pinot Noir, and Pinot Meunier with fine, persistent bubbles.",
+    "price": 14800.0,
+    "stockQuantity": 18,
+    "category": "Sparkling Wine"
+  }
+]

@@ -390,6 +390,9 @@ SELECT COUNT(*) AS TotalRows
 FROM Orders;
 
 SELECT COUNT(*) AS TotalRows
+FROM FAQS;
+
+SELECT COUNT(*) AS TotalRows
 FROM Users;
 
 select * from wines;
